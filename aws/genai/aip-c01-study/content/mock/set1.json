@@ -1,0 +1,2472 @@
+{
+ "id": 1,
+ "title": "Mock Exam 1",
+ "durationMinutes": 180,
+ "questions": [
+  {
+   "id": "s1-001",
+   "domain": "d1",
+   "tasks": [
+    "1.1"
+   ],
+   "type": "single",
+   "q": "A legal-tech startup is designing an assistant that answers questions about internal policy documents, which are revised every week. Stakeholders want answers grounded in the current documents, no labeled training data exists, and the team wants the least resource-intensive approach that does not require retraining each week. Which approach should the architect recommend first?",
+   "options": [
+    {
+     "text": "Fine-tune a model on the policy documents as soon as they are revised",
+     "correct": false,
+     "explain": "Fine-tuning requires labeled data and a training cycle per change, so it is neither least-effort nor suited to weekly knowledge updates."
+    },
+    {
+     "text": "Build a custom foundation model on SageMaker AI HyperPod",
+     "correct": false,
+     "explain": "Building a custom FM is the highest-cost option and is justified only when no pre-trained model meets requirements and vast proprietary data exists."
+    },
+    {
+     "text": "Continued pre-training of a base model on the policy corpus every week",
+     "correct": false,
+     "explain": "Continued pre-training needs a large corpus and heavy compute, and would have to be repeated whenever the documents change; the Generative AI Lens places it after prompt engineering and RAG."
+    },
+    {
+     "text": "Prompt engineering combined with retrieval-augmented generation over the policy documents",
+     "correct": true,
+     "explain": "The Lens recommends starting with the least resource-intensive options, prompt engineering and RAG; RAG tailors responses from external knowledge sources and picks up document changes without retraining the model."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/genops05-bp01.html"
+  },
+  {
+   "id": "s1-002",
+   "domain": "d1",
+   "tasks": [
+    "1.1"
+   ],
+   "type": "single",
+   "q": "During a proof of concept, an insurer must compare three candidate foundation models on 2,000 of its own ground-truth prompt and reference-answer pairs. The team wants automated scoring that scales to the full dataset with the lowest operational overhead. What should the architect do?",
+   "options": [
+    {
+     "text": "Purchase Provisioned Throughput for each model so that the comparison is fair",
+     "correct": false,
+     "explain": "Provisioned Throughput is an hourly commitment for sustained capacity; it is not needed to compare quality and commits spend before a model is selected."
+    },
+    {
+     "text": "Rank the models using only public leaderboard scores",
+     "correct": false,
+     "explain": "The Lens advises testing against ground-truth data that emulates your task; public benchmarks may only augment that testing."
+    },
+    {
+     "text": "Send all 2,000 prompts to human-worker evaluation jobs",
+     "correct": false,
+     "explain": "Human-worker jobs are suited to nuanced judgments such as tone but do not scale cost-effectively to every prompt; a judge-model job automates scoring at scale."
+    },
+    {
+     "text": "Run Amazon Bedrock model evaluation jobs that use a judge model with the custom prompt dataset",
+     "correct": true,
+     "explain": "Bedrock evaluations support custom prompt datasets and judge-model jobs that score responses automatically, which scales to the full dataset with no infrastructure to manage."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html"
+  },
+  {
+   "id": "s1-003",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "single",
+   "q": "A support platform uses a larger and a smaller model from the same Amazon Bedrock model family. Simple questions are answered equally well by both models, but complex ones need the larger model. The team wants per-request selection between the two to cut cost, with no custom classifier code. Which solution fits?",
+   "options": [
+    {
+     "text": "A cross-Region inference profile for the larger model",
+     "correct": false,
+     "explain": "Inference profiles spread capacity across Regions for a model; they do not choose between models per request."
+    },
+    {
+     "text": "Amazon Bedrock intelligent prompt routing configured with the two models and a fallback model",
+     "correct": true,
+     "explain": "A Bedrock prompt router predicts response quality per request and forwards it to the better-value model within the family, with a fallback model and a quality-difference threshold you configure."
+    },
+    {
+     "text": "Amazon Bedrock Prompt Management variants",
+     "correct": false,
+     "explain": "Variants let you compare alternative prompts or configurations during authoring; they do not route live requests to different models."
+    },
+    {
+     "text": "Provisioned Throughput on the larger model",
+     "correct": false,
+     "explain": "Provisioned Throughput reserves capacity for one model and does nothing to select a cheaper model for simple prompts."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html"
+  },
+  {
+   "id": "s1-004",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "multi",
+   "q": "A SaaS company wants its Lambda-based assistant to switch between foundation models from different providers, and shift traffic gradually to a new model, without redeploying application code. Which TWO actions together meet this requirement? Choose TWO.",
+   "options": [
+    {
+     "text": "Store the model ID in a Lambda environment variable and redeploy for each change",
+     "correct": false,
+     "explain": "An environment-variable change requires a deployment and offers no gradual rollout or alarm-based rollback."
+    },
+    {
+     "text": "Call models through the Converse API so that a single message format works across supported models",
+     "correct": true,
+     "explain": "Converse provides a consistent message-based interface across models, with model-unique parameters passed in additionalModelRequestFields."
+    },
+    {
+     "text": "Keep the model ID and inference parameters in AWS AppConfig and deploy changes with a gradual deployment strategy",
+     "correct": true,
+     "explain": "AppConfig delivers configuration without redeploying code and supports gradual deployment strategies, validators and CloudWatch-alarm rollback."
+    },
+    {
+     "text": "Build separate InvokeModel request bodies per provider and select one with an if/else block in the function",
+     "correct": false,
+     "explain": "InvokeModel bodies are model-specific, so every provider change requires payload code changes and a release."
+    },
+    {
+     "text": "Create an API Gateway stage per provider and have clients choose which stage to call",
+     "correct": false,
+     "explain": "This pushes model choice into client code, the opposite of switching providers without client changes."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+  },
+  {
+   "id": "s1-005",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "single",
+   "q": "A healthcare analytics company runs a generative AI workload in Frankfurt (eu-central-1). Bursts cause throttling on on-demand inference, and compliance requires that inference data stays within EU Regions. The team wants the smallest change that adds capacity. What should they do?",
+   "options": [
+    {
+     "text": "Replace the model ID with the EU geographic cross-Region inference profile",
+     "correct": true,
+     "explain": "A geographic profile routes requests only among Regions in that geography and is the documented choice when data residency rules apply."
+    },
+    {
+     "text": "Purchase Provisioned Throughput in all EU Regions",
+     "correct": false,
+     "explain": "This is a heavy hourly commitment for a burst problem, and Provisioned Throughput is not what spreads on-demand load across Regions."
+    },
+    {
+     "text": "Retry throttled calls in a tight loop with no backoff",
+     "correct": false,
+     "explain": "Unbounded immediate retries amplify load and do not add capacity from another Region."
+    },
+    {
+     "text": "Use a global cross-Region inference profile to get the lowest price",
+     "correct": false,
+     "explain": "Global profiles route to supported commercial Regions worldwide, which violates an EU-only processing requirement."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html"
+  },
+  {
+   "id": "s1-006",
+   "domain": "d1",
+   "tasks": [
+    "1.3"
+   ],
+   "type": "single",
+   "q": "A data team loads CSV exports from Amazon S3 into a curated bucket that feeds an embedding pipeline. Rows that violate completeness and range rules must be identified and kept out of the curated data before loading, and the job should scale automatically. Which approach is best?",
+   "options": [
+    {
+     "text": "An AWS Glue ETL job with an Evaluate Data Quality step using DQDL rules, routing failed records to a quarantine location",
+     "correct": true,
+     "explain": "Glue Data Quality in ETL jobs is the proactive option: it can identify failing records, filter them before loading, and runs on a serverless, auto-scaling Glue job."
+    },
+    {
+     "text": "Define Glue Data Quality rules on the Data Catalog table and run them on a schedule",
+     "correct": false,
+     "explain": "Catalog-based evaluation suits data at rest and governance scoring; the proactive approach to filter failing records before load is a Glue ETL job."
+    },
+    {
+     "text": "Prepare the data interactively in SageMaker Data Wrangler for each batch",
+     "correct": false,
+     "explain": "Data Wrangler is for interactive preparation and quality reports, not an automated, scaling gate inside a recurring load."
+    },
+    {
+     "text": "Run Amazon Macie on the landing bucket",
+     "correct": false,
+     "explain": "Macie discovers sensitive data in S3; it does not evaluate completeness or range rules or separate failing rows."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html"
+  },
+  {
+   "id": "s1-007",
+   "domain": "d1",
+   "tasks": [
+    "1.3"
+   ],
+   "type": "single",
+   "q": "A developer must generate 256-dimension normalized embeddings with Amazon Titan Text Embeddings V2 for a document indexing job. Which request is correct?",
+   "options": [
+    {
+     "text": "Call InvokeModel with a JSON body containing inputText, dimensions set to 256, and normalize set to true",
+     "correct": true,
+     "explain": "Titan Text Embeddings V2 takes a model-specific InvokeModel body with inputText, dimensions (1024, 512 or 256) and normalize."
+    },
+    {
+     "text": "Call InvokeModel with a body containing inputText and dimensions set to 1536",
+     "correct": false,
+     "explain": "Titan Text Embeddings V2 supports output dimensions of 1024, 512 and 256; 1,536 is the dimension of Titan Embeddings G1 - Text."
+    },
+    {
+     "text": "Call Converse with a messages array and a system prompt asking for 256 dimensions",
+     "correct": false,
+     "explain": "Converse is a chat-style API; embedding models are invoked with InvokeModel and their own request schema, and dimensions is a body parameter rather than a prompt instruction."
+    },
+    {
+     "text": "Call InvokeModel with a messages array and an inferenceConfig of maxTokens 256",
+     "correct": false,
+     "explain": "Embedding models do not accept a chat messages array, and maxTokens controls generated output rather than vector size."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-titan-embed-text.html"
+  },
+  {
+   "id": "s1-008",
+   "domain": "d1",
+   "tasks": [
+    "1.3"
+   ],
+   "type": "single",
+   "q": "An insurer receives scanned claim PDFs, photos, call recordings and video clips. It wants one managed API that converts all of these modalities into structured output with confidence scores and visual grounding to feed a RAG pipeline, with minimal custom code. Which service should the team use?",
+   "options": [
+    {
+     "text": "Amazon Bedrock Data Automation",
+     "correct": true,
+     "explain": "Bedrock Data Automation offers a unified API that extracts structured insights from documents, images, audio and video with confidence scores and visual grounding."
+    },
+    {
+     "text": "Amazon Comprehend entity detection on every file",
+     "correct": false,
+     "explain": "Comprehend analyzes text; it cannot process raw images, audio or video."
+    },
+    {
+     "text": "A SageMaker Processing job with custom containers for each modality",
+     "correct": false,
+     "explain": "This works but requires building and maintaining processing code for every modality, contradicting minimal custom code."
+    },
+    {
+     "text": "Amazon Transcribe batch jobs for all files",
+     "correct": false,
+     "explain": "Transcribe converts speech to text only and does not handle PDFs, photos or video understanding."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/bda.html"
+  },
+  {
+   "id": "s1-009",
+   "domain": "d1",
+   "tasks": [
+    "1.4"
+   ],
+   "type": "single",
+   "q": "A media company wants to build a Bedrock knowledge base over a very large archive of embeddings. The archive is queried infrequently, and the team has asked for the lowest storage and query cost with a fully managed store. Which vector store should they choose?",
+   "options": [
+    {
+     "text": "Amazon S3 Vectors",
+     "correct": true,
+     "explain": "S3 Vectors is the cost-oriented choice for large, infrequently queried vector data and is a supported Knowledge Bases vector store."
+    },
+    {
+     "text": "Amazon OpenSearch Serverless",
+     "correct": false,
+     "explain": "OpenSearch is the better fit for high query rates, hybrid search and rich filtering rather than lowest cost for infrequent access."
+    },
+    {
+     "text": "Amazon Neptune Analytics",
+     "correct": false,
+     "explain": "Neptune Analytics is chosen for graph relationships (GraphRAG), not for the lowest cost on an infrequently queried flat archive."
+    },
+    {
+     "text": "Amazon Aurora PostgreSQL with pgvector",
+     "correct": false,
+     "explain": "Aurora fits teams that already run PostgreSQL and want relational data with vectors, but it carries database capacity cost."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+  },
+  {
+   "id": "s1-010",
+   "domain": "d1",
+   "tasks": [
+    "1.4"
+   ],
+   "type": "single",
+   "q": "A Bedrock knowledge base indexes HR PDFs stored in Amazon S3. Users must be able to restrict retrieval by department and policy year. Which approach implements this?",
+   "options": [
+    {
+     "text": "Put one metadata.json file at the bucket root that describes all documents",
+     "correct": false,
+     "explain": "Metadata files must be sidecar files named after each document, such as file.pdf.metadata.json, in the same folder."
+    },
+    {
+     "text": "Add a department attribute to the Guardrail denied-topic list",
+     "correct": false,
+     "explain": "Guardrails evaluate inputs and generated responses against policies; they do not partition retrieval by document attributes."
+    },
+    {
+     "text": "Add a sidecar file such as handbook.pdf.metadata.json with department and year attributes, then pass a metadata filter in the Retrieve call",
+     "correct": true,
+     "explain": "Knowledge Bases read per-document sidecar metadata files and support filters on those attributes at retrieval time."
+    },
+    {
+     "text": "Rely on S3 object ACLs of the source documents, which the knowledge base enforces at query time",
+     "correct": false,
+     "explain": "Source-level ACLs are not enforced; anyone with bedrock:Retrieve can see all synced content unless you filter with metadata or separate knowledge bases."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/s3-data-source-connector.html"
+  },
+  {
+   "id": "s1-011",
+   "domain": "d1",
+   "tasks": [
+    "1.4"
+   ],
+   "type": "single",
+   "q": "A company stores its knowledge in a proprietary wiki that has no Amazon Bedrock Knowledge Bases connector. Page edits must be searchable within seconds. Which design meets this requirement?",
+   "options": [
+    {
+     "text": "Run StartIngestionJob once per night",
+     "correct": false,
+     "explain": "A nightly sync leaves edits unsearchable for hours, not seconds."
+    },
+    {
+     "text": "Use the Web Crawler data source against the private wiki",
+     "correct": false,
+     "explain": "The Web Crawler is a scheduled sync connector and does not provide immediate per-document updates for a proprietary system."
+    },
+    {
+     "text": "Use AWS DataSync to copy pages to S3 and wait for the next sync",
+     "correct": false,
+     "explain": "DataSync moves files on a schedule into S3, and the knowledge base still needs a sync to pick them up, so latency stays high."
+    },
+    {
+     "text": "Create a custom data source and call IngestKnowledgeBaseDocuments from the wiki change events",
+     "correct": true,
+     "explain": "Direct ingestion adds or updates individual documents in a custom data source immediately, without a full sync job."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-direct-ingestion.html"
+  },
+  {
+   "id": "s1-012",
+   "domain": "d1",
+   "tasks": [
+    "1.4"
+   ],
+   "type": "multi",
+   "q": "A knowledge base is backed by an S3 bucket whose documents change throughout the day. The team wants the vector store to stay current and to be able to verify each refresh. Which TWO actions should they take? Choose TWO.",
+   "options": [
+    {
+     "text": "Rely on the knowledge base to detect S3 changes and sync itself",
+     "correct": false,
+     "explain": "Knowledge bases do not sync automatically; ingestion must be triggered."
+    },
+    {
+     "text": "Delete and recreate the knowledge base nightly to guarantee freshness",
+     "correct": false,
+     "explain": "Syncs are incremental, so a full rebuild is unnecessary, expensive and disruptive."
+    },
+    {
+     "text": "Change the chunking strategy on the existing data source whenever documents change",
+     "correct": false,
+     "explain": "Chunking configuration cannot be changed after the data source is created."
+    },
+    {
+     "text": "Trigger StartIngestionJob from an EventBridge schedule or S3 event through a Lambda function",
+     "correct": true,
+     "explain": "A sync is incremental, so triggering it processes only new, changed or deleted documents and keeps the store current."
+    },
+    {
+     "text": "Check the GetIngestionJob statistics after each run for documents scanned, indexed and failed",
+     "correct": true,
+     "explain": "Ingestion job statistics report what was processed and what failed, which is the documented way to monitor each refresh."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-data-source-sync-ingest.html"
+  },
+  {
+   "id": "s1-013",
+   "domain": "d1",
+   "tasks": [
+    "1.5"
+   ],
+   "type": "single",
+   "q": "A contract-analysis app retrieves clause text from Bedrock Knowledge Bases. Users need precise matching on individual clauses, but answers lack the surrounding section context and are often ambiguous. Which chunking change fixes this?",
+   "options": [
+    {
+     "text": "Use semantic chunking with a larger buffer size",
+     "correct": false,
+     "explain": "Semantic chunking creates topic-coherent chunks at extra FM cost, but it does not return a parent section for context."
+    },
+    {
+     "text": "Use hierarchical chunking with child chunks for matching and parent chunks for returned context",
+     "correct": true,
+     "explain": "Hierarchical chunking matches on small child chunks and returns the larger parent chunk, balancing precision and context."
+    },
+    {
+     "text": "Use no chunking so that every document is a single chunk",
+     "correct": false,
+     "explain": "One chunk per document loses precision and can exceed useful context limits."
+    },
+    {
+     "text": "Switch to fixed-size chunking with a much larger maximum token count",
+     "correct": false,
+     "explain": "Larger chunks improve context but make matching less precise because each embedding covers more topics."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html"
+  },
+  {
+   "id": "s1-014",
+   "domain": "d1",
+   "tasks": [
+    "1.5"
+   ],
+   "type": "single",
+   "q": "A global manufacturer indexes support articles written in Japanese, German and English into one Bedrock knowledge base, and users query in any of these languages. Which embedding model should the team select?",
+   "options": [
+    {
+     "text": "The Amazon Rerank model",
+     "correct": false,
+     "explain": "A reranker re-scores retrieved passages; it does not generate the embeddings that populate the vector index."
+    },
+    {
+     "text": "Titan Text Embeddings V2, because it is optimized for English retrieval",
+     "correct": false,
+     "explain": "Titan V2 is optimized for English, so retrieval quality over a mixed-language corpus is not the best choice."
+    },
+    {
+     "text": "Cohere Embed Multilingual",
+     "correct": true,
+     "explain": "Cohere Embed Multilingual is a Knowledge Bases supported model designed for multi-language corpora, producing 1,024-dimension vectors."
+    },
+    {
+     "text": "Titan Multimodal Embeddings G1",
+     "correct": false,
+     "explain": "This model targets image and text matching, and its text input is limited to 256 tokens, so it is a poor fit for long multilingual articles."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html"
+  },
+  {
+   "id": "s1-015",
+   "domain": "d1",
+   "tasks": [
+    "1.5"
+   ],
+   "type": "multi",
+   "q": "A troubleshooting assistant uses a Bedrock knowledge base. Queries that contain exact error codes such as E-4471 return unrelated passages, and when the right passage is retrieved it often ranks below irrelevant ones. Which TWO changes address both symptoms? Choose TWO.",
+   "options": [
+    {
+     "text": "Enable hybrid search so keyword matching complements vector similarity",
+     "correct": true,
+     "explain": "Hybrid search combines keyword and semantic matching, so exact identifiers such as error codes are matched."
+    },
+    {
+     "text": "Raise numberOfResults to 50 and pass every chunk to the model",
+     "correct": false,
+     "explain": "This raises token cost and does not fix ranking, only recall."
+    },
+    {
+     "text": "Switch the search type to SEMANTIC only",
+     "correct": false,
+     "explain": "Pure semantic search is what misses exact identifiers; it would worsen the first symptom."
+    },
+    {
+     "text": "Apply a Guardrail contextual grounding check to the retrieved references",
+     "correct": false,
+     "explain": "Guardrails are applied to the user input and generated response and do not filter or reorder retrieved references."
+    },
+    {
+     "text": "Add a reranking model so that candidates are re-scored before the best few go to the FM",
+     "correct": true,
+     "explain": "Reranking retrieves a wider candidate set and passes only the most relevant passages to the FM."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/rerank.html"
+  },
+  {
+   "id": "s1-016",
+   "domain": "d1",
+   "tasks": [
+    "1.5"
+   ],
+   "type": "single",
+   "q": "Users of a benefits assistant often ask multi-part questions such as \"Compare dental coverage for part-time staff with vision coverage for contractors.\" A single retrieval returns passages for only one half of the question. The team wants a managed fix with minimal code. What should they do?",
+   "options": [
+    {
+     "text": "Increase the chunk overlap to 50 percent",
+     "correct": false,
+     "explain": "Overlap affects continuity between chunks, not how a multi-part query is retrieved."
+    },
+    {
+     "text": "Switch to SEMANTIC search and lower numberOfResults",
+     "correct": false,
+     "explain": "This does not split the question; fewer results make coverage of both halves less likely."
+    },
+    {
+     "text": "Build a Step Functions workflow that rewrites the query, retrieves in parallel and merges results",
+     "correct": false,
+     "explain": "This can work but is custom code and orchestration, not the managed option requested."
+    },
+    {
+     "text": "Enable query decomposition in the knowledge base configuration",
+     "correct": true,
+     "explain": "Query decomposition breaks a complex query into sub-queries so the knowledge base retrieves relevant passages for each part."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+  },
+  {
+   "id": "s1-017",
+   "domain": "d1",
+   "tasks": [
+    "1.5"
+   ],
+   "type": "single",
+   "q": "A chat application built on the Converse API should let the foundation model decide when to search the company knowledge base, instead of retrieving on every turn. Which design implements this?",
+   "options": [
+    {
+     "text": "Add a Guardrail that triggers retrieval when it detects a question",
+     "correct": false,
+     "explain": "Guardrails block or mask content against policies; they do not trigger retrieval."
+    },
+    {
+     "text": "Call RetrieveAndGenerate before every user message",
+     "correct": false,
+     "explain": "This retrieves unconditionally and is not model-driven."
+    },
+    {
+     "text": "Grant the model an IAM role that lets it call Retrieve directly",
+     "correct": false,
+     "explain": "The model does not execute calls; the application runs the tool and returns the result."
+    },
+    {
+     "text": "Define a search tool in toolConfig, execute Retrieve in application code when the model requests it, and return the result as a tool result",
+     "correct": true,
+     "explain": "With Converse tool use the model emits a tool request and the application executes it and sends back a toolResult."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html"
+  },
+  {
+   "id": "s1-018",
+   "domain": "d1",
+   "tasks": [
+    "1.6"
+   ],
+   "type": "multi",
+   "q": "A bank is building an advisory chatbot. The system prompt states that the bot must never give investment advice, but red-team testers bypass it with rephrased requests. The team also wants the system prompt itself managed centrally with versions. Which TWO actions should they take? Choose TWO.",
+   "options": [
+    {
+     "text": "Strengthen the system prompt wording and repeat the rule several times",
+     "correct": false,
+     "explain": "Prompt text is behavioral guidance that can be bypassed; it is not an enforced control."
+    },
+    {
+     "text": "Move the system prompt into the user message so that it is evaluated first",
+     "correct": false,
+     "explain": "This makes the instruction easier to override and does not enforce anything."
+    },
+    {
+     "text": "Store the system prompt as a versioned prompt in Amazon Bedrock Prompt Management",
+     "correct": true,
+     "explain": "Prompt Management saves prompts with variables, drafts and numbered versions that applications can reference at inference."
+    },
+    {
+     "text": "Lower the temperature to zero to prevent off-topic answers",
+     "correct": false,
+     "explain": "Temperature changes sampling randomness; it does not enforce topic restrictions."
+    },
+    {
+     "text": "Add an Amazon Bedrock Guardrails denied topic for investment advice",
+     "correct": true,
+     "explain": "Denied topics are an enforced, testable safeguard applied to inputs and outputs independent of how a request is phrased."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-management.html"
+  },
+  {
+   "id": "s1-019",
+   "domain": "d1",
+   "tasks": [
+    "1.6"
+   ],
+   "type": "single",
+   "q": "A support chatbot calls Converse from a Lambda function on every turn but sends only the latest user message. Users complain that the assistant forgets earlier turns. What is the correct fix?",
+   "options": [
+    {
+     "text": "Enable Provisioned Throughput so that the model stays warm between turns",
+     "correct": false,
+     "explain": "Provisioned Throughput reserves capacity and does not make the model retain prior requests."
+    },
+    {
+     "text": "Persist the conversation per session ID, for example in DynamoDB, and include the prior messages in each Converse request",
+     "correct": true,
+     "explain": "Foundation models are stateless; the application must send the conversation history in the messages array with each request."
+    },
+    {
+     "text": "Rely on Bedrock to store each conversation and pass the same session name",
+     "correct": false,
+     "explain": "The Converse API does not retain history for you; content you send is not stored for later turns."
+    },
+    {
+     "text": "Raise the temperature so that the model explores earlier turns",
+     "correct": false,
+     "explain": "Temperature controls randomness and cannot restore context that was never sent."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+  },
+  {
+   "id": "s1-020",
+   "domain": "d1",
+   "tasks": [
+    "1.6"
+   ],
+   "type": "multi",
+   "q": "A compliance team needs to know which IAM principal created or edited a prompt in Amazon Bedrock, and must retain the full prompt and response text of production invocations for audits. Which TWO capabilities meet these needs? Choose TWO.",
+   "options": [
+    {
+     "text": "Amazon Macie scanning of prompt versions",
+     "correct": false,
+     "explain": "Macie discovers sensitive data in S3; it does not report who changed a prompt or capture invocation text."
+    },
+    {
+     "text": "Model invocation logging to Amazon S3 or CloudWatch Logs",
+     "correct": true,
+     "explain": "Invocation logging, once enabled, delivers request and response bodies and metadata to S3 and CloudWatch Logs."
+    },
+    {
+     "text": "Amazon CloudWatch Synthetics canaries",
+     "correct": false,
+     "explain": "Synthetics canaries script endpoint checks; they do not record application prompts or API caller identity."
+    },
+    {
+     "text": "AWS CloudTrail management events for Bedrock",
+     "correct": true,
+     "explain": "CloudTrail records API calls and the identity that made them, including creation and updates of Bedrock resources."
+    },
+    {
+     "text": "Rely on Bedrock to retain all prompts and responses by default for later review",
+     "correct": false,
+     "explain": "Model invocation logging is disabled by default; Bedrock does not keep your prompt content."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+  },
+  {
+   "id": "s1-021",
+   "domain": "d1",
+   "tasks": [
+    "1.6"
+   ],
+   "type": "single",
+   "q": "A team promotes new prompt versions weekly. Before each promotion they want to run 500 edge-case inputs through the candidate version, validate that outputs are well-formed JSON, publish a pass rate, and alarm on regressions. Which design pattern fits?",
+   "options": [
+    {
+     "text": "Deploy a CloudWatch Synthetics canary against the production endpoint",
+     "correct": false,
+     "explain": "Synthetics probes availability of endpoints; it does not run a prompt test suite against a candidate version."
+    },
+    {
+     "text": "Test manually in the Bedrock console and approve by email",
+     "correct": false,
+     "explain": "Manual testing does not scale to 500 cases and provides no metrics or automatic regression alarm."
+    },
+    {
+     "text": "A Step Functions Map state that runs each test case through the candidate version, a Lambda validator, and a custom CloudWatch metric with an alarm",
+     "correct": true,
+     "explain": "This pattern runs the suite at scale, checks output structure, and surfaces pass-rate regressions through CloudWatch alarms before the alias moves."
+    },
+    {
+     "text": "Compare three prompt variants side by side in the Prompt Management console",
+     "correct": false,
+     "explain": "Side-by-side comparison is a manual authoring aid, not an automated regression suite with metrics and alarms."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map.html"
+  },
+  {
+   "id": "s1-022",
+   "domain": "d1",
+   "tasks": [
+    "1.6"
+   ],
+   "type": "single",
+   "q": "A company wants a sequence of prompts that classifies an incoming ticket, branches on the classification, and calls a different prompt for each branch, using a Bedrock-native approach with as little code as possible. Which solution fits best?",
+   "options": [
+    {
+     "text": "Amazon Bedrock Flows with Prompt nodes and a Condition node",
+     "correct": true,
+     "explain": "Flows chains Prompt nodes and uses Condition nodes to branch on model output in a visual, low-code workflow."
+    },
+    {
+     "text": "Amazon Lex with an intent for each ticket type",
+     "correct": false,
+     "explain": "Lex handles conversational intents and slots; it is not a prompt-chaining tool."
+    },
+    {
+     "text": "AWS Step Functions with Lambda functions for every step",
+     "correct": false,
+     "explain": "Step Functions is valid, particularly for retries and human approval, but it needs more custom code than the Bedrock-native low-code option."
+    },
+    {
+     "text": "One large prompt that includes every branch in its instructions",
+     "correct": false,
+     "explain": "A single prompt cannot enforce deterministic branching and makes governance and testing harder."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html"
+  },
+  {
+   "id": "s1-023",
+   "domain": "d1",
+   "tasks": [
+    "1.6"
+   ],
+   "type": "single",
+   "q": "A prompt chain must call a model, retry on throttling with backoff, run two branches in parallel, pause for a human approval, and call a non-Bedrock service. Which orchestration should be used?",
+   "options": [
+    {
+     "text": "Amazon Bedrock Flows with an Iterator node",
+     "correct": false,
+     "explain": "Iterator processes array items one at a time and does not provide human approval or general parallel orchestration."
+    },
+    {
+     "text": "AWS Step Functions with the Bedrock InvokeModel integration",
+     "correct": true,
+     "explain": "Step Functions provides retries, parallel branches, wait-for-approval patterns and integrations with many AWS services, which Bedrock Flows does not cover."
+    },
+    {
+     "text": "Amazon Bedrock Guardrails with ApplyGuardrail",
+     "correct": false,
+     "explain": "Guardrails evaluate content against policies and do not coordinate multi-step workflows."
+    },
+    {
+     "text": "Bedrock Prompt Management variants",
+     "correct": false,
+     "explain": "Variants compare prompt alternatives; they do not orchestrate steps."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/flows.html"
+  },
+  {
+   "id": "s1-024",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "single",
+   "q": "A travel company is building an agent on Amazon Bedrock AgentCore. Returning customers expect the agent to remember their seat and meal preferences from conversations weeks ago, without developers stuffing history into every prompt. Which capability should the team use?",
+   "options": [
+    {
+     "text": "AgentCore Memory short-term memory only",
+     "correct": false,
+     "explain": "Short-term memory captures turn-by-turn interactions within a single session and does not carry insights across sessions."
+    },
+    {
+     "text": "AgentCore Memory long-term memory",
+     "correct": true,
+     "explain": "Long-term memory extracts and stores insights such as preferences and facts across sessions so the agent can personalize later conversations."
+    },
+    {
+     "text": "Increase the conversation window of the Strands sliding-window manager",
+     "correct": false,
+     "explain": "A sliding window trims the history within a conversation and does not persist information across sessions."
+    },
+    {
+     "text": "AgentCore Code Interpreter",
+     "correct": false,
+     "explain": "Code Interpreter lets an agent run code in a sandbox; it does not store user preferences."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html"
+  },
+  {
+   "id": "s1-025",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "multi",
+   "q": "A Step Functions workflow runs an agent loop in which a model chooses tools until it considers the task done. The team must prevent runaway loops that consume tokens. Which TWO measures should they implement? Choose TWO.",
+   "options": [
+    {
+     "text": "Rely on the 900-second Lambda timeout as the loop guard",
+     "correct": false,
+     "explain": "The Lambda maximum bounds one invocation, not the number of loop iterations in a workflow, and the cost accrues before it fires."
+    },
+    {
+     "text": "Track an iteration counter in state and use a Choice state to exit when a maximum is reached",
+     "correct": true,
+     "explain": "A Choice state can enforce a deterministic stop condition independent of the model."
+    },
+    {
+     "text": "Use an Express workflow so that the loop is automatically bounded",
+     "correct": false,
+     "explain": "Express workflows are limited to five minutes, but that is not a loop-control design and they do not support callbacks or .sync patterns."
+    },
+    {
+     "text": "Add \"stop after five tool calls\" to the system prompt and trust the model",
+     "correct": false,
+     "explain": "Prompt instructions are not an enforced control; the model can ignore them, so limits belong in the workflow."
+    },
+    {
+     "text": "Set TimeoutSeconds on task states and bound retries with MaxAttempts",
+     "correct": true,
+     "explain": "Task timeouts and bounded retries cap how long and how many times a step can run, which limits cost."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+  },
+  {
+   "id": "s1-026",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "single",
+   "q": "A document-review system sends each contract to three specialized foundation models (a clause extractor, a risk scorer and a summarizer) and combines the outputs into one report. The three tasks are independent. Which design minimizes end-to-end latency while keeping orchestration declarative?",
+   "options": [
+    {
+     "text": "A single Lambda function that calls the three models one after another",
+     "correct": false,
+     "explain": "Sequential calls add the latencies together and hide the orchestration inside code."
+    },
+    {
+     "text": "A Step Functions Choice state that selects only one of the models",
+     "correct": false,
+     "explain": "Choice routes to a single branch; the requirement is to run all three tasks."
+    },
+    {
+     "text": "A Step Functions Parallel state with one branch per model, followed by an aggregation Lambda function",
+     "correct": true,
+     "explain": "Parallel runs branches concurrently, and a Lambda function can merge the results, which keeps latency near that of the slowest branch."
+    },
+    {
+     "text": "Amazon Bedrock intelligent prompt routing across the three models",
+     "correct": false,
+     "explain": "Prompt routing chooses between two models of one family per request; it does not fan out different tasks."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/step-functions/latest/dg/state-parallel.html"
+  },
+  {
+   "id": "s1-027",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "single",
+   "q": "An agent workflow drafts loan decisions, and a human underwriter must approve each one. Reviews can take several days, and the workflow must resume with the approver's decision. Which implementation is appropriate?",
+   "options": [
+    {
+     "text": "An Express workflow that polls a DynamoDB table every second",
+     "correct": false,
+     "explain": "Express workflows run for at most five minutes and do not support callback task tokens."
+    },
+    {
+     "text": "A Standard workflow using the .sync integration pattern to wait on the reviewer",
+     "correct": false,
+     "explain": ".sync waits for an AWS service job to complete; it is not a way to wait for a human response."
+    },
+    {
+     "text": "A Lambda function that sleeps and polls for the decision until it arrives",
+     "correct": false,
+     "explain": "Lambda has a 900-second maximum, so it cannot wait several days."
+    },
+    {
+     "text": "A Standard workflow task with .waitForTaskToken that sends the token to the reviewer, and SendTaskSuccess when they decide",
+     "correct": true,
+     "explain": "Standard workflows can pause with a task token for up to the one-year execution limit and resume when the token is returned."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html"
+  },
+  {
+   "id": "s1-028",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "single",
+   "q": "A Strands Agents developer defines two Python tools, one that looks up an order and one that looks up a shipment. The agent frequently calls the wrong one because both have vague names and no documentation. What is the most direct fix?",
+   "options": [
+    {
+     "text": "Increase the number of retries for tool calls",
+     "correct": false,
+     "explain": "Retries repeat a call to the wrong tool; they do not improve selection."
+    },
+    {
+     "text": "Store the tool descriptions in agent state",
+     "correct": false,
+     "explain": "Agent state is not sent to the model, so the model never sees descriptions placed there."
+    },
+    {
+     "text": "Place both tools in a single function that accepts a mode argument",
+     "correct": false,
+     "explain": "Merging the tools hides their purposes and makes selection harder, not easier."
+    },
+    {
+     "text": "Give each @tool function a clear docstring and type hints that describe when to use it and what its parameters mean",
+     "correct": true,
+     "explain": "The @tool decorator builds the tool specification from the function docstring and type hints, so clear descriptions guide the model's choice."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html"
+  },
+  {
+   "id": "s1-029",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "single",
+   "q": "A company exposes a simple, stateless order-status lookup as a Model Context Protocol (MCP) server for its agents. It is called sporadically and should cost as little as possible to operate. Where should the MCP server be hosted?",
+   "options": [
+    {
+     "text": "On AWS Lambda",
+     "correct": true,
+     "explain": "Lambda is the lightweight, pay-per-use choice for stateless MCP tools called sporadically."
+    },
+    {
+     "text": "On an Amazon EC2 instance in an Auto Scaling group",
+     "correct": false,
+     "explain": "This adds server management and idle cost without any benefit for a lightweight stateless tool."
+    },
+    {
+     "text": "On Amazon ECS, which is the recommended host for simple stateless tools",
+     "correct": false,
+     "explain": "ECS suits complex or stateful tools, so running it always on for a sporadic lookup is excess cost and operations."
+    },
+    {
+     "text": "Inside the Bedrock Guardrails configuration",
+     "correct": false,
+     "explain": "Guardrails evaluate content; they do not host tool servers."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01-domain2.html"
+  },
+  {
+   "id": "s1-030",
+   "domain": "d2",
+   "tasks": [
+    "2.2"
+   ],
+   "type": "single",
+   "q": "A company fine-tuned a model in Amazon Bedrock and now serves it to a customer-facing application with steady, high request volume. What is required to invoke the customized model?",
+   "options": [
+    {
+     "text": "Use Amazon Bedrock batch inference for the interactive traffic",
+     "correct": false,
+     "explain": "Batch inference processes offline jobs asynchronously and is not intended for interactive customer-facing traffic."
+    },
+    {
+     "text": "Purchase Provisioned Throughput for the custom model",
+     "correct": true,
+     "explain": "A Bedrock-customized model must be used through Provisioned Throughput, billed hourly by the number of model units and chosen commitment term."
+    },
+    {
+     "text": "Wrap the custom model in a cross-Region inference profile",
+     "correct": false,
+     "explain": "Inference profiles currently do not support Provisioned Throughput and do not replace the requirement for it."
+    },
+    {
+     "text": "Nothing extra; custom models are invoked on demand at the base-model price",
+     "correct": false,
+     "explain": "Customized models cannot be invoked on demand; they must be served with Provisioned Throughput."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html"
+  },
+  {
+   "id": "s1-031",
+   "domain": "d2",
+   "tasks": [
+    "2.2"
+   ],
+   "type": "single",
+   "q": "A team deploys a very large open-weight LLM (more than 40 GB of weights) to a SageMaker AI real-time endpoint. Endpoint creation repeatedly fails while the model artifacts are still being downloaded to the container. Which setting should they raise first?",
+   "options": [
+    {
+     "text": "The Bedrock Provisioned Throughput commitment term",
+     "correct": false,
+     "explain": "Provisioned Throughput is a Bedrock feature unrelated to SageMaker endpoint creation."
+    },
+    {
+     "text": "ModelDataDownloadTimeoutInSeconds on the endpoint production variant",
+     "correct": true,
+     "explain": "This production variant setting extends the time allowed to download model data and is the one to raise for models over roughly 40 GB."
+    },
+    {
+     "text": "ContainerStartupHealthCheckTimeoutInSeconds, because the failure is a health-check timeout",
+     "correct": false,
+     "explain": "That parameter addresses slow container startup health checks; the described failure occurs during the model download itself."
+    },
+    {
+     "text": "The Lambda function timeout of the calling application",
+     "correct": false,
+     "explain": "The failure occurs when the endpoint is created, long before any application call reaches it."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/large-model-inference-hosting.html"
+  },
+  {
+   "id": "s1-032",
+   "domain": "d2",
+   "tasks": [
+    "2.3"
+   ],
+   "type": "single",
+   "q": "An order management system on premises emits bursts of events that should be summarized by a foundation model. Callers do not need an immediate response, and the model's token quota is frequently exceeded during bursts. Which design protects the quota most simply?",
+   "options": [
+    {
+     "text": "Call InvokeModel from a Lambda function with unlimited retries",
+     "correct": false,
+     "explain": "Unbounded retries amplify load during sustained throttling."
+    },
+    {
+     "text": "Put the events on an Amazon SQS queue and process them with a Lambda function that has limited concurrency, using idempotent handlers",
+     "correct": true,
+     "explain": "A queue buffers bursts and lets you control the rate of Bedrock calls; Lambda with SQS is at-least-once, so handlers must be idempotent."
+    },
+    {
+     "text": "Have the legacy system call Converse synchronously for each event",
+     "correct": false,
+     "explain": "Synchronous calls pass every burst straight to Bedrock, which causes throttling."
+    },
+    {
+     "text": "Increase the API Gateway account-level throttle",
+     "correct": false,
+     "explain": "API Gateway throttles requests, not tokens, so it cannot protect a token-based Bedrock quota."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"
+  },
+  {
+   "id": "s1-033",
+   "domain": "d2",
+   "tasks": [
+    "2.3"
+   ],
+   "type": "single",
+   "q": "A company wants its workforce, authenticated by a corporate identity provider, to use Amazon Bedrock through the CLI and SDKs with temporary credentials and no long-lived access keys. Which approach is recommended?",
+   "options": [
+    {
+     "text": "Generate long-term Bedrock API keys for all employees",
+     "correct": false,
+     "explain": "Long-term keys create an IAM user and are recommended only for exploration."
+    },
+    {
+     "text": "Federate the identity provider with AWS IAM Identity Center and assign permission sets that allow Bedrock actions",
+     "correct": true,
+     "explain": "Identity Center gives workforce users federated access with temporary role credentials, which is the recommended method for human users."
+    },
+    {
+     "text": "Use an Amazon Cognito identity pool for the employees",
+     "correct": false,
+     "explain": "Cognito identity pools are designed for application end users; workforce SSO is the role of IAM Identity Center."
+    },
+    {
+     "text": "Create an IAM user per employee and distribute access keys",
+     "correct": false,
+     "explain": "IAM users with long-term keys are the opposite of the temporary-credential requirement."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html"
+  },
+  {
+   "id": "s1-034",
+   "domain": "d2",
+   "tasks": [
+    "2.3"
+   ],
+   "type": "single",
+   "q": "A retailer runs applications in its data center, connected to AWS with Direct Connect. Security requires that calls to Amazon Bedrock never traverse the public internet. Which solution meets this?",
+   "options": [
+    {
+     "text": "A NAT gateway in a public subnet",
+     "correct": false,
+     "explain": "A NAT gateway sends traffic to the public service endpoint through an internet gateway, so traffic still uses public routes."
+    },
+    {
+     "text": "An AWS Wavelength Zone",
+     "correct": false,
+     "explain": "Wavelength places compute in carrier networks for low-latency mobile access; it does not provide private access to Bedrock."
+    },
+    {
+     "text": "AWS Outposts running the foundation model locally",
+     "correct": false,
+     "explain": "Outposts extends AWS infrastructure on premises, but Bedrock inference remains a Regional service call."
+    },
+    {
+     "text": "A VPC interface endpoint (AWS PrivateLink) for bedrock-runtime, reached over the Direct Connect connection",
+     "correct": true,
+     "explain": "PrivateLink interface endpoints provide private connectivity to the bedrock-runtime service, and on-premises networks can reach them through VPC connectivity."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+  },
+  {
+   "id": "s1-035",
+   "domain": "d2",
+   "tasks": [
+    "2.3"
+   ],
+   "type": "multi",
+   "q": "Several teams call foundation models from different providers. The platform group wants a central GenAI gateway that enforces guardrails, issues per-team keys, and keeps provider API keys out of application code. Which TWO design elements fit? Choose TWO.",
+   "options": [
+    {
+     "text": "Give each team direct long-term provider keys stored in environment variables",
+     "correct": false,
+     "explain": "This spreads secrets across applications, the opposite of central control."
+    },
+    {
+     "text": "Keep provider credentials in AWS Secrets Manager and issue teams virtual keys at the gateway",
+     "correct": true,
+     "explain": "Central secret storage and gateway-issued keys keep provider credentials out of application code and enable per-team tracking."
+    },
+    {
+     "text": "Open outbound internet access from every application to each provider",
+     "correct": false,
+     "explain": "This bypasses the gateway and its controls."
+    },
+    {
+     "text": "Rely on API Gateway throttling to meter token usage per team",
+     "correct": false,
+     "explain": "API Gateway meters requests, not tokens."
+    },
+    {
+     "text": "Call ApplyGuardrail in the gateway so that content is checked even for models outside Bedrock",
+     "correct": true,
+     "explain": "ApplyGuardrail evaluates text against a guardrail without invoking a model, so the gateway can guard any provider."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html"
+  },
+  {
+   "id": "s1-036",
+   "domain": "d2",
+   "tasks": [
+    "2.4"
+   ],
+   "type": "single",
+   "q": "A publisher needs to summarize two million archived articles. There is no latency requirement, and results should be written to Amazon S3 with an event when the job completes. Which approach is the most appropriate?",
+   "options": [
+    {
+     "text": "ConverseStream behind a WebSocket API",
+     "correct": false,
+     "explain": "Streaming interfaces serve interactive users, not offline bulk jobs."
+    },
+    {
+     "text": "A Lambda function loop calling InvokeModel for each article",
+     "correct": false,
+     "explain": "A loop must handle throttling, retries and timeouts itself and is not designed for offline bulk processing."
+    },
+    {
+     "text": "Provisioned Throughput with a synchronous API Gateway front end",
+     "correct": false,
+     "explain": "This commits hourly spend for a one-time job and synchronous calls hit gateway timeouts."
+    },
+    {
+     "text": "Bedrock batch inference reading prompts from S3, with an EventBridge rule on job state changes",
+     "correct": true,
+     "explain": "Batch inference processes prompt files asynchronously from S3 to S3, and job state changes are available as EventBridge events."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html"
+  },
+  {
+   "id": "s1-037",
+   "domain": "d2",
+   "tasks": [
+    "2.4"
+   ],
+   "type": "single",
+   "q": "A collaboration product needs two-way, real-time chat with an assistant. The server must push generated tokens to the connected browser as they arrive and also accept follow-up messages on the same connection. Which API design fits?",
+   "options": [
+    {
+     "text": "A Lambda function URL with buffered response",
+     "correct": false,
+     "explain": "A buffered response has no incremental delivery, and it is one-way."
+    },
+    {
+     "text": "An API Gateway WebSocket API, with a Lambda function that calls ConverseStream and posts tokens through the @connections API",
+     "correct": true,
+     "explain": "WebSocket APIs keep a persistent bi-directional connection, and the @connections callback API lets the backend push each chunk to the client."
+    },
+    {
+     "text": "A REST API with response transfer mode BUFFERED",
+     "correct": false,
+     "explain": "Buffered responses return only after generation completes, so users see nothing until the end."
+    },
+    {
+     "text": "An API Gateway REST API with client polling every second",
+     "correct": false,
+     "explain": "Polling adds latency and load and does not provide a persistent connection."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-overview.html"
+  },
+  {
+   "id": "s1-038",
+   "domain": "d2",
+   "tasks": [
+    "2.4"
+   ],
+   "type": "multi",
+   "q": "During peak hours an application receives sustained HTTP 503 errors from Amazon Bedrock runtime calls, while the account is well under its token quotas. Which TWO actions are appropriate? Choose TWO.",
+   "options": [
+    {
+     "text": "Retry with exponential backoff and jitter within a bounded attempt budget",
+     "correct": true,
+     "explain": "Bounded backoff with jitter handles transient capacity errors without creating a retry storm."
+    },
+    {
+     "text": "Request a tokens-per-minute quota increase",
+     "correct": false,
+     "explain": "A 503 signals temporary capacity unavailability rather than a quota breach, so raising the quota will not resolve it."
+    },
+    {
+     "text": "Raise max_tokens so each call completes more work",
+     "correct": false,
+     "explain": "A larger max_tokens reserves more quota per request and does nothing about capacity errors."
+    },
+    {
+     "text": "Remove the retry cap so that every request eventually succeeds",
+     "correct": false,
+     "explain": "Unbounded retries amplify load during sustained errors."
+    },
+    {
+     "text": "Use a cross-Region inference profile to spread requests across Regions",
+     "correct": true,
+     "explain": "Cross-Region inference absorbs capacity pressure in one Region by routing to others and is a documented mitigation for sustained capacity errors."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html"
+  },
+  {
+   "id": "s1-039",
+   "domain": "d2",
+   "tasks": [
+    "2.5"
+   ],
+   "type": "multi",
+   "q": "A team enables response streaming on an API Gateway REST API that fronts a Lambda function calling ConverseStream. Which TWO statements about this configuration are correct? Choose TWO.",
+   "options": [
+    {
+     "text": "Endpoint caching can be enabled to speed up repeated streamed answers",
+     "correct": false,
+     "explain": "Streaming responses do not support endpoint caching."
+    },
+    {
+     "text": "The feature is available on WebSocket APIs as the stream transfer mode",
+     "correct": false,
+     "explain": "Transfer mode STREAM is a REST API setting."
+    },
+    {
+     "text": "The integration must be HTTP_PROXY or AWS_PROXY",
+     "correct": true,
+     "explain": "Response streaming is available only with proxy integration types."
+    },
+    {
+     "text": "Streamed responses can run longer than the standard 29-second integration timeout",
+     "correct": true,
+     "explain": "Streaming responses can run up to 15 minutes, which exceeds the default 29-second limit and the 10 MB response size limit."
+    },
+    {
+     "text": "VTL mapping templates can transform the streamed response body",
+     "correct": false,
+     "explain": "Streaming does not support VTL response transformations."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode.html"
+  },
+  {
+   "id": "s1-040",
+   "domain": "d2",
+   "tasks": [
+    "2.5"
+   ],
+   "type": "single",
+   "q": "A front-end team with TypeScript skills wants to ship a multi-turn, streaming chat interface in a web app. Conversation history should be stored automatically with per-user ownership, with minimal backend code. Which service feature fits?",
+   "options": [
+    {
+     "text": "Amazon Bedrock Flows with an Iterator node",
+     "correct": false,
+     "explain": "Flows build backend workflows and do not provide a front-end chat component or per-user conversation storage."
+    },
+    {
+     "text": "AWS Amplify AI kit generation route (a.generation())",
+     "correct": false,
+     "explain": "A generation route handles a single synchronous request and does not provide a persisted multi-turn conversation."
+    },
+    {
+     "text": "AWS Amplify AI kit conversation route (a.conversation()) with the AIConversation component",
+     "correct": true,
+     "explain": "The conversation route supports streaming multi-turn chat, stores history in DynamoDB with owner-based authorization, and ships UI hooks and components."
+    },
+    {
+     "text": "Amazon Q Developer in the IDE",
+     "correct": false,
+     "explain": "Q Developer assists developers writing code; it does not provide an application chat feature for end users."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html"
+  },
+  {
+   "id": "s1-041",
+   "domain": "d2",
+   "tasks": [
+    "2.5"
+   ],
+   "type": "single",
+   "q": "A CRM platform emits a \"case created\" event. The business wants an AI-generated summary and suggested reply attached to each new case, with loose coupling between the CRM and the AI code. Which design is the simplest?",
+   "options": [
+    {
+     "text": "A Bedrock Guardrail attached to the CRM database",
+     "correct": false,
+     "explain": "Guardrails do not integrate with CRM databases or generate summaries."
+    },
+    {
+     "text": "Rewrite the CRM to call Bedrock from its core code",
+     "correct": false,
+     "explain": "Embedding model calls in the CRM core creates tight coupling and a risky change to a business system."
+    },
+    {
+     "text": "An EventBridge rule on the event that invokes a Lambda function, which calls Converse and writes the result back through the CRM API",
+     "correct": true,
+     "explain": "Event-driven Lambda integration enhances the existing application without modifying its core and keeps the AI logic loosely coupled."
+    },
+    {
+     "text": "Run SageMaker Data Wrangler on the case table",
+     "correct": false,
+     "explain": "Data Wrangler prepares datasets for ML; it does not react to events or write back summaries."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+  },
+  {
+   "id": "s1-042",
+   "domain": "d2",
+   "tasks": [
+    "2.5"
+   ],
+   "type": "single",
+   "q": "A company is building a customer-service platform with separate specialist agents for billing, orders and technical support. A component must classify each incoming query and route it to the right agent while maintaining conversation context. Which open-source framework is designed for this?",
+   "options": [
+    {
+     "text": "Amazon Bedrock Guardrails",
+     "correct": false,
+     "explain": "Guardrails apply safety policies to content rather than routing to agents."
+    },
+    {
+     "text": "AWS Agent Squad",
+     "correct": true,
+     "explain": "Agent Squad uses a classifier to route queries to specialist agents and keeps conversation context through pluggable storage."
+    },
+    {
+     "text": "Amazon Bedrock Data Automation",
+     "correct": false,
+     "explain": "Data Automation extracts structured data from multimodal content and does not coordinate agents."
+    },
+    {
+     "text": "AWS Step Functions Express workflows",
+     "correct": false,
+     "explain": "Express workflows can route deterministically but do not provide an intent classifier and conversation storage as a framework."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html"
+  },
+  {
+   "id": "s1-043",
+   "domain": "d2",
+   "tasks": [
+    "2.5"
+   ],
+   "type": "single",
+   "q": "Users report occasional slow answers from a RAG chatbot built with API Gateway, Lambda, a Bedrock knowledge base and a foundation model. The team needs to see which hop in each request contributes the most latency. What should they enable?",
+   "options": [
+    {
+     "text": "AWS X-Ray tracing across API Gateway and Lambda, with the trace map to compare segment durations",
+     "correct": true,
+     "explain": "X-Ray traces requests across service boundaries and shows where time is spent per segment."
+    },
+    {
+     "text": "Amazon Macie on the knowledge base bucket",
+     "correct": false,
+     "explain": "Macie finds sensitive data and has no role in request latency analysis."
+    },
+    {
+     "text": "AWS Config rules on the Lambda function",
+     "correct": false,
+     "explain": "Config evaluates resource configuration compliance, not request latency."
+    },
+    {
+     "text": "Bedrock model invocation logging only",
+     "correct": false,
+     "explain": "Invocation logs capture prompt and response detail but are not a hop-by-hop latency view."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+  },
+  {
+   "id": "s1-044",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "single",
+   "q": "A developer attaches a guardrail with the prompt attack filter to InvokeModel calls. Red-team testing shows that jailbreak text placed in the user portion of the prompt template is not being detected. What must the developer do?",
+   "options": [
+    {
+     "text": "Wrap the user input in amazon-bedrock-guardrails-guardContent tags with a random suffix generated for each request",
+     "correct": true,
+     "explain": "With InvokeModel, the prompt attack filter evaluates only content inside input tags, and a unique suffix per request prevents tag-closing injection."
+    },
+    {
+     "text": "Wrap the whole prompt, including the system instructions, in a single guardContent tag with a fixed suffix",
+     "correct": false,
+     "explain": "Only the untrusted user input should be tagged, and a static suffix lets an attacker close the tag and inject text; a random suffix per request is required."
+    },
+    {
+     "text": "Switch the content filter strength from HIGH to NONE",
+     "correct": false,
+     "explain": "Lowering strength reduces detection; it is not the cause of missing evaluations."
+    },
+    {
+     "text": "Remove the guardrail and rely on the model provider to refuse jailbreaks",
+     "correct": false,
+     "explain": "Provider-level refusals are not a configurable, auditable control and the requirement is to apply the guardrail."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-tagging.html"
+  },
+  {
+   "id": "s1-045",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "single",
+   "q": "A banking assistant must keep answering customers when the model includes a Social Security number in a response, but the number must not be shown. Which guardrail configuration meets this?",
+   "options": [
+    {
+     "text": "A contextual grounding check with a threshold of 0.99",
+     "correct": false,
+     "explain": "Grounding checks compare answers with a source for hallucination; they do not detect PII."
+    },
+    {
+     "text": "A sensitive information filter with the ANONYMIZE action on the SSN entity for output",
+     "correct": true,
+     "explain": "ANONYMIZE masks the detected entity with a placeholder while the rest of the response is returned."
+    },
+    {
+     "text": "A denied topic named \"SSN\"",
+     "correct": false,
+     "explain": "Denied topics block conversation subjects; they are not designed to mask individual values inside an otherwise valid answer."
+    },
+    {
+     "text": "A sensitive information filter with the BLOCK action on the SSN entity",
+     "correct": false,
+     "explain": "BLOCK replaces the entire response with the blocked message, so the customer gets no useful answer."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html"
+  },
+  {
+   "id": "s1-046",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "single",
+   "q": "A RAG assistant sometimes adds claims that are not supported by the retrieved policy passages. The team wants Amazon Bedrock Guardrails to detect and block these unsupported responses. Which feature, and which inputs, are required?",
+   "options": [
+    {
+     "text": "Content filters at HIGH strength on the hate and misconduct categories",
+     "correct": false,
+     "explain": "Content filters detect harmful categories and do not compare an answer with a source."
+    },
+    {
+     "text": "A contextual grounding check with the retrieved passages as the grounding source, plus the user query",
+     "correct": true,
+     "explain": "The grounding check scores grounding and relevance of the model output against a source and query, and blocks responses below the threshold."
+    },
+    {
+     "text": "A denied topic describing \"unsupported claims\"",
+     "correct": false,
+     "explain": "Denied topics block subjects by definition and cannot verify support from retrieved content."
+    },
+    {
+     "text": "A word filter listing phrases that hallucinations usually contain",
+     "correct": false,
+     "explain": "Word filters match fixed text and cannot judge factual support."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html"
+  },
+  {
+   "id": "s1-047",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "multi",
+   "q": "An internal assistant must be protected in depth against misuse. The security architect wants controls that fail independently. Which TWO layers should be combined? Choose TWO.",
+   "options": [
+    {
+     "text": "Bedrock Guardrails on inputs and outputs, with a Lambda post-processing check that validates output against schema and policy rules",
+     "correct": true,
+     "explain": "Managed guardrails plus deterministic validation of the output give separate checks with different failure modes."
+    },
+    {
+     "text": "Increasing the model temperature to make unsafe outputs less likely",
+     "correct": false,
+     "explain": "Temperature affects randomness, not safety, and higher values can make outputs less predictable."
+    },
+    {
+     "text": "A single system prompt line that tells the model to refuse unsafe requests",
+     "correct": false,
+     "explain": "A prompt is behavioral guidance only; relying on it alone gives one layer that can be bypassed."
+    },
+    {
+     "text": "Disabling model invocation logging so that sensitive text is not retained",
+     "correct": false,
+     "explain": "Removing logs reduces auditability and is not a protective control against misuse."
+    },
+    {
+     "text": "AWS WAF and request validation at API Gateway, ahead of any model call",
+     "correct": true,
+     "explain": "Edge filtering stops malformed, abusive or oversized requests before they reach the model, adding an independent layer."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html"
+  },
+  {
+   "id": "s1-048",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "single",
+   "q": "A security team wants to regularly test a production guardrail against new jailbreak techniques and block promotion of a new guardrail version if the results worsen. Which design pattern fits?",
+   "options": [
+    {
+     "text": "A scheduled workflow that sends a red-team prompt suite to the guardrail version, scores responses with LLM-as-a-judge metrics such as Harmfulness and Refusal, and gates promotion on thresholds",
+     "correct": true,
+     "explain": "Automated adversarial suites scored with Bedrock judge metrics give repeatable evidence and a release gate."
+    },
+    {
+     "text": "Set every content filter to its highest strength permanently",
+     "correct": false,
+     "explain": "Maximum strength is not a test; it can over-block and does not verify protection against new techniques."
+    },
+    {
+     "text": "Enable AWS CloudTrail data events and review them quarterly",
+     "correct": false,
+     "explain": "CloudTrail records API activity; it does not run adversarial tests or score guardrail effectiveness."
+    },
+    {
+     "text": "Test manually in the console after each release",
+     "correct": false,
+     "explain": "Manual spot checks are not systematic and do not gate promotion."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-metrics.html"
+  },
+  {
+   "id": "s1-049",
+   "domain": "d3",
+   "tasks": [
+    "3.2"
+   ],
+   "type": "single",
+   "q": "A company runs a GenAI application in private subnets. Security wants to ensure that, through the VPC path, the application can invoke only two approved foundation models. Which control provides this?",
+   "options": [
+    {
+     "text": "A route table entry for each model",
+     "correct": false,
+     "explain": "Route tables direct network traffic and have no concept of foundation models."
+    },
+    {
+     "text": "A VPC endpoint policy on the bedrock-runtime interface endpoint that allows invocation of only those model ARNs",
+     "correct": true,
+     "explain": "Endpoint policies restrict which actions and resources can be used through the endpoint; the default policy allows full access."
+    },
+    {
+     "text": "A NAT gateway with a network ACL",
+     "correct": false,
+     "explain": "Network ACLs operate on IP and port and cannot distinguish Bedrock models."
+    },
+    {
+     "text": "A security group on the application that lists model names",
+     "correct": false,
+     "explain": "Security groups filter by protocol, port and address, not by Bedrock API action or model."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html"
+  },
+  {
+   "id": "s1-050",
+   "domain": "d3",
+   "tasks": [
+    "3.2"
+   ],
+   "type": "single",
+   "q": "Before ingesting a large set of documents into a Bedrock knowledge base, a company must discover which objects in its S3 buckets contain personal data so that they can be quarantined. Which service should be used?",
+   "options": [
+    {
+     "text": "Amazon Bedrock Guardrails sensitive information filter",
+     "correct": false,
+     "explain": "Guardrails filter prompts and responses at inference time; they do not scan stored objects."
+    },
+    {
+     "text": "Amazon Comprehend real-time DetectPiiEntities on every object",
+     "correct": false,
+     "explain": "Comprehend analyzes text you submit with size limits per call; it does not scan an S3 estate for sensitive data."
+    },
+    {
+     "text": "AWS Lake Formation column-level permissions",
+     "correct": false,
+     "explain": "Lake Formation controls access to cataloged data and does not detect sensitive content."
+    },
+    {
+     "text": "Amazon Macie",
+     "correct": true,
+     "explain": "Macie discovers sensitive data in S3 buckets using managed and custom data identifiers and reports findings."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+  },
+  {
+   "id": "s1-051",
+   "domain": "d3",
+   "tasks": [
+    "3.2"
+   ],
+   "type": "single",
+   "q": "Model invocation logging to CloudWatch Logs is enabled for audits. The security team finds customers' personal data in the stored prompts, even though a guardrail anonymizes PII in responses shown to users. Which control protects the stored log data?",
+   "options": [
+    {
+     "text": "A CloudWatch Logs data protection policy on the log group, with logs:Unmask granted only to privileged roles",
+     "correct": true,
+     "explain": "Data protection policies mask matched sensitive data at ingestion and in all egress paths, and only principals with logs:Unmask see raw values."
+    },
+    {
+     "text": "Raise the sensitive information filter threshold in the guardrail",
+     "correct": false,
+     "explain": "Guardrail masking applies to what the user sees; the original request is still captured in invocation logs."
+    },
+    {
+     "text": "Switch the invocation log destination from CloudWatch Logs to Amazon Macie",
+     "correct": false,
+     "explain": "Macie is not a log destination for invocation logs."
+    },
+    {
+     "text": "Enable asynchronous streaming mode on the guardrail",
+     "correct": false,
+     "explain": "Asynchronous streaming does not mask PII and has no effect on logs."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+  },
+  {
+   "id": "s1-052",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "single",
+   "q": "An auditor asks for documentation of each approved model's intended uses, risk rating, evaluation results, and known limitations, stored with versioning. Which AWS capability fits?",
+   "options": [
+    {
+     "text": "Amazon CloudWatch dashboards",
+     "correct": false,
+     "explain": "Dashboards display metrics and are not a governed documentation record."
+    },
+    {
+     "text": "Amazon SageMaker Model Cards",
+     "correct": true,
+     "explain": "Model cards record intended uses, risk rating, evaluation details and caveats, and edits create new immutable versions."
+    },
+    {
+     "text": "AWS Glue Data Catalog table properties",
+     "correct": false,
+     "explain": "The Data Catalog holds technical metadata about datasets, not model documentation."
+    },
+    {
+     "text": "AWS CloudTrail Event history",
+     "correct": false,
+     "explain": "Event history records recent API calls, not model documentation."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html"
+  },
+  {
+   "id": "s1-053",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "single",
+   "q": "A GenAI application must show users which source documents support each generated answer so that the claims can be traced. The app uses a Bedrock knowledge base. Which approach provides this?",
+   "options": [
+    {
+     "text": "Use Retrieve and strip the metadata before sending chunks to the model",
+     "correct": false,
+     "explain": "Removing metadata destroys the information needed for traceability."
+    },
+    {
+     "text": "Enable AWS Config on the S3 bucket",
+     "correct": false,
+     "explain": "Config records resource configuration changes and does not attribute generated sentences to sources."
+    },
+    {
+     "text": "Use RetrieveAndGenerate and surface the citations and retrievedReferences in the response",
+     "correct": true,
+     "explain": "RetrieveAndGenerate returns citations that map generated text spans to retrieved references with content, metadata and location."
+    },
+    {
+     "text": "Turn on VPC Flow Logs",
+     "correct": false,
+     "explain": "Flow logs capture network traffic metadata and do not link answers to documents."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve-generate.html"
+  },
+  {
+   "id": "s1-054",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "single",
+   "q": "A cloud governance team must guarantee that every Amazon Bedrock model invocation in all accounts of an organization is evaluated by an approved guardrail, even if developers omit guardrail settings. Which approach meets this requirement?",
+   "options": [
+    {
+     "text": "Use guardrail enforcement through an AWS Organizations Bedrock policy that references a numbered guardrail version",
+     "correct": true,
+     "explain": "Organization-level enforcement applies the guardrail to invocations regardless of application configuration, and requires a numeric version rather than DRAFT."
+    },
+    {
+     "text": "Ask each team to include the guardrail ID in application code and review it quarterly",
+     "correct": false,
+     "explain": "This depends on developers and is not enforced."
+    },
+    {
+     "text": "Publish a Well-Architected review checklist",
+     "correct": false,
+     "explain": "A checklist documents expectations and does not enforce them."
+    },
+    {
+     "text": "Attach the guardrail to the DRAFT version and share it",
+     "correct": false,
+     "explain": "Enforcement requires a numbered version, and sharing a guardrail does not force its use."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-enforcements.html"
+  },
+  {
+   "id": "s1-055",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "multi",
+   "q": "A regulated company wants near real-time detection of unusual guardrail interventions in its Bedrock workload and automatic response. Which TWO elements should be implemented? Choose TWO.",
+   "options": [
+    {
+     "text": "Review CloudTrail Event history weekly",
+     "correct": false,
+     "explain": "Manual weekly review is neither near real-time nor automated, and Event history covers only recent activity."
+    },
+    {
+     "text": "Document the policy in a SageMaker Model Card",
+     "correct": false,
+     "explain": "A model card is documentation and does not detect or remediate anything at runtime."
+    },
+    {
+     "text": "An EventBridge rule that invokes Lambda or Step Functions to notify and remediate when the alarm fires",
+     "correct": true,
+     "explain": "Alarm state changes can trigger automated workflows for notification or remediation."
+    },
+    {
+     "text": "A CloudWatch alarm on the guardrail metric InvocationsIntervened",
+     "correct": true,
+     "explain": "Guardrail metrics in the AWS/Bedrock/Guardrails namespace allow alarms when interventions spike."
+    },
+    {
+     "text": "Disable invocation logging to reduce noise",
+     "correct": false,
+     "explain": "Disabling logging removes evidence needed for investigation."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-guardrails-cw-metrics.html"
+  },
+  {
+   "id": "s1-056",
+   "domain": "d3",
+   "tasks": [
+    "3.4"
+   ],
+   "type": "single",
+   "q": "A bank wants customers of its Bedrock Agent assistant to see a short explanation of why the agent took an action, and compliance wants the same reasoning retained. What should the team use?",
+   "options": [
+    {
+     "text": "Provisioned Throughput metrics",
+     "correct": false,
+     "explain": "Throughput metrics show capacity usage and give no insight into agent reasoning."
+    },
+    {
+     "text": "Amazon Macie findings",
+     "correct": false,
+     "explain": "Macie reports sensitive data in S3, not agent rationale."
+    },
+    {
+     "text": "AWS CloudTrail logs of InvokeAgent",
+     "correct": false,
+     "explain": "CloudTrail shows API calls and identities but not the agent's reasoning steps."
+    },
+    {
+     "text": "Enable the agent trace on InvokeAgent and use the rationale from the orchestration trace",
+     "correct": true,
+     "explain": "Traces expose the agent's rationale, tool invocations and knowledge base lookups, which can be displayed and retained."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-trace.html"
+  },
+  {
+   "id": "s1-057",
+   "domain": "d3",
+   "tasks": [
+    "3.4"
+   ],
+   "type": "single",
+   "q": "A recruiting firm uses a foundation model to draft job descriptions and wants to measure at scale whether outputs contain stereotyping or harmful content across demographic prompt variants. Which AWS capability is the best fit?",
+   "options": [
+    {
+     "text": "Provisioned Throughput with a lower temperature",
+     "correct": false,
+     "explain": "Capacity and temperature settings do not measure bias."
+    },
+    {
+     "text": "Built-in CloudWatch fairness metrics for Bedrock",
+     "correct": false,
+     "explain": "There is no documented built-in CloudWatch fairness metric; CloudWatch only stores scores you publish."
+    },
+    {
+     "text": "SageMaker Clarify pre-training bias metrics on the prompt dataset",
+     "correct": false,
+     "explain": "Clarify bias metrics target ML datasets and models, and it is not a drop-in measure of FM output stereotyping."
+    },
+    {
+     "text": "A Bedrock model evaluation job using LLM-as-a-judge with built-in Stereotyping and Harmfulness metrics",
+     "correct": true,
+     "explain": "Judge-model evaluations score generated responses at scale using built-in responsible AI metrics such as Stereotyping, Harmfulness and Refusal."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+  },
+  {
+   "id": "s1-058",
+   "domain": "d3",
+   "tasks": [
+    "3.4"
+   ],
+   "type": "single",
+   "q": "A team converts a written content policy into a new Amazon Bedrock guardrail and worries that it will block legitimate requests. They want to observe how it behaves on live traffic before enforcing. What should they do?",
+   "options": [
+    {
+     "text": "Use Automated Reasoning in enforce mode",
+     "correct": false,
+     "explain": "Automated Reasoning checks operate in detect mode only and are a different capability from tuning content policy."
+    },
+    {
+     "text": "Create the guardrail but never attach it to the application",
+     "correct": false,
+     "explain": "An unattached guardrail produces no data on live traffic."
+    },
+    {
+     "text": "Configure the policy actions in detect mode (NONE) and review the findings before switching to BLOCK",
+     "correct": true,
+     "explain": "Detect mode reports what would have been flagged without taking action, which lets teams tune thresholds first."
+    },
+    {
+     "text": "Enforce with BLOCK immediately and adjust after complaints",
+     "correct": false,
+     "explain": "This disrupts legitimate users before false positives are known."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-components.html"
+  },
+  {
+   "id": "s1-059",
+   "domain": "d4",
+   "tasks": [
+    "4.1"
+   ],
+   "type": "single",
+   "q": "A legal research app sends a 40,000-token reference document as a fixed prefix with every user question, and the documents rarely change during a session. Users ask many different questions. The team wants to reduce input token cost and latency for the repeated prefix. What should they do?",
+   "options": [
+    {
+     "text": "Use batch inference for the interactive questions",
+     "correct": false,
+     "explain": "Batch inference is for offline jobs, and prompt caching is not supported with it."
+    },
+    {
+     "text": "Lower max_tokens to reduce the cost of the prefix",
+     "correct": false,
+     "explain": "max_tokens limits output length; it does not reduce the cost of input tokens."
+    },
+    {
+     "text": "Cache complete question and answer pairs in DynamoDB using an exact-match key",
+     "correct": false,
+     "explain": "Users ask many different questions, so exact-match answer caching would rarely hit and does nothing for the repeated prefix."
+    },
+    {
+     "text": "Enable Amazon Bedrock prompt caching with a cache checkpoint after the reference document",
+     "correct": true,
+     "explain": "Prompt caching stores the repeated prefix so later requests read it at a lower cache-read rate with reduced latency, while the model still answers each new question."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html"
+  },
+  {
+   "id": "s1-060",
+   "domain": "d4",
+   "tasks": [
+    "4.1"
+   ],
+   "type": "single",
+   "q": "A nightly job generates thousands of product descriptions. The results are needed by morning, and the team will accept variable latency in exchange for a lower price, but wants to keep using the standard synchronous Converse API. Which option best fits?",
+   "options": [
+    {
+     "text": "A global cross-Region inference profile used only for the savings",
+     "correct": false,
+     "explain": "A global profile gives about 10 percent savings but does not offer the discount of a latency-tolerant tier."
+    },
+    {
+     "text": "The Priority service tier",
+     "correct": false,
+     "explain": "Priority is a premium tier for the fastest responses, which is the opposite of the cost goal."
+    },
+    {
+     "text": "Provisioned Throughput with a 6-month commitment",
+     "correct": false,
+     "explain": "A long hourly commitment for a nightly job is not cost-effective."
+    },
+    {
+     "text": "The Flex service tier",
+     "correct": true,
+     "explain": "Flex provides a discount for workloads that tolerate variable latency and works through the standard runtime APIs."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.html"
+  },
+  {
+   "id": "s1-061",
+   "domain": "d4",
+   "tasks": [
+    "4.1"
+   ],
+   "type": "single",
+   "q": "A customer-support bot receives many questions that are worded differently but mean the same thing. The team wants to avoid invoking the foundation model for questions it has effectively already answered, while scoping the cache per tenant. Which approach fits?",
+   "options": [
+    {
+     "text": "A semantic cache that stores question embeddings and answers in a vector-capable store such as Amazon ElastiCache, with a similarity threshold and tenant-scoped keys",
+     "correct": true,
+     "explain": "Embedding similarity matches differently worded questions and returns a cached answer without a model call; tenant scoping prevents serving one tenant's answer to another."
+    },
+    {
+     "text": "A DynamoDB table keyed by a hash of the exact prompt text",
+     "correct": false,
+     "explain": "An exact-match key misses paraphrased questions, so hit rates would be low."
+    },
+    {
+     "text": "Provisioned Throughput for the foundation model",
+     "correct": false,
+     "explain": "This reserves capacity for the model and does not avoid invocations."
+    },
+    {
+     "text": "Bedrock prompt caching alone",
+     "correct": false,
+     "explain": "Prompt caching reduces the cost of a repeated prefix but still invokes the model for every request."
+    }
+   ],
+   "source": "https://aws.amazon.com/blogs/database/lower-cost-and-latency-for-ai-using-amazon-elasticache-as-a-semantic-cache-with-amazon-bedrock/"
+  },
+  {
+   "id": "s1-062",
+   "domain": "d4",
+   "tasks": [
+    "4.2"
+   ],
+   "type": "single",
+   "q": "A chat application takes 15 seconds to display any text, because the UI waits for the entire answer. Users abandon the page. The team needs to improve perceived responsiveness and measure it. What should they do?",
+   "options": [
+    {
+     "text": "Track the InvocationLatency metric and keep the buffered response",
+     "correct": false,
+     "explain": "InvocationLatency measures time to the last token, and a buffered response would still show nothing until the end."
+    },
+    {
+     "text": "Use batch inference to finish faster",
+     "correct": false,
+     "explain": "Batch inference is asynchronous and increases wait time for interactive users."
+    },
+    {
+     "text": "Raise max_tokens so that answers finish in one pass",
+     "correct": false,
+     "explain": "A larger max_tokens does not speed completion and can reserve more quota."
+    },
+    {
+     "text": "Use ConverseStream to render tokens as they arrive and track the TimeToFirstToken metric",
+     "correct": true,
+     "explain": "Streaming shows output incrementally, and TimeToFirstToken measures the delay until the first token, unlike InvocationLatency, which measures time to the last token."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-metrics.html"
+  },
+  {
+   "id": "s1-063",
+   "domain": "d4",
+   "tasks": [
+    "4.2"
+   ],
+   "type": "multi",
+   "q": "A RAG chatbot is slow and expensive. Invocation logs show prompts of about 9,000 input tokens (25 retrieved chunks) and outputs averaging 250 tokens, with max_tokens set to 4,096. Which TWO changes reduce latency and cost without hurting quality? Choose TWO.",
+   "options": [
+    {
+     "text": "Use metadata filters or a reranker so that fewer, more relevant chunks are sent to the model",
+     "correct": true,
+     "explain": "Reranking and filtering allow a wide candidate retrieval with a smaller final context, cutting input tokens."
+    },
+    {
+     "text": "Switch all documents to semantic chunking",
+     "correct": false,
+     "explain": "Semantic chunking adds FM cost at ingestion and does not shrink prompts by itself."
+    },
+    {
+     "text": "Set max_tokens to a realistic value based on observed output length",
+     "correct": true,
+     "explain": "A tighter cap bounds worst-case output and reduces the quota reserved at the start of each request."
+    },
+    {
+     "text": "Increase max_tokens to 8,192 to prevent truncation",
+     "correct": false,
+     "explain": "Outputs average 250 tokens, and a higher max_tokens only reserves more quota for each request."
+    },
+    {
+     "text": "Raise numberOfResults to retrieve more chunks",
+     "correct": false,
+     "explain": "More chunks enlarge the prompt, which increases cost and latency."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+  },
+  {
+   "id": "s1-064",
+   "domain": "d4",
+   "tasks": [
+    "4.2"
+   ],
+   "type": "single",
+   "q": "A Bedrock application receives ThrottlingException errors at peak, although the request rate is modest. Calls set max_tokens to 8,192, but responses average 300 tokens. What is the most likely cause and fix?",
+   "options": [
+    {
+     "text": "Input tokens plus max_tokens are deducted from the token quota at the start of each request, so lowering max_tokens to a realistic value increases effective concurrency",
+     "correct": true,
+     "explain": "Quota is reserved up front using max_tokens and reconciled afterwards, so an oversized value reduces how many requests can be admitted."
+    },
+    {
+     "text": "The model needs Provisioned Throughput for any traffic",
+     "correct": false,
+     "explain": "On-demand inference is suitable for many workloads; the cause here is reservation of unused output tokens."
+    },
+    {
+     "text": "The knowledge base chunk size is too small",
+     "correct": false,
+     "explain": "Chunk size affects retrieval and has no bearing on model throttling."
+    },
+    {
+     "text": "The account exceeded its request rate quota, so the fix is to add retries without delay",
+     "correct": false,
+     "explain": "Retrying immediately worsens throttling, and the described pattern points to token reservation rather than request rate."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html"
+  },
+  {
+   "id": "s1-065",
+   "domain": "d4",
+   "tasks": [
+    "4.3"
+   ],
+   "type": "single",
+   "q": "An operations team wants a ready-made view of Amazon Bedrock invocation counts, latency percentiles, errors, throttles and token usage across models, with minimal custom code. Which option should they choose?",
+   "options": [
+    {
+     "text": "Parse CloudTrail logs with Athena",
+     "correct": false,
+     "explain": "CloudTrail does not provide performance metrics such as latency percentiles or token counts."
+    },
+    {
+     "text": "The Amazon CloudWatch generative AI observability Model Invocations dashboard, based on AWS/Bedrock metrics",
+     "correct": true,
+     "explain": "CloudWatch provides a prebuilt dashboard for any Bedrock model showing latency, errors, throttles and token usage, built on the AWS/Bedrock metrics."
+    },
+    {
+     "text": "AWS Config conformance packs",
+     "correct": false,
+     "explain": "Config evaluates resource configuration and does not show runtime performance."
+    },
+    {
+     "text": "Amazon Macie dashboards",
+     "correct": false,
+     "explain": "Macie reports on sensitive data findings in S3."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GenAI-observability.html"
+  },
+  {
+   "id": "s1-066",
+   "domain": "d4",
+   "tasks": [
+    "4.3"
+   ],
+   "type": "single",
+   "q": "All CloudWatch metrics for a summarization service look normal, but business users say that summaries have slowly become less accurate over several weeks. The team needs a way to detect this proactively. What should they do?",
+   "options": [
+    {
+     "text": "Run a scheduled golden-dataset evaluation with a judge model and publish the scores as custom CloudWatch metrics with alarms",
+     "correct": true,
+     "explain": "A fixed golden set scored by a judge model detects quality drift that operational metrics cannot show."
+    },
+    {
+     "text": "Increase the log retention period of the invocation logs",
+     "correct": false,
+     "explain": "Longer retention preserves data but does not evaluate quality."
+    },
+    {
+     "text": "Enable AWS Cost Anomaly Detection",
+     "correct": false,
+     "explain": "Cost Anomaly Detection flags unusual spend, not answer accuracy."
+    },
+    {
+     "text": "Add a CloudWatch alarm on InvocationLatency",
+     "correct": false,
+     "explain": "Latency is already normal, and it says nothing about accuracy."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.html"
+  },
+  {
+   "id": "s1-067",
+   "domain": "d4",
+   "tasks": [
+    "4.3"
+   ],
+   "type": "single",
+   "q": "A RAG application's vector search on a managed Amazon OpenSearch Service domain becomes slow as the index grows, and queries start failing. Which metric should the team inspect to check whether the k-NN graphs are exceeding the memory available?",
+   "options": [
+    {
+     "text": "InvocationsIntervened",
+     "correct": false,
+     "explain": "This guardrail metric counts interventions and is unrelated to index memory."
+    },
+    {
+     "text": "KNNGraphMemoryUsage",
+     "correct": true,
+     "explain": "This OpenSearch k-NN statistic shows graph memory use, which is compared with the circuit breaker limit when graphs outgrow RAM."
+    },
+    {
+     "text": "TimeToFirstToken",
+     "correct": false,
+     "explain": "This measures streamed model responses, not the vector index."
+    },
+    {
+     "text": "InvocationThrottles",
+     "correct": false,
+     "explain": "This is a Bedrock runtime metric and does not describe OpenSearch memory."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html"
+  },
+  {
+   "id": "s1-068",
+   "domain": "d5",
+   "tasks": [
+    "5.1"
+   ],
+   "type": "single",
+   "q": "A fashion retailer needs to evaluate whether generated marketing copy matches its brand voice. Internal copywriters should rate and compare responses from two candidate models. Which Amazon Bedrock evaluation type fits?",
+   "options": [
+    {
+     "text": "RAG retrieve-only evaluation",
+     "correct": false,
+     "explain": "This type scores retrieved passages in a RAG pipeline, not generated copy."
+    },
+    {
+     "text": "A human-based evaluation job using a workteam of employees",
+     "correct": true,
+     "explain": "Human evaluation lets employees or subject-matter experts rate and compare responses from up to two models on subjective dimensions."
+    },
+    {
+     "text": "Programmatic evaluation with BERTScore",
+     "correct": false,
+     "explain": "Algorithmic metrics cannot capture subjective brand voice."
+    },
+    {
+     "text": "An evaluation of a single model with judge-model Builtin.Refusal",
+     "correct": false,
+     "explain": "The built-in Refusal metric measures whether the model refuses requests, not brand voice, and the task requires comparing two models."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-evaluation-type-human.html"
+  },
+  {
+   "id": "s1-069",
+   "domain": "d5",
+   "tasks": [
+    "5.1"
+   ],
+   "type": "single",
+   "q": "A team updates its Lambda-based GenAI function and wants to send 5 percent of traffic to the new version, then shift gradually and roll back automatically if CloudWatch alarms fire. Which approach fits?",
+   "options": [
+    {
+     "text": "Replace the function code in place and monitor manually",
+     "correct": false,
+     "explain": "This gives no gradual exposure or automated rollback."
+    },
+    {
+     "text": "Use an Amazon Bedrock evaluation job to shift traffic",
+     "correct": false,
+     "explain": "Evaluation jobs score outputs and do not control production traffic."
+    },
+    {
+     "text": "A Lambda alias with weighted routing between two published versions, managed through AWS CodeDeploy canary or linear traffic shifting with alarms",
+     "correct": true,
+     "explain": "Lambda aliases split traffic between versions, and CodeDeploy shifts it gradually and can roll back on alarm."
+    },
+    {
+     "text": "Point a weighted alias at $LATEST and the new version",
+     "correct": false,
+     "explain": "A weighted alias cannot target $LATEST; it routes between two published versions."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html"
+  },
+  {
+   "id": "s1-070",
+   "domain": "d5",
+   "tasks": [
+    "5.1"
+   ],
+   "type": "single",
+   "q": "A RAG assistant gives poor answers. The team wants to find out whether the problem lies in retrieval or in generation, using a ground-truth dataset. Which Amazon Bedrock evaluation approach isolates retrieval quality?",
+   "options": [
+    {
+     "text": "A programmatic evaluation of the generator with toxicity metrics",
+     "correct": false,
+     "explain": "This measures generator output toxicity and cannot isolate retrieval."
+    },
+    {
+     "text": "A RAG evaluation job in retrieve-only mode that scores the retrieved passages",
+     "correct": true,
+     "explain": "Retrieve-only RAG evaluation scores the retrieved context so retriever and chunking changes can be assessed separately from generation."
+    },
+    {
+     "text": "A contextual grounding check in production",
+     "correct": false,
+     "explain": "Grounding checks score individual generated responses at runtime and do not benchmark the retriever on a dataset."
+    },
+    {
+     "text": "A human evaluation job comparing two FMs",
+     "correct": false,
+     "explain": "This compares models' outputs and would not isolate the retriever."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html"
+  },
+  {
+   "id": "s1-071",
+   "domain": "d5",
+   "tasks": [
+    "5.1"
+   ],
+   "type": "single",
+   "q": "A team deploys a Strands-based agent on Amazon Bedrock AgentCore and wants managed, LLM-judged measurement of goal success and tool selection across sessions. Which capability should it use?",
+   "options": [
+    {
+     "text": "AWS Glue Data Quality rules",
+     "correct": false,
+     "explain": "Glue Data Quality validates dataset records and is not an agent evaluation tool."
+    },
+    {
+     "text": "SageMaker Clarify bias metrics",
+     "correct": false,
+     "explain": "Clarify addresses bias and explainability for ML models, not agent task success."
+    },
+    {
+     "text": "Bedrock RAG evaluation with retrieve-only mode",
+     "correct": false,
+     "explain": "RAG evaluation scores retrieval for knowledge bases and does not evaluate agent sessions or tool use."
+    },
+    {
+     "text": "Amazon Bedrock AgentCore Evaluations with built-in evaluators",
+     "correct": true,
+     "explain": "AgentCore Evaluations apply LLM-judge evaluators at session, trace and tool level to assess task success and tool use."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html"
+  },
+  {
+   "id": "s1-072",
+   "domain": "d5",
+   "tasks": [
+    "5.1"
+   ],
+   "type": "multi",
+   "q": "Before cutting a new version of a customer-facing GenAI app over to production, a team wants to validate it with two kinds of checks. Which TWO checks should they run? Choose TWO.",
+   "options": [
+    {
+     "text": "A SageMaker Model Card update",
+     "correct": false,
+     "explain": "A model card documents the model and does not test the deployment."
+    },
+    {
+     "text": "CloudWatch Synthetics canaries that run scripted user journeys against the new version and alarm on failure",
+     "correct": true,
+     "explain": "Synthetics runs scripted workflows on a schedule, providing synthetic user validation before real users are affected."
+    },
+    {
+     "text": "Amazon Macie scan of the prompt templates",
+     "correct": false,
+     "explain": "Macie finds sensitive data in S3 and does not validate application behavior."
+    },
+    {
+     "text": "AWS Glue Data Quality on the CloudWatch log group",
+     "correct": false,
+     "explain": "Glue Data Quality evaluates datasets and is not a deployment validation tool for responses."
+    },
+    {
+     "text": "A judge-model evaluation of sampled responses using Faithfulness to estimate the hallucination rate",
+     "correct": true,
+     "explain": "Faithfulness measures whether responses are supported by the provided context, giving a hallucination signal specific to GenAI."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Synthetics_Canaries.html"
+  },
+  {
+   "id": "s1-073",
+   "domain": "d5",
+   "tasks": [
+    "5.2"
+   ],
+   "type": "single",
+   "q": "Users report that summaries from a Converse-based application are cut off in mid-sentence. Logs show stopReason is max_tokens for these calls, and usage shows far fewer input tokens than the model's context window. What is the correct diagnosis and fix?",
+   "options": [
+    {
+     "text": "The context window was exceeded; split documents into smaller chunks",
+     "correct": false,
+     "explain": "Context overflow is indicated by model_context_window_exceeded, and input usage here is small."
+    },
+    {
+     "text": "The output hit the configured maxTokens cap; raise maxTokens to a suitable value or ask the model for shorter summaries",
+     "correct": true,
+     "explain": "A stopReason of max_tokens means generation ended at the output limit, so the cap must be increased or the output shortened."
+    },
+    {
+     "text": "The account hit its quota; request an increase",
+     "correct": false,
+     "explain": "Throttling returns a ThrottlingException rather than a truncated successful response."
+    },
+    {
+     "text": "A guardrail blocked the response; remove the guardrail",
+     "correct": false,
+     "explain": "Guardrail interventions report guardrail_intervened as the stopReason."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html"
+  },
+  {
+   "id": "s1-074",
+   "domain": "d5",
+   "tasks": [
+    "5.2"
+   ],
+   "type": "single",
+   "q": "After switching a Converse call to a different model, the application receives HTTP 400 ValidationException responses. The retry logic retries each failed call five times with backoff, increasing cost. What should the developer do?",
+   "options": [
+    {
+     "text": "Request a quota increase for the new model",
+     "correct": false,
+     "explain": "A 400 error indicates an invalid request, not a quota problem; quota issues return 429."
+    },
+    {
+     "text": "Correct the request to meet the model's constraints, placing model-specific parameters in additionalModelRequestFields, and exclude 400 errors from retries",
+     "correct": true,
+     "explain": "ValidationException means the input violates constraints, so the request must be fixed; only transient errors such as 429, 5xx and 529 should be retried."
+    },
+    {
+     "text": "Switch to Provisioned Throughput",
+     "correct": false,
+     "explain": "Capacity purchases do not fix malformed requests."
+    },
+    {
+     "text": "Add more retries with longer delays",
+     "correct": false,
+     "explain": "A validation error is deterministic, so retrying cannot succeed."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/troubleshooting-api-error-codes.html"
+  },
+  {
+   "id": "s1-075",
+   "domain": "d5",
+   "tasks": [
+    "5.2"
+   ],
+   "type": "single",
+   "q": "A team customized the orchestration and generation prompt template of a knowledge base. Afterwards, answers ignore the retrieved passages and citations disappeared. What is the most likely cause?",
+   "options": [
+    {
+     "text": "The embedding dimensions no longer match the index",
+     "correct": false,
+     "explain": "A dimension mismatch would break ingestion rather than silently remove citations."
+    },
+    {
+     "text": "The metadata filter operator was changed to equals",
+     "correct": false,
+     "explain": "A filter change affects which chunks are returned, not whether the template uses them or cites them."
+    },
+    {
+     "text": "The customized template omitted required placeholders such as $search_results$ and $output_format_instructions$",
+     "correct": true,
+     "explain": "The retrieved passages are inserted through $search_results$, and $output_format_instructions$ is required for citations, so removing them causes both symptoms."
+    },
+    {
+     "text": "The Guardrail denied topic list was reset",
+     "correct": false,
+     "explain": "Guardrails would block or alter responses; they do not remove the retrieved passages from the prompt."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html"
+  }
+ ]
+}

@@ -218,3 +218,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# site
+node_modules/
+src/generated/
+!lib/
+
+# IDE
+.idea/

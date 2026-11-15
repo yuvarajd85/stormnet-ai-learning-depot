@@ -1,0 +1,23 @@
+{
+  "providers": [
+    {
+      "id": "aws",
+      "name": "AWS",
+      "topics": [
+        {
+          "id": "genai",
+          "name": "Generative AI",
+          "certs": [
+            {
+              "id": "aip-c01",
+              "code": "AIP-C01",
+              "name": "AWS Certified Generative AI Developer – Professional",
+              "dir": "aws/genai/aip-c01-study",
+              "mock": { "sets": 5, "total": 75, "split": { "d1": 23, "d2": 20, "d3": 15, "d4": 9, "d5": 8 }, "sourcePattern": "^https://(docs\\.aws\\.amazon\\.com|aws\\.amazon\\.com)/" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
