@@ -2,11 +2,50 @@
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root { color-scheme: light; }
-:root.dark { color-scheme: dark; }
-body { @apply bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100; }
-:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
-.dark :focus-visible { outline-color: #a5b4fc; }
+/* Design tokens: near-black / warm off-white, hairline borders, pill controls. */
+:root {
+  --bg: #f4f3ef; --fg: #0a0a0a; --muted: #5c5b56;
+  --line: rgb(10 10 10 / 0.16); --card: rgb(10 10 10 / 0.04);
+  color-scheme: light;
+}
+:root.dark {
+  --bg: #0a0a0a; --fg: #f1f0ec; --muted: #bdbcb6;
+  --line: rgb(241 240 236 / 0.16); --card: rgb(241 240 236 / 0.05);
+  color-scheme: dark;
+}
+@theme inline {
+  --color-bg: var(--bg); --color-fg: var(--fg); --color-muted: var(--muted);
+  --color-line: var(--line); --color-card: var(--card);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+body { @apply bg-bg font-sans text-fg antialiased; font-size: 15.5px; }
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* Components (layered so Tailwind utilities like md:hidden still win) */
+@layer components {
+.btn { @apply inline-flex items-center gap-2 rounded-full border border-fg bg-fg px-4 py-1.5 text-sm font-medium text-bg transition-opacity hover:opacity-85 disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-sm font-medium text-fg transition-colors hover:bg-card; }
+.label { @apply font-mono text-xs uppercase tracking-[0.14em] text-muted; }
+.display { @apply font-semibold tracking-tighter; line-height: 0.95; }
+.display em { @apply font-light italic text-muted; }
+.pill-nav { @apply flex items-center gap-1 rounded-full border border-line p-1 text-sm; }
+.pill-nav a { @apply flex items-center gap-1.5 rounded-full px-3.5 py-1 text-muted transition-colors hover:text-fg; }
+.pill-nav a.active { @apply bg-card text-fg; }
+.pill-nav sup { @apply font-mono text-[10px] text-muted; }
+
+}
+
+/* Article typography follows the tokens */
+.prose { --tw-prose-body: var(--fg); --tw-prose-headings: var(--fg); --tw-prose-bold: var(--fg); --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--fg); --tw-prose-counters: var(--muted); --tw-prose-bullets: var(--muted); --tw-prose-quotes: var(--fg);
+  --tw-prose-quote-borders: var(--line); --tw-prose-hr: var(--line); --tw-prose-captions: var(--muted); --tw-prose-code: var(--fg);
+  --tw-prose-th-borders: var(--line); --tw-prose-td-borders: var(--line); --tw-prose-pre-bg: var(--card); --tw-prose-pre-code: var(--fg); }
+.prose :where(h1) { @apply tracking-tighter; }
+.prose :where(a) { @apply underline decoration-line underline-offset-4 hover:decoration-fg; }
 .prose table { display: block; overflow-x: auto; }
 .prose :where(code):not(pre code)::before, .prose :where(code):not(pre code)::after { content: none; }
-.prose :where(a) { @apply text-indigo-700 dark:text-indigo-300; }
+.prose :where(pre) { @apply border border-line; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -10,9 +10,9 @@ function Question({ q, n, onChecked }: { q: QuizQ; n: number; onChecked: (ok: bo
   const ok = q.options.every((o, i) => o.correct === sel.includes(i))
   const toggle = (i: number) => setSel((s) => (multi ? (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]) : [i]))
   return (
-    <fieldset className="rounded-lg border border-slate-300 p-4 dark:border-slate-700" disabled={checked}>
+    <fieldset className="rounded-[10px] border border-line p-4" disabled={checked}>
       <legend className="px-1 font-semibold">
-        Q{n}. {q.q} {multi && <span className="text-sm font-normal text-slate-600 dark:text-slate-400">(select all that apply)</span>}
+        Q{n}. {q.q} {multi && <span className="text-sm font-normal text-muted">(select all that apply)</span>}
       </legend>
       <ul className="mt-2 space-y-2">
         {q.options.map((o, i) => (
@@ -22,7 +22,7 @@ function Question({ q, n, onChecked }: { q: QuizQ; n: number; onChecked: (ok: bo
               <span>{o.text}</span>
             </label>
             {checked && (
-              <p className="ml-6 mt-1 text-sm text-slate-700 dark:text-slate-300">
+              <p className="ml-6 mt-1 text-sm text-muted">
                 <strong>{o.correct ? 'Correct. ' : 'Incorrect. '}</strong>{o.explain}
               </p>
             )}
@@ -30,7 +30,7 @@ function Question({ q, n, onChecked }: { q: QuizQ; n: number; onChecked: (ok: bo
         ))}
       </ul>
       {!checked ? (
-        <button type="button" disabled={!sel.length} onClick={() => { setChecked(true); onChecked(ok) }} className="mt-3 rounded bg-indigo-700 px-3 py-1.5 text-white disabled:opacity-50">
+        <button type="button" disabled={!sel.length} onClick={() => { setChecked(true); onChecked(ok) }} className="mt-3 btn disabled:opacity-50">
           Check answer
         </button>
       ) : (

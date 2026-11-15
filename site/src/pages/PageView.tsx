@@ -22,8 +22,8 @@ export default function PageView() {
   const sections = page.body.split(/^## /m).filter(Boolean)
   const attempt = quiz[page.id]
   return (
-    <article className="prose prose-slate mx-auto max-w-3xl dark:prose-invert">
-      <p className="!mb-0 text-sm text-slate-600 dark:text-slate-400">{domainName(page.domain)}{page.tasks?.length ? ` · Task ${page.tasks.join(', ')}` : ''}</p>
+    <article className="prose mx-auto max-w-3xl dark:prose-invert">
+      <p className="!mb-0 text-sm text-muted">{domainName(page.domain)}{page.tasks?.length ? ` · Task ${page.tasks.join(', ')}` : ''}</p>
       <h1>{page.title}</h1>
       {sections.map((s) => {
         const [head, ...rest] = s.split('\n')
@@ -38,8 +38,8 @@ export default function PageView() {
           </section>
         )
       })}
-      <div className="not-prose mt-8 flex flex-wrap items-center gap-3 border-t border-slate-300 pt-4 dark:border-slate-700">
-        <button type="button" onClick={() => toggleDone(page.id)} aria-pressed={done.includes(page.id)} className="rounded bg-indigo-700 px-3 py-1.5 text-white">
+      <div className="not-prose mt-8 flex flex-wrap items-center gap-3 border-t border-line pt-4">
+        <button type="button" onClick={() => toggleDone(page.id)} aria-pressed={done.includes(page.id)} className="btn">
           {done.includes(page.id) ? '✔ Completed (undo)' : 'Mark complete'}
         </button>
         {i > 0 && <Link className="underline" to={`${base}/p/${pages[i - 1].id}`}>← {pages[i - 1].title}</Link>}

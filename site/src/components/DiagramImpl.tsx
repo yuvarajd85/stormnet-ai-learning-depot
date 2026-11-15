@@ -11,14 +11,14 @@ export default function DiagramImpl({ diagram }: { diagram: Diagram }) {
   const node = diagram.nodes.find((n) => n.id === sel)
   return (
     <div className="not-prose">
-      <div className="h-[420px] rounded-lg border border-slate-300 dark:border-slate-700" role="group" aria-label="Interactive architecture diagram. Drag nodes, scroll to zoom, select a node for details.">
+      <div className="h-[420px] rounded-lg border border-line" role="group" aria-label="Interactive architecture diagram. Drag nodes, scroll to zoom, select a node for details.">
         <ReactFlow nodes={nodes} edges={edges} fitView colorMode={dark ? 'dark' : 'light'} nodesDraggable nodesConnectable={false} onNodeClick={(_, n) => setSel(n.id)} onPaneClick={() => setSel(null)} onKeyDown={(e) => e.key === 'Escape' && setSel(null)}>
           <Background />
           <Controls showInteractive={false} />
         </ReactFlow>
       </div>
       {node && (
-        <aside role="dialog" aria-label={node.label} className="mt-2 rounded-lg border border-indigo-300 bg-indigo-50 p-4 dark:border-indigo-700 dark:bg-indigo-950">
+        <aside role="dialog" aria-label={node.label} className="mt-2 rounded-lg border border-line bg-card p-4">
           <div className="flex items-start justify-between gap-2">
             <h3 className="text-lg font-semibold">{node.label}</h3>
             <button type="button" onClick={() => setSel(null)} className="rounded px-2 underline">Close</button>

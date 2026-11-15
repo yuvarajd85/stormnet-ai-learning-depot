@@ -31,15 +31,15 @@ export default function Search() {
     load(slug).then((ms) => setHits(ms.search(v).slice(0, 8) as unknown as Doc[]))
   }
   return (
-    <div className="relative w-full max-w-md" onKeyDown={(e) => e.key === 'Escape' && onChange('')}>
+    <div className="relative" onKeyDown={(e) => e.key === 'Escape' && onChange('')}>
       <label htmlFor="search" className="sr-only">Search content</label>
-      <input id="search" ref={ref} type="search" value={q} onChange={(e) => onChange(e.target.value)} placeholder="Search (press /)" autoComplete="off"
-        className="w-full rounded border border-slate-400 bg-white px-3 py-1.5 text-sm dark:border-slate-600 dark:bg-slate-900" />
+      <input id="search" ref={ref} type="search" value={q} onChange={(e) => onChange(e.target.value)} placeholder="Search  ( / )" autoComplete="off"
+        className="w-36 rounded-full border border-line bg-transparent px-4 py-1.5 text-sm placeholder:text-muted sm:w-56" />
       <p className="sr-only" role="status">{q && `${hits.length} results`}</p>
       {q && hits.length > 0 && (
-        <ul className="absolute z-30 mt-1 w-full rounded border border-slate-300 bg-white shadow-lg dark:border-slate-600 dark:bg-slate-900">
+        <ul className="absolute right-0 z-30 mt-2 w-72 overflow-hidden rounded-xl border border-line bg-bg shadow-lg">
           {hits.map((h) => (
-            <li key={h.id}><Link to={`${base}/p/${h.id}`} onClick={() => onChange('')} className="block px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800">{h.title}</Link></li>
+            <li key={h.id}><Link to={`${base}/p/${h.id}`} onClick={() => onChange('')} className="block px-3 py-2 text-sm hover:bg-card">{h.title}</Link></li>
           ))}
         </ul>
       )}

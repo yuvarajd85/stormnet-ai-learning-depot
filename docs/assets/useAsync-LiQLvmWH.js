@@ -1,1 +1,0 @@
-import{c as e,d as t}from"./index--kLhziQj.js";var n=t(e(),1);function r(e,t){let[r,i]=(0,n.useState)({key:``});return(0,n.useEffect)(()=>{let n=!0;return e().then(e=>n&&i({key:t,data:e})),()=>{n=!1}},[t]),{data:r.key===t?r.data:void 0,loading:r.key!==t}}export{r as t};

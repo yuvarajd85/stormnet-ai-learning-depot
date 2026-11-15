@@ -5,7 +5,7 @@ import { useProgress } from '../lib/progress'
 import ProgressBar from './ProgressBar'
 
 const link = ({ isActive }: { isActive: boolean }) =>
-  `block rounded px-2 py-1 text-sm ${isActive ? 'bg-indigo-100 font-semibold text-indigo-900 dark:bg-indigo-900 dark:text-indigo-100' : 'hover:bg-slate-100 dark:hover:bg-slate-800'}`
+  `block rounded-lg px-2.5 py-1.5 text-sm ${isActive ? 'bg-card font-medium text-fg' : 'text-muted hover:bg-card hover:text-fg'}`
 
 export default function Sidebar({ onNavigate }: { onNavigate: () => void }) {
   const { slug, base, pages, pagesIn, domainName, mockCount, groups } = useCert()
@@ -13,8 +13,8 @@ export default function Sidebar({ onNavigate }: { onNavigate: () => void }) {
   const { pathname } = useLocation()
   return (
     <nav aria-label="Course navigation" className="space-y-3 p-3" onClick={(e) => (e.target as HTMLElement).closest('a') && onNavigate()}>
-      <NavLink to="/" end className={link}>All certifications</NavLink>
-      <NavLink to={base} end className={link}>Dashboard</NavLink>
+      <NavLink to="/" end className={link}>← All certifications</NavLink>
+      <NavLink to={base} end className={link}>Overview</NavLink>
       <NavLink to={`${base}/mock`} className={link}>Mock exams ({mockCount})</NavLink>
       {groups.map((g) => {
         const list = pagesIn(g)
@@ -23,9 +23,9 @@ export default function Sidebar({ onNavigate }: { onNavigate: () => void }) {
         const active = list.some((p) => pathname === `${base}/p/${p.id}`)
         return (
           <details key={g} open={active || undefined} className="group">
-            <summary className="cursor-pointer rounded px-2 py-1 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">
+            <summary className="cursor-pointer rounded-lg px-2.5 py-1.5 text-sm font-semibold hover:bg-card">
               {g === SERVICES ? 'Service Reference' : `${g.toUpperCase()} · ${domainName(g)}`}
-              <span className="ml-1 font-normal text-slate-600 dark:text-slate-400">({n}/{list.length})</span>
+              <span className="ml-1 font-normal text-muted">({n}/{list.length})</span>
             </summary>
             <div className="mt-1 px-2"><ProgressBar value={n} max={list.length} label={`${domainName(g)} progress`} /></div>
             <ul className="mt-1 space-y-0.5">
@@ -41,7 +41,7 @@ export default function Sidebar({ onNavigate }: { onNavigate: () => void }) {
           </details>
         )
       })}
-      <p className="px-2 text-xs text-slate-600 dark:text-slate-400">{pages.length} pages</p>
+      <p className="px-2 text-xs text-muted">{pages.length} pages</p>
     </nav>
   )
 }
