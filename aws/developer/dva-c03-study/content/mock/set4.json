@@ -1,0 +1,2147 @@
+{
+ "id": 4,
+ "title": "Mock Exam 4",
+ "durationMinutes": 130,
+ "questions": [
+  {
+   "id": "s4-001",
+   "domain": "d1",
+   "tasks": [
+    "1.1"
+   ],
+   "type": "single",
+   "q": "A producer service sends order messages to an Amazon SQS FIFO queue. After a network timeout the SDK retries SendMessage, and the team sees the same order processed twice. What should the developer do so that retries do not create duplicates?",
+   "options": [
+    {
+     "text": "Send each message with a MessageDeduplicationId, or enable content-based deduplication on the queue",
+     "correct": true,
+     "explain": "FIFO queues drop messages with a repeated deduplication ID sent within the 5-minute deduplication interval, so SDK retries do not add duplicates."
+    },
+    {
+     "text": "Increase the queue visibility timeout to match the retry interval",
+     "correct": false,
+     "explain": "Visibility timeout hides a message from consumers after receipt; it has no effect on duplicates created at send time."
+    },
+    {
+     "text": "Switch the consumer to long polling",
+     "correct": false,
+     "explain": "Long polling reduces empty receives and cost; it does not deduplicate messages that were sent twice."
+    },
+    {
+     "text": "Attach a dead-letter queue with maxReceiveCount of 1",
+     "correct": false,
+     "explain": "A DLQ isolates messages that fail repeatedly after receipt; it does not stop the producer from enqueueing duplicates."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html"
+  },
+  {
+   "id": "s4-002",
+   "domain": "d1",
+   "tasks": [
+    "1.1"
+   ],
+   "type": "single",
+   "q": "An order-approval workflow must pause after a manager receives an email and may wait up to three days for a response before continuing to the next step. Which Step Functions design meets this need?",
+   "options": [
+    {
+     "text": "An Express workflow with a Wait state set to 259200 seconds",
+     "correct": false,
+     "explain": "Express workflows run for at most five minutes, so a three-day wait cannot complete."
+    },
+    {
+     "text": "An Express workflow using the .sync integration pattern",
+     "correct": false,
+     "explain": "Express workflows support only Request Response integrations and are limited to five minutes."
+    },
+    {
+     "text": "A Standard workflow with a task that uses the .waitForTaskToken callback pattern",
+     "correct": true,
+     "explain": "Standard workflows can run for up to one year and support Wait for Callback (.waitForTaskToken) integrations."
+    },
+    {
+     "text": "An Express workflow invoked again every five minutes by EventBridge",
+     "correct": false,
+     "explain": "Each Express execution is limited to five minutes and re-invoking loses workflow state; Standard is the intended type for long waits."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
+  },
+  {
+   "id": "s4-003",
+   "domain": "d1",
+   "tasks": [
+    "1.1"
+   ],
+   "type": "multi",
+   "q": "A clickstream producer writes about 3 MB/s to a Kinesis data stream that has 2 shards, and PutRecords calls intermittently fail with ProvisionedThroughputExceededException. Which TWO actions address the problem? (Choose TWO.)",
+   "options": [
+    {
+     "text": "Register consumers with enhanced fan-out",
+     "correct": false,
+     "explain": "Enhanced fan-out gives each consumer dedicated read throughput of up to 2 MB/sec per shard; it does not raise write capacity."
+    },
+    {
+     "text": "Choose a partition key with high cardinality so records spread evenly across shards",
+     "correct": true,
+     "explain": "Throughput limits apply per shard, so skewed partition keys create hot shards even when total capacity looks sufficient."
+    },
+    {
+     "text": "Increase the GetRecords batch size in the consumer",
+     "correct": false,
+     "explain": "Consumer read batching has no effect on how fast producers can write to the shards."
+    },
+    {
+     "text": "Increase the number of shards in the stream",
+     "correct": true,
+     "explain": "Each shard supports up to 1 MB/sec or 1,000 records/sec of write throughput, so 2 shards cap writes near 2 MB/sec; more shards raise the ceiling."
+    },
+    {
+     "text": "Lengthen the stream retention period",
+     "correct": false,
+     "explain": "Retention controls how long records are kept; it does not change ingest throughput."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+  },
+  {
+   "id": "s4-004",
+   "domain": "d1",
+   "tasks": [
+    "1.1"
+   ],
+   "type": "single",
+   "q": "A developer must upload an 8 GB video file to Amazon S3 from a backend service by using the AWS SDK. A single PutObject call is rejected. Which approach should be used?",
+   "options": [
+    {
+     "text": "Enable S3 Versioning on the bucket",
+     "correct": false,
+     "explain": "Versioning keeps object versions; it does not raise the single-PUT size limit."
+    },
+    {
+     "text": "Use multipart upload, for example through the SDK transfer manager",
+     "correct": true,
+     "explain": "A single PUT operation supports objects up to 5 GB; larger objects must be uploaded in parts."
+    },
+    {
+     "text": "Upload with a presigned URL using a single PUT",
+     "correct": false,
+     "explain": "A presigned PUT is still a single PUT and remains limited to 5 GB."
+    },
+    {
+     "text": "Compress the file with gzip and retry the PutObject call",
+     "correct": false,
+     "explain": "Compression may not bring 8 GB under 5 GB, and the supported mechanism for large objects is multipart upload."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html"
+  },
+  {
+   "id": "s4-005",
+   "domain": "d1",
+   "tasks": [
+    "1.1"
+   ],
+   "type": "single",
+   "q": "A mobile backend must change feature-flag values and request-timeout settings for a fleet of Lambda functions without redeploying code. Changes should roll out gradually and roll back automatically if a CloudWatch alarm fires. Which service meets this need?",
+   "options": [
+    {
+     "text": "Lambda environment variables updated through UpdateFunctionConfiguration",
+     "correct": false,
+     "explain": "Environment variables change all invocations of that version at once and offer no gradual rollout or alarm-based rollback."
+    },
+    {
+     "text": "A new Lambda layer version containing the settings file",
+     "correct": false,
+     "explain": "Layers are immutable versions that must be attached to functions through a redeploy; this is not a configuration rollout mechanism."
+    },
+    {
+     "text": "An S3 object that the functions read on every invocation",
+     "correct": false,
+     "explain": "An S3 object has no deployment strategy, bake time, or alarm-driven rollback."
+    },
+    {
+     "text": "AWS AppConfig with a deployment strategy that uses a linear or exponential growth type and a bake time",
+     "correct": true,
+     "explain": "AppConfig deployment strategies roll out configuration in increments, then monitor CloudWatch alarms during the bake time and can roll back automatically."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-creating-deployment-strategy.html"
+  },
+  {
+   "id": "s4-006",
+   "domain": "d1",
+   "tasks": [
+    "1.1"
+   ],
+   "type": "single",
+   "q": "A company has existing Lambda functions that wrap internal order and inventory APIs. A developer wants an AI agent hosted on Amazon Bedrock AgentCore to call them as tools using the Model Context Protocol without writing custom MCP servers. Which AgentCore capability should be used?",
+   "options": [
+    {
+     "text": "AgentCore Memory, which stores short-term and long-term context",
+     "correct": false,
+     "explain": "Memory preserves conversation context and learned knowledge; it does not expose backend APIs as tools."
+    },
+    {
+     "text": "AgentCore Runtime, which hosts the agent code in isolated sessions",
+     "correct": false,
+     "explain": "Runtime hosts and scales agents, but exposing existing APIs and Lambda functions as MCP tools is the Gateway's job."
+    },
+    {
+     "text": "AgentCore Gateway, which converts APIs and Lambda functions into MCP-compatible tools",
+     "correct": true,
+     "explain": "Gateway turns APIs, Lambda functions, and existing services into Model Context Protocol (MCP)-compatible tools behind one endpoint."
+    },
+    {
+     "text": "AgentCore Identity, which manages workload identities",
+     "correct": false,
+     "explain": "Identity handles authentication and credentials for agents; it does not convert Lambda functions into tools."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html"
+  },
+  {
+   "id": "s4-007",
+   "domain": "d1",
+   "tasks": [
+    "1.1"
+   ],
+   "type": "single",
+   "q": "An SNS topic publishes order events with an attribute named eventType. A billing microservice subscribed through an SQS queue should receive only events whose eventType is invoice, to avoid paying to process everything. What is the simplest solution?",
+   "options": [
+    {
+     "text": "Add a filter policy to the billing subscription that matches eventType invoice",
+     "correct": true,
+     "explain": "A filter policy is a JSON object on the subscription that defines which messages the subscriber receives; others are not delivered to it."
+    },
+    {
+     "text": "Create a separate topic per event type and delete the original topic",
+     "correct": false,
+     "explain": "This forces publishers to change and multiplies topics when a subscription filter policy already solves the problem."
+    },
+    {
+     "text": "Have the consumer discard non-invoice messages after receiving them",
+     "correct": false,
+     "explain": "The queue would still receive and bill for every message; filtering at the subscription avoids delivery entirely."
+    },
+    {
+     "text": "Set a message retention period of zero on the queue",
+     "correct": false,
+     "explain": "Retention does not select messages by content; it only controls how long messages stay in the queue."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html"
+  },
+  {
+   "id": "s4-008",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "single",
+   "q": "A Lambda function consumes an SQS standard queue in batches of 10. When one message in a batch causes an exception, all 10 messages become visible again and the nine good ones are processed repeatedly. What should the developer do?",
+   "options": [
+    {
+     "text": "Reduce the function memory so the batch finishes sooner",
+     "correct": false,
+     "explain": "Memory does not change how Lambda treats a batch when the function throws."
+    },
+    {
+     "text": "Change the event source mapping to use FIFO deduplication",
+     "correct": false,
+     "explain": "Deduplication prevents duplicate sends, not repeated processing of good messages in a failed batch."
+    },
+    {
+     "text": "Increase the queue retention period to 14 days",
+     "correct": false,
+     "explain": "Retention controls how long messages live; it does not stop successful messages from being retried with a failed batch."
+    },
+    {
+     "text": "Enable ReportBatchItemFailures on the event source mapping and return the IDs of failed messages in batchItemFailures",
+     "correct": true,
+     "explain": "With partial batch responses only the reported failed messages return to the queue; successful ones are deleted."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html"
+  },
+  {
+   "id": "s4-009",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "single",
+   "q": "A Lambda function is invoked asynchronously by Amazon S3 and sometimes throws errors. The team wants failed events kept for analysis after retries are exhausted. How does Lambda behave and what should be configured?",
+   "options": [
+    {
+     "text": "Lambda never retries asynchronous invocations; the caller must retry",
+     "correct": false,
+     "explain": "Retries for asynchronous invocation are performed by Lambda itself, twice on function errors."
+    },
+    {
+     "text": "Lambda retries function errors twice for asynchronous invocation; configure an on-failure destination or a dead-letter queue to keep the event",
+     "correct": true,
+     "explain": "Asynchronous invocations are retried twice on function errors, after which a configured destination or DLQ can capture the event."
+    },
+    {
+     "text": "Lambda retries indefinitely until the function succeeds",
+     "correct": false,
+     "explain": "Retries are bounded; events that still fail are discarded unless a destination or DLQ is configured."
+    },
+    {
+     "text": "Lambda moves failed events to CloudWatch Logs automatically",
+     "correct": false,
+     "explain": "Nothing is stored for later replay by default; a DLQ or on-failure destination must be configured."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html"
+  },
+  {
+   "id": "s4-010",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "multi",
+   "q": "A team wants to share common libraries across several zip-packaged Lambda functions by using layers. Which TWO statements are true? (Choose TWO.)",
+   "options": [
+    {
+     "text": "A published layer version can be edited in place",
+     "correct": false,
+     "explain": "Layer versions are immutable; changes require publishing a new layer version."
+    },
+    {
+     "text": "Layer contents do not count toward the 250 MB unzipped deployment package limit",
+     "correct": false,
+     "explain": "The 250 MB limit applies to the contents of the deployment package including layers and custom runtimes."
+    },
+    {
+     "text": "A function can use up to five layers",
+     "correct": true,
+     "explain": "The documentation states that up to five layers can be included per function."
+    },
+    {
+     "text": "Layers can be attached to functions that are packaged as container images",
+     "correct": false,
+     "explain": "Layers work only with functions deployed as .zip file archives; container images package dependencies in the image."
+    },
+    {
+     "text": "Lambda extracts layer contents into the /opt directory of the execution environment",
+     "correct": true,
+     "explain": "Layer content is extracted to /opt, and supported runtimes include specific paths under it."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html"
+  },
+  {
+   "id": "s4-011",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "single",
+   "q": "A function in a production alias needs predictable low latency, so a developer tries to configure provisioned concurrency on the $LATEST version and gets an error. What is the correct approach?",
+   "options": [
+    {
+     "text": "Publish a version and configure provisioned concurrency on that version or on an alias that points to it",
+     "correct": true,
+     "explain": "Provisioned concurrency cannot be used with $LATEST; it applies to published versions and aliases."
+    },
+    {
+     "text": "Raise the reserved concurrency of $LATEST above the expected peak",
+     "correct": false,
+     "explain": "Reserved concurrency guarantees and caps capacity but does not pre-initialize execution environments."
+    },
+    {
+     "text": "Enable Lambda SnapStart on $LATEST instead",
+     "correct": false,
+     "explain": "SnapStart is also unavailable on $LATEST and is a different cold-start mechanism, not provisioned concurrency."
+    },
+    {
+     "text": "Set the function timeout to 15 minutes",
+     "correct": false,
+     "explain": "Timeout does not keep warm environments ready and does not address cold starts."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+  },
+  {
+   "id": "s4-012",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "single",
+   "q": "A function reads a JSON configuration of about 12 KB from environment variables and the deployment fails because of the environment variable size. What is the best fix that avoids changing application behavior?",
+   "options": [
+    {
+     "text": "Split the JSON across several environment variables",
+     "correct": false,
+     "explain": "The 4 KB limit applies to the total size of all variables combined, so splitting does not help."
+    },
+    {
+     "text": "Increase the function memory to 10,240 MB",
+     "correct": false,
+     "explain": "Memory has no effect on the environment variable size limit."
+    },
+    {
+     "text": "Store the configuration externally, for example in AWS AppConfig or Parameter Store, and load it at initialization",
+     "correct": true,
+     "explain": "The total size of all environment variables cannot exceed 4 KB, so larger configuration must be fetched from an external store."
+    },
+    {
+     "text": "Encrypt the variables with a customer managed KMS key",
+     "correct": false,
+     "explain": "Encryption does not remove the 4 KB total size limit."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-envvars.html"
+  },
+  {
+   "id": "s4-013",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "single",
+   "q": "A data-science team packages a Python Lambda function with ML libraries that total about 600 MB unzipped. Zip deployment is rejected. What is the most appropriate way to deploy it?",
+   "options": [
+    {
+     "text": "Split the libraries over ten layers",
+     "correct": false,
+     "explain": "A function can use only five layers, and layer contents still count toward the 250 MB unzipped limit."
+    },
+    {
+     "text": "Package the function as a container image stored in Amazon ECR, which supports images up to 10 GB",
+     "correct": true,
+     "explain": "A .zip package is limited to 250 MB unzipped including layers; container images allow up to 10 GB."
+    },
+    {
+     "text": "Upload the zip through the console, which has a higher limit",
+     "correct": false,
+     "explain": "The console path is limited to 50 MB, and the 250 MB unzipped limit still applies."
+    },
+    {
+     "text": "Request a quota increase for the zip size from Support",
+     "correct": false,
+     "explain": "The deployment package size limits are fixed; the supported route for larger code is a container image."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html"
+  },
+  {
+   "id": "s4-014",
+   "domain": "d1",
+   "tasks": [
+    "1.2"
+   ],
+   "type": "single",
+   "q": "A developer publishes version 7 of a Lambda function and wants 10 percent of traffic through the PROD alias to reach the new version while 90 percent keeps going to version 6. Which feature enables this?",
+   "options": [
+    {
+     "text": "Point the alias to $LATEST and publish version 7 as a layer",
+     "correct": false,
+     "explain": "Layers do not route traffic; the alias must reference published versions."
+    },
+    {
+     "text": "Create a second function and set reserved concurrency to 10",
+     "correct": false,
+     "explain": "Reserved concurrency limits capacity and does not divide traffic between code versions."
+    },
+    {
+     "text": "Update the function code in place and rely on gradual propagation",
+     "correct": false,
+     "explain": "A published version is immutable; there is no gradual propagation of in-place code updates."
+    },
+    {
+     "text": "Configure weighted routing on the alias so it splits traffic between two function versions",
+     "correct": true,
+     "explain": "An alias can be updated to split traffic between two versions, enabling canary-style rollouts."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html"
+  },
+  {
+   "id": "s4-015",
+   "domain": "d1",
+   "tasks": [
+    "1.3"
+   ],
+   "type": "single",
+   "q": "A DynamoDB table in provisioned mode serves an application that performs 20 strongly consistent reads per second of items that are 6 KB each. How many read capacity units must be provisioned for this workload?",
+   "options": [
+    {
+     "text": "20",
+     "correct": false,
+     "explain": "This counts one unit per read and ignores that items larger than 4 KB consume an additional unit per 4 KB."
+    },
+    {
+     "text": "10",
+     "correct": false,
+     "explain": "This applies the half-unit price of eventually consistent reads, but the workload uses strongly consistent reads."
+    },
+    {
+     "text": "40",
+     "correct": true,
+     "explain": "A strongly consistent read of an item up to 4 KB uses one read unit; 6 KB rounds up to 8 KB, so 2 units each, 2 x 20 = 40."
+    },
+    {
+     "text": "80",
+     "correct": false,
+     "explain": "This doubles the correct value as if the reads were transactional; a transactional read of up to 4 KB uses two read units and 6 KB would need four, but the workload is not transactional."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/read-write-operations.html"
+  },
+  {
+   "id": "s4-016",
+   "domain": "d1",
+   "tasks": [
+    "1.3"
+   ],
+   "type": "single",
+   "q": "An application already has a DynamoDB table in production and now needs to query orders by a different sort key within the same partition key. What can the developer do?",
+   "options": [
+    {
+     "text": "Create a global secondary index on the existing table",
+     "correct": true,
+     "explain": "A GSI can be added to an existing table, unlike a local secondary index."
+    },
+    {
+     "text": "Add a local secondary index to the existing table",
+     "correct": false,
+     "explain": "Local secondary indexes are created when the table is created and cannot be added later."
+    },
+    {
+     "text": "Change the table's sort key attribute with UpdateTable",
+     "correct": false,
+     "explain": "The primary key schema of a table cannot be changed after creation."
+    },
+    {
+     "text": "Use Scan with a FilterExpression for every query",
+     "correct": false,
+     "explain": "Scan reads the whole table and filters afterward, consuming capacity for all items; an index is the efficient answer."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/LSI.html"
+  },
+  {
+   "id": "s4-017",
+   "domain": "d1",
+   "tasks": [
+    "1.3"
+   ],
+   "type": "single",
+   "q": "Two Lambda functions may update the same DynamoDB item concurrently. The developer wants an update to succeed only if the item's version attribute still has the value that was read. What should be used?",
+   "options": [
+    {
+     "text": "A strongly consistent read before every write",
+     "correct": false,
+     "explain": "Reads do not prevent another writer from changing the item between the read and the write."
+    },
+    {
+     "text": "A DynamoDB Streams trigger to reconcile conflicts",
+     "correct": false,
+     "explain": "Streams report changes after they happen and cannot block a conflicting write."
+    },
+    {
+     "text": "A larger provisioned write capacity",
+     "correct": false,
+     "explain": "Capacity affects throughput, not whether concurrent writers overwrite each other."
+    },
+    {
+     "text": "A condition expression on the write; a failed check raises ConditionalCheckFailedException",
+     "correct": true,
+     "explain": "Condition expressions make writes succeed only when the stated condition holds, which implements optimistic locking."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html"
+  },
+  {
+   "id": "s4-018",
+   "domain": "d1",
+   "tasks": [
+    "1.3"
+   ],
+   "type": "single",
+   "q": "A read-heavy product catalog application uses the DynamoDB SDK and needs microsecond response times for repeated reads of the same items, with minimal code changes. Which solution fits best?",
+   "options": [
+    {
+     "text": "Increase the table's read capacity units",
+     "correct": false,
+     "explain": "More capacity raises throughput but not per-request latency to microseconds."
+    },
+    {
+     "text": "Amazon DynamoDB Accelerator (DAX) with the DAX client",
+     "correct": true,
+     "explain": "DAX is an API-compatible in-memory cache for DynamoDB; writes through DAX are write-through to the table."
+    },
+    {
+     "text": "Convert the table to on-demand mode",
+     "correct": false,
+     "explain": "On-demand billing mode affects how capacity is provisioned, not read latency."
+    },
+    {
+     "text": "Add a local secondary index on every attribute",
+     "correct": false,
+     "explain": "Indexes support alternate query patterns and do not provide an in-memory cache."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.concepts.html"
+  },
+  {
+   "id": "s4-019",
+   "domain": "d1",
+   "tasks": [
+    "1.3"
+   ],
+   "type": "single",
+   "q": "A fleet of Lambda functions connects directly to an Amazon RDS for MySQL instance. During traffic spikes the database runs out of connections. Which change reduces the problem with the least code change?",
+   "options": [
+    {
+     "text": "Connect through Amazon RDS Proxy, which pools and reuses database connections",
+     "correct": true,
+     "explain": "RDS Proxy establishes a connection pool and reuses connections, avoiding the overhead of opening new connections per invocation."
+    },
+    {
+     "text": "Increase the Lambda function timeout",
+     "correct": false,
+     "explain": "A longer timeout holds connections longer and does not reduce connection counts."
+    },
+    {
+     "text": "Open a new connection in the handler on every call and close it afterward",
+     "correct": false,
+     "explain": "This increases connection churn, which is the cause of exhaustion under spikes."
+    },
+    {
+     "text": "Move the database to the same VPC subnet as the functions",
+     "correct": false,
+     "explain": "Network placement does not change the number of concurrent connections the database accepts."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+  },
+  {
+   "id": "s4-020",
+   "domain": "d1",
+   "tasks": [
+    "1.3"
+   ],
+   "type": "multi",
+   "q": "A developer loads 10,000 items into DynamoDB by calling BatchWriteItem in a loop. Which TWO statements about BatchWriteItem are correct? (Choose TWO.)",
+   "options": [
+    {
+     "text": "Items that could not be processed come back in UnprocessedItems and should be retried",
+     "correct": true,
+     "explain": "Throttling or internal failures return failed operations in the UnprocessedItems response parameter, so the caller must resend them."
+    },
+    {
+     "text": "It can perform UpdateItem operations on existing items",
+     "correct": false,
+     "explain": "BatchWriteItem cannot update items; a put on an existing item overwrites it."
+    },
+    {
+     "text": "The whole batch succeeds or fails atomically",
+     "correct": false,
+     "explain": "BatchWriteItem is not transactional; some requests can succeed while others are returned unprocessed."
+    },
+    {
+     "text": "It accepts up to 100 operations per call",
+     "correct": false,
+     "explain": "The limit is 25 operations per call; 100 is the TransactWriteItems limit."
+    },
+    {
+     "text": "One call can contain up to 25 put or delete requests",
+     "correct": true,
+     "explain": "BatchWriteItem accepts up to 25 item put or delete operations and 16 MB of data per call."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchWriteItem.html"
+  },
+  {
+   "id": "s4-021",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "single",
+   "q": "A mobile app signs users in with an Amazon Cognito user pool and must then let each signed-in user upload files directly to an S3 bucket using the AWS SDK. Which component provides the AWS credentials?",
+   "options": [
+    {
+     "text": "The user pool access token used directly as AWS credentials",
+     "correct": false,
+     "explain": "User pool tokens are JWTs for identity and API authorization; the SDK needs AWS credentials, which identity pools issue."
+    },
+    {
+     "text": "Long-term IAM user access keys embedded in the app",
+     "correct": false,
+     "explain": "Embedding long-term keys in a client app is insecure and cannot be scoped per signed-in user."
+    },
+    {
+     "text": "A Cognito identity pool that exchanges the user pool token for temporary AWS credentials",
+     "correct": true,
+     "explain": "Identity pools provide temporary AWS credentials to authenticated users and guests."
+    },
+    {
+     "text": "A Lambda authorizer that signs requests with SigV4",
+     "correct": false,
+     "explain": "A Lambda authorizer authenticates API Gateway requests; it does not vend credentials to the SDK for S3 uploads."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/identity-pools.html"
+  },
+  {
+   "id": "s4-022",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "single",
+   "q": "A containerized service on Amazon ECS with Fargate needs to read objects from an S3 bucket through the AWS SDK, without any long-term credentials in the image. Which IAM construct should the developer define for this?",
+   "options": [
+    {
+     "text": "The task execution role with S3 permissions",
+     "correct": false,
+     "explain": "The execution role is used by the ECS and Fargate agents, for example to pull images and fetch secrets, not by application code."
+    },
+    {
+     "text": "A task IAM role referenced in the task definition",
+     "correct": true,
+     "explain": "The task role grants the application code in the container permission to call other AWS services such as Amazon S3."
+    },
+    {
+     "text": "An IAM user whose keys are baked into the container image",
+     "correct": false,
+     "explain": "This embeds long-term credentials, which the task role mechanism exists to avoid."
+    },
+    {
+     "text": "An instance profile on the Fargate infrastructure",
+     "correct": false,
+     "explain": "Fargate has no EC2 instances for you to attach profiles to; permissions are given through task roles."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html"
+  },
+  {
+   "id": "s4-023",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "multi",
+   "q": "Different pods in a shared Amazon EKS cluster need different, least-privilege IAM permissions for AWS API calls. Which TWO approaches provide per-workload credentials? (Choose TWO.)",
+   "options": [
+    {
+     "text": "IAM roles for service accounts (IRSA)",
+     "correct": true,
+     "explain": "IRSA associates an IAM role with a Kubernetes service account using the cluster's OIDC provider."
+    },
+    {
+     "text": "EKS Pod Identity",
+     "correct": true,
+     "explain": "EKS Pod Identity grants pods access to AWS services through IAM roles associated with their service accounts."
+    },
+    {
+     "text": "Store IAM user access keys in a Kubernetes ConfigMap",
+     "correct": false,
+     "explain": "ConfigMaps are not for secrets and long-term keys are not scoped per pod."
+    },
+    {
+     "text": "Attach all required policies to the worker node instance role",
+     "correct": false,
+     "explain": "Every pod on the node would share those permissions, which breaks least privilege per workload."
+    },
+    {
+     "text": "Create one IAM user for the whole cluster and share its keys",
+     "correct": false,
+     "explain": "A shared identity cannot provide separate permissions per workload."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html"
+  },
+  {
+   "id": "s4-024",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "single",
+   "q": "A script calls sts:AssumeRole and requests DurationSeconds of 21600 (6 hours) but receives a validation error. The role has default settings. What is the most likely cause and fix?",
+   "options": [
+    {
+     "text": "AssumeRole cannot issue credentials longer than 15 minutes",
+     "correct": false,
+     "explain": "The minimum is 900 seconds (15 minutes); the maximum depends on the role setting up to 12 hours."
+    },
+    {
+     "text": "The caller must use GetSessionToken instead for durations above one hour",
+     "correct": false,
+     "explain": "Longer sessions are controlled by the role's maximum session duration, not by switching APIs."
+    },
+    {
+     "text": "The role's trust policy must list the duration",
+     "correct": false,
+     "explain": "The trust policy controls who may assume the role, not the session length."
+    },
+    {
+     "text": "The requested duration exceeds the role's maximum session duration; raise the role's maximum session duration",
+     "correct": true,
+     "explain": "DurationSeconds ranges from 900 seconds up to the role's maximum session duration, which can be set between 1 and 12 hours."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html"
+  },
+  {
+   "id": "s4-025",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "single",
+   "q": "A SaaS vendor's AWS account assumes a role in a customer's account to run diagnostics. The customer wants to prevent the vendor from being tricked into acting on another customer's account (confused deputy). What should the role's trust policy require?",
+   "options": [
+    {
+     "text": "An MFA condition on the vendor account",
+     "correct": false,
+     "explain": "MFA proves user presence but does not tie a request to the specific customer the vendor serves."
+    },
+    {
+     "text": "A permission boundary on the vendor's IAM users",
+     "correct": false,
+     "explain": "Permission boundaries limit permissions of a principal and do not bind assumption to a specific customer."
+    },
+    {
+     "text": "An sts:ExternalId condition with a unique value per customer",
+     "correct": true,
+     "explain": "An external ID, unique per customer, lets a third party assume the role only when it presents the expected value, which mitigates the confused deputy problem."
+    },
+    {
+     "text": "A longer maximum session duration",
+     "correct": false,
+     "explain": "Session length has no bearing on confused deputy protection."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user_externalid.html"
+  },
+  {
+   "id": "s4-026",
+   "domain": "d2",
+   "tasks": [
+    "2.1"
+   ],
+   "type": "multi",
+   "q": "A developer inspects tokens issued by an Amazon Cognito user pool. Which TWO statements are correct? (Choose TWO.)",
+   "options": [
+    {
+     "text": "The ID token contains claims about the user's identity, such as username and email address",
+     "correct": true,
+     "explain": "The ID token carries identity claims about the authenticated user."
+    },
+    {
+     "text": "The access token contains claims such as scope that indicate what the user is authorized to access",
+     "correct": true,
+     "explain": "Access tokens carry scope claims used for authorizing access to APIs."
+    },
+    {
+     "text": "The ID token should be used to authorize access to third-party APIs by scope",
+     "correct": false,
+     "explain": "Scopes for authorizing API access live in the access token, not the ID token."
+    },
+    {
+     "text": "Identity pools issue the JWTs that API Gateway user pool authorizers verify",
+     "correct": false,
+     "explain": "User pools issue the JWTs; identity pools return temporary AWS credentials."
+    },
+    {
+     "text": "The access token is the token that stores the user's email address and family name",
+     "correct": false,
+     "explain": "Those identity attributes are claims in the ID token."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-tokens-with-identity-providers.html"
+  },
+  {
+   "id": "s4-027",
+   "domain": "d2",
+   "tasks": [
+    "2.2"
+   ],
+   "type": "single",
+   "q": "A developer calls kms:Encrypt with a symmetric KMS key to protect 2 MB application files and receives an error. What is the recommended pattern?",
+   "options": [
+    {
+     "text": "Use envelope encryption: call GenerateDataKey and encrypt the files locally with the data key",
+     "correct": true,
+     "explain": "Direct Encrypt on a symmetric key handles at most 4,096 bytes, so larger data uses a data key encrypted under the KMS key."
+    },
+    {
+     "text": "Split the file into 4 MB parts and call Encrypt on each",
+     "correct": false,
+     "explain": "4 MB parts still exceed the 4,096-byte direct limit."
+    },
+    {
+     "text": "Switch to an asymmetric RSA key which has a higher limit",
+     "correct": false,
+     "explain": "RSA encryption limits are smaller than 4,096 bytes (for example 214 bytes for RSA_2048 with OAEP SHA-1)."
+    },
+    {
+     "text": "Turn on automatic key rotation",
+     "correct": false,
+     "explain": "Rotation changes key material over time and does not change the size limit of the Encrypt operation."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/kms/latest/APIReference/API_Encrypt.html"
+  },
+  {
+   "id": "s4-028",
+   "domain": "d2",
+   "tasks": [
+    "2.2"
+   ],
+   "type": "single",
+   "q": "A developer scheduled the deletion of a customer managed KMS key and now realizes an application still needs it. What is true about the key during the waiting period?",
+   "options": [
+    {
+     "text": "The key is deleted immediately and cannot be recovered",
+     "correct": false,
+     "explain": "KMS enforces a waiting period precisely so that destructive deletion can be reversed."
+    },
+    {
+     "text": "The key keeps working normally for crypto operations until deletion",
+     "correct": false,
+     "explain": "A key pending deletion cannot be used for cryptographic operations; the safe remedy is to cancel deletion."
+    },
+    {
+     "text": "AWS Support can restore the key after the waiting period ends",
+     "correct": false,
+     "explain": "After the waiting period the key is permanently deleted and its data cannot be decrypted."
+    },
+    {
+     "text": "The deletion can be canceled during the waiting period, which is 7 to 30 days",
+     "correct": true,
+     "explain": "KMS requires a 7 to 30 day waiting period (default 30) before deleting a key, so deletion can be canceled during that time."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/kms/latest/developerguide/deleting-keys.html"
+  },
+  {
+   "id": "s4-029",
+   "domain": "d2",
+   "tasks": [
+    "2.2"
+   ],
+   "type": "single",
+   "q": "An ECS task definition injects a database password into a container by using a Secrets Manager reference in the container definition's secrets with valueFrom. The task fails to start with an access denied error while retrieving the secret. Which role needs secretsmanager:GetSecretValue?",
+   "options": [
+    {
+     "text": "The task role",
+     "correct": false,
+     "explain": "The task role is for application code at runtime; ECS retrieves injected secrets with the execution role."
+    },
+    {
+     "text": "The task execution role",
+     "correct": true,
+     "explain": "The task definition must use an execution role with the additional Secrets Manager permissions so ECS can retrieve the secret at startup."
+    },
+    {
+     "text": "The ECS service-linked role of the load balancer",
+     "correct": false,
+     "explain": "The load balancer's role does not fetch secrets for tasks."
+    },
+    {
+     "text": "The developer's own IAM user",
+     "correct": false,
+     "explain": "The agent acts with the task execution role, not the identity that registered the task definition."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html"
+  },
+  {
+   "id": "s4-030",
+   "domain": "d2",
+   "tasks": [
+    "2.2"
+   ],
+   "type": "multi",
+   "q": "A Lambda function in account A must decrypt objects in an S3 bucket that are encrypted with a customer managed KMS key in account B. Which TWO permissions are required? (Choose TWO.)",
+   "options": [
+    {
+     "text": "An S3 bucket policy that disables SSE-KMS",
+     "correct": false,
+     "explain": "Disabling encryption is unrelated to granting decrypt permission."
+    },
+    {
+     "text": "Enabling automatic key rotation on the key",
+     "correct": false,
+     "explain": "Rotation does not grant cross-account access."
+    },
+    {
+     "text": "An IAM policy in account A that allows the function's role to call kms:Decrypt on the key",
+     "correct": true,
+     "explain": "The external account must also grant the permission through an IAM policy."
+    },
+    {
+     "text": "A statement in the key policy in account B that allows account A's role to use the key",
+     "correct": true,
+     "explain": "Cross-account access requires permission in the key policy of the KMS key."
+    },
+    {
+     "text": "A VPC endpoint for KMS in account B",
+     "correct": false,
+     "explain": "Network endpoints are not required for cross-account authorization."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html"
+  },
+  {
+   "id": "s4-031",
+   "domain": "d2",
+   "tasks": [
+    "2.2"
+   ],
+   "type": "single",
+   "q": "A developer builds a Java client that calls Amazon Bedrock and a security scanner reports the client negotiates TLS 1.0. What does Amazon Bedrock require for encryption in transit?",
+   "options": [
+    {
+     "text": "TLS 1.2 is required and TLS 1.3 is recommended",
+     "correct": true,
+     "explain": "The Bedrock data protection guidance states that TLS 1.2 is required and TLS 1.3 is recommended."
+    },
+    {
+     "text": "TLS 1.0 is sufficient because the traffic stays inside AWS",
+     "correct": false,
+     "explain": "Bedrock requires TLS 1.2 or later regardless of network path."
+    },
+    {
+     "text": "Only TLS 1.3 is accepted; TLS 1.2 fails",
+     "correct": false,
+     "explain": "TLS 1.2 is the required minimum; TLS 1.3 is the recommended version."
+    },
+    {
+     "text": "No TLS is required when a VPC endpoint is used",
+     "correct": false,
+     "explain": "The guidance to use SSL/TLS with AWS resources applies broadly, and VPC endpoints do not remove it."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html"
+  },
+  {
+   "id": "s4-032",
+   "domain": "d2",
+   "tasks": [
+    "2.2"
+   ],
+   "type": "single",
+   "q": "A CodeBuild project needs a database password and an API token in a build, and the team does not want the values visible in the project's plaintext environment variables. Which buildspec approach should the developer use?",
+   "options": [
+    {
+     "text": "Define them under env variables in the buildspec",
+     "correct": false,
+     "explain": "The variables mapping stores values in plain text in the buildspec."
+    },
+    {
+     "text": "Commit them to the source repository in a .env file",
+     "correct": false,
+     "explain": "Committing secrets exposes them to everyone with repository access."
+    },
+    {
+     "text": "Reference the values with the env parameter-store and secrets-manager mappings",
+     "correct": true,
+     "explain": "CodeBuild documentation recommends parameter-store or secrets-manager mappings for sensitive values instead of plaintext variables."
+    },
+    {
+     "text": "Hard-code them in the build commands with echo",
+     "correct": false,
+     "explain": "Commands and values are written to build logs and source control."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+  },
+  {
+   "id": "s4-033",
+   "domain": "d2",
+   "tasks": [
+    "2.3"
+   ],
+   "type": "single",
+   "q": "A chat application builds each Bedrock prompt from a developer system prompt plus the user's text. A guardrail prompt attack filter keeps flagging the system prompt itself because it resembles an instruction override. What should the developer do?",
+   "options": [
+    {
+     "text": "Remove the prompt attack filter entirely",
+     "correct": false,
+     "explain": "This disables protection against jailbreaks and prompt injection instead of fixing which text is inspected."
+    },
+    {
+     "text": "Wrap only the user text in guardrail input tags so the filter inspects user input and not the developer prompt",
+     "correct": true,
+     "explain": "With input tags the prompt attack filter detects malicious intent in user inputs while developer-provided system prompts remain unaffected."
+    },
+    {
+     "text": "Move the system prompt into the user message",
+     "correct": false,
+     "explain": "This blends trusted and untrusted text, which is the opposite of what input tags separate."
+    },
+    {
+     "text": "Raise the model's temperature",
+     "correct": false,
+     "explain": "Temperature affects output randomness and does not change guardrail inspection."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html"
+  },
+  {
+   "id": "s4-034",
+   "domain": "d2",
+   "tasks": [
+    "2.3"
+   ],
+   "type": "multi",
+   "q": "A team enables Amazon Bedrock model invocation logging to audit prompts and completions. Which TWO statements are correct? (Choose TWO.)",
+   "options": [
+    {
+     "text": "Amazon Kinesis Data Firehose is a supported destination",
+     "correct": false,
+     "explain": "The supported destinations listed are CloudWatch Logs and Amazon S3."
+    },
+    {
+     "text": "Logs are delivered automatically to a bucket in another AWS account",
+     "correct": false,
+     "explain": "Only destinations from the same account and Region are supported."
+    },
+    {
+     "text": "Model invocation logging is disabled by default",
+     "correct": true,
+     "explain": "The documentation states logging is off until it is enabled."
+    },
+    {
+     "text": "The destination can be Amazon CloudWatch Logs or Amazon S3 in the same account and Region",
+     "correct": true,
+     "explain": "Only CloudWatch Logs and Amazon S3 destinations in the same account and Region are supported."
+    },
+    {
+     "text": "Logging is enabled automatically for all Converse calls at account creation",
+     "correct": false,
+     "explain": "It is disabled by default and must be configured."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-invocation-logging.html"
+  },
+  {
+   "id": "s4-035",
+   "domain": "d2",
+   "tasks": [
+    "2.3"
+   ],
+   "type": "single",
+   "q": "A RAG application wants to screen the user's question for denied topics and PII before running retrieval or calling any foundation model, to save cost and avoid sending sensitive text onward. Which Bedrock capability supports this?",
+   "options": [
+    {
+     "text": "Model invocation logging with a CloudWatch alarm",
+     "correct": false,
+     "explain": "Logging records invocations after they happen and cannot block content beforehand."
+    },
+    {
+     "text": "A larger context window on the foundation model",
+     "correct": false,
+     "explain": "Context size does not screen content for topics or PII."
+    },
+    {
+     "text": "AgentCore Memory",
+     "correct": false,
+     "explain": "Memory stores conversation context and does not apply content policies."
+    },
+    {
+     "text": "The ApplyGuardrail API, which evaluates text with a guardrail without invoking a foundation model",
+     "correct": true,
+     "explain": "ApplyGuardrail is decoupled from foundation models and can validate user input before retrieval."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-independent-api.html"
+  },
+  {
+   "id": "s4-036",
+   "domain": "d2",
+   "tasks": [
+    "2.3"
+   ],
+   "type": "single",
+   "q": "A healthcare application must call Amazon Bedrock from private subnets with no internet gateway or NAT, so prompts never traverse the public internet. What should the developer configure?",
+   "options": [
+    {
+     "text": "An S3 gateway endpoint",
+     "correct": false,
+     "explain": "A gateway endpoint provides private access to S3 or DynamoDB, not to the Bedrock runtime."
+    },
+    {
+     "text": "A public Application Load Balancer in front of Bedrock",
+     "correct": false,
+     "explain": "Bedrock is not fronted by a customer load balancer; this adds public exposure."
+    },
+    {
+     "text": "A VPC interface endpoint for Amazon Bedrock using AWS PrivateLink",
+     "correct": true,
+     "explain": "Interface endpoints with AWS PrivateLink create a private connection so data is not available over the internet."
+    },
+    {
+     "text": "AWS WAF on the application subnets",
+     "correct": false,
+     "explain": "WAF filters web requests to supported resources and does not create a private path to Bedrock."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock/latest/userguide/usingVPC.html"
+  },
+  {
+   "id": "s4-037",
+   "domain": "d2",
+   "tasks": [
+    "2.3"
+   ],
+   "type": "single",
+   "q": "An agent hosted on Amazon Bedrock AgentCore must call a third-party SaaS API using OAuth on behalf of each signed-in user, without developers storing tokens in code. Which AgentCore service addresses this?",
+   "options": [
+    {
+     "text": "AgentCore Identity, with workload identities and credential providers",
+     "correct": true,
+     "explain": "AgentCore Identity lets agents and tools access AWS resources and third-party services on behalf of users with secure credential management and audit trails."
+    },
+    {
+     "text": "AgentCore Observability",
+     "correct": false,
+     "explain": "Observability provides tracing and monitoring and does not manage credentials."
+    },
+    {
+     "text": "AgentCore Memory",
+     "correct": false,
+     "explain": "Memory retains context and knowledge; it is not a credential manager."
+    },
+    {
+     "text": "An IAM user per end user with access keys stored in the agent",
+     "correct": false,
+     "explain": "This uses long-term keys that cannot perform OAuth delegation for third-party services."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html"
+  },
+  {
+   "id": "s4-038",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "single",
+   "q": "A CodeBuild buildspec runs integration tests in the build phase and must always remove a temporary test database, even if a test command fails. How should the developer structure the buildspec?",
+   "options": [
+    {
+     "text": "Add the cleanup after the tests in the same commands list",
+     "correct": false,
+     "explain": "If an earlier command fails, CodeBuild skips the remaining commands in that block."
+    },
+    {
+     "text": "Put the cleanup in the install phase",
+     "correct": false,
+     "explain": "The install phase runs before the build phase, so it cannot clean up after tests."
+    },
+    {
+     "text": "Use the artifacts section to run the cleanup",
+     "correct": false,
+     "explain": "The artifacts section defines output files and does not run commands."
+    },
+    {
+     "text": "Put the cleanup commands in a finally block of the phase",
+     "correct": true,
+     "explain": "Commands in a finally block run after the commands block even if a command in it fails."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html"
+  },
+  {
+   "id": "s4-039",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "single",
+   "q": "A template defines a resource of type AWS::Serverless::Function and the team deploys it directly with CloudFormation, but stack creation fails with an unrecognized resource type error. What is missing?",
+   "options": [
+    {
+     "text": "A Parameters section describing the function",
+     "correct": false,
+     "explain": "Parameters supply input values and do not enable SAM resource types."
+    },
+    {
+     "text": "A Transform: AWS::Serverless-2016-10-31 declaration at the top level of the template",
+     "correct": true,
+     "explain": "The AWS::Serverless transform must be declared with that literal value so CloudFormation expands SAM resources."
+    },
+    {
+     "text": "An Outputs section exporting the function ARN",
+     "correct": false,
+     "explain": "Outputs return values after creation and are unrelated to resource type resolution."
+    },
+    {
+     "text": "A DependsOn attribute on the function",
+     "correct": false,
+     "explain": "DependsOn orders resource creation and does not define resource types."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html"
+  },
+  {
+   "id": "s4-040",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "single",
+   "q": "A pipeline builds a Docker image and pushes it to a private Amazon ECR repository. A self-hosted build server that logged in at the start of the day starts failing pushes with authentication errors in the afternoon. What is the cause?",
+   "options": [
+    {
+     "text": "The ECR authorization token from get-login-password is valid for 12 hours and must be refreshed",
+     "correct": true,
+     "explain": "Regional ECR authorization tokens issued by GetAuthorizationToken or get-login-password are valid for 12 hours."
+    },
+    {
+     "text": "ECR tokens are valid for 5 minutes",
+     "correct": false,
+     "explain": "The documented validity of a regional token is 12 hours."
+    },
+    {
+     "text": "The repository was switched to immutable tags",
+     "correct": false,
+     "explain": "Immutable tags cause an ImageTagAlreadyExistsException on tag overwrite, not general authentication errors."
+    },
+    {
+     "text": "ECR permits only one docker login per day per account",
+     "correct": false,
+     "explain": "There is no such limit; the token simply expires."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html"
+  },
+  {
+   "id": "s4-041",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "single",
+   "q": "A team keeps rebuilding the same dependencies on every CodeBuild run and wants shorter builds without changing the compute size. Which feature should they enable?",
+   "options": [
+    {
+     "text": "A larger artifact encryption key",
+     "correct": false,
+     "explain": "Artifact encryption protects output and does not speed up dependency resolution."
+    },
+    {
+     "text": "Batch builds with fast-fail disabled",
+     "correct": false,
+     "explain": "Batch builds run multiple builds; they do not cache dependencies for a single build."
+    },
+    {
+     "text": "Build caching, using an Amazon S3 cache or a local cache",
+     "correct": true,
+     "explain": "CodeBuild can cache reusable build pieces using an S3 cache or a local cache to speed up builds."
+    },
+    {
+     "text": "A longer build timeout",
+     "correct": false,
+     "explain": "The timeout limits build duration; it does not make builds faster."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-caching.html"
+  },
+  {
+   "id": "s4-042",
+   "domain": "d3",
+   "tasks": [
+    "3.1"
+   ],
+   "type": "multi",
+   "q": "A developer is reviewing AWS CDK concepts before packaging an application. Which TWO statements are correct? (Choose TWO.)",
+   "options": [
+    {
+     "text": "L1 constructs hide several CloudFormation resources behind one high-level API",
+     "correct": false,
+     "explain": "L1 constructs map directly to a single CloudFormation resource with no abstraction."
+    },
+    {
+     "text": "cdk diff deploys the changes to the account after confirmation",
+     "correct": false,
+     "explain": "The diff command only shows infrastructure changes between stacks; deploy applies them."
+    },
+    {
+     "text": "cdk bootstrap deploys a bootstrap stack named CDKToolkit by default into the environment",
+     "correct": true,
+     "explain": "Bootstrapping prepares an environment by deploying the CDKToolkit stack."
+    },
+    {
+     "text": "cdk synth produces a cloud assembly including a CloudFormation template for each stack",
+     "correct": true,
+     "explain": "The synthesize command synthesizes the app into a cloud assembly with a template per stack."
+    },
+    {
+     "text": "cdk destroy only removes the local cdk.out folder",
+     "correct": false,
+     "explain": "The destroy command deletes the deployed CDK stacks from the environment."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd.html"
+  },
+  {
+   "id": "s4-043",
+   "domain": "d3",
+   "tasks": [
+    "3.2"
+   ],
+   "type": "single",
+   "q": "A developer wants to test a Lambda function's handler locally against a sample event JSON before deploying, using the same runtime as production. Which tool should be used?",
+   "options": [
+    {
+     "text": "sam deploy --guided",
+     "correct": false,
+     "explain": "Deploy publishes the application to AWS CloudFormation, not a local test."
+    },
+    {
+     "text": "sam local invoke with an event file",
+     "correct": true,
+     "explain": "The SAM CLI builds the function in a local container with Docker, invokes it, and prints the response."
+    },
+    {
+     "text": "cdk bootstrap",
+     "correct": false,
+     "explain": "Bootstrap prepares an AWS environment for CDK deployments; it does not run functions locally."
+    },
+    {
+     "text": "aws lambda update-function-code with a dry-run flag",
+     "correct": false,
+     "explain": "Updating code pushes it to the cloud and is not a local testing step."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html"
+  },
+  {
+   "id": "s4-044",
+   "domain": "d3",
+   "tasks": [
+    "3.2"
+   ],
+   "type": "single",
+   "q": "During development a team edits a serverless application many times per hour and wants each code change reflected in a dev stack in AWS without a full CloudFormation deployment each time. Which command suits this?",
+   "options": [
+    {
+     "text": "sam local start-lambda only",
+     "correct": false,
+     "explain": "This emulates Lambda locally and does not update the deployed dev stack."
+    },
+    {
+     "text": "cdk synth in a loop",
+     "correct": false,
+     "explain": "Synth only generates templates and does not apply changes."
+    },
+    {
+     "text": "Delete and recreate the stack on every edit",
+     "correct": false,
+     "explain": "This is slow and destroys state, which sam sync is designed to avoid."
+    },
+    {
+     "text": "sam sync --watch",
+     "correct": true,
+     "explain": "sam sync with --watch builds and deploys the application and automatically syncs local changes to AWS."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-sync.html"
+  },
+  {
+   "id": "s4-045",
+   "domain": "d3",
+   "tasks": [
+    "3.2"
+   ],
+   "type": "single",
+   "q": "A team wants unit test results from JUnit XML files shown in the console for each CodeBuild run and tracked over time. What should the developer configure?",
+   "options": [
+    {
+     "text": "An S3 lifecycle rule on the artifact bucket",
+     "correct": false,
+     "explain": "Lifecycle rules expire objects and do not parse test results."
+    },
+    {
+     "text": "A CloudWatch Logs subscription filter on the build log",
+     "correct": false,
+     "explain": "A filter can match log lines but does not create structured test reports."
+    },
+    {
+     "text": "A report group in the buildspec reports section that points to the test result files",
+     "correct": true,
+     "explain": "Adding a report group name to the buildspec makes CodeBuild create a test report from the specified files on each run."
+    },
+    {
+     "text": "A CodeDeploy appspec validation hook",
+     "correct": false,
+     "explain": "CodeDeploy hooks run during deployments, not as CodeBuild test reporting."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html"
+  },
+  {
+   "id": "s4-046",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "single",
+   "q": "A team deploys to EC2 instances with CodeDeploy in-place deployments. The first deployment to a new instance never runs the script defined in the ApplicationStop hook, although later deployments do. Why?",
+   "options": [
+    {
+     "text": "An AppSpec file does not exist on a new instance, so ApplicationStop does not run the first time you deploy",
+     "correct": true,
+     "explain": "ApplicationStop uses the AppSpec from the last successfully deployed revision, which does not exist on the first deployment."
+    },
+    {
+     "text": "The CodeDeploy agent skips all hooks on the first deployment",
+     "correct": false,
+     "explain": "Other lifecycle hooks run normally; only ApplicationStop depends on a previous revision."
+    },
+    {
+     "text": "ApplicationStop only runs for blue/green deployments",
+     "correct": false,
+     "explain": "ApplicationStop is available for in-place EC2/On-Premises deployments."
+    },
+    {
+     "text": "The hook timed out because the DownloadBundle event has not finished",
+     "correct": false,
+     "explain": "ApplicationStop occurs before the revision is downloaded, so it is not waiting on it."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html"
+  },
+  {
+   "id": "s4-047",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "single",
+   "q": "A team deploys a Lambda function with CodeDeploy and a canary configuration. They want a validation function to run against the new version before any production traffic is shifted, and to trigger rollback on failure. Which AppSpec hook should be used?",
+   "options": [
+    {
+     "text": "AfterAllowTraffic",
+     "correct": false,
+     "explain": "This hook runs after all traffic has shifted, so the new version already serves users."
+    },
+    {
+     "text": "ApplicationStart",
+     "correct": false,
+     "explain": "ApplicationStart is an EC2/On-Premises in-place lifecycle event, not a Lambda hook."
+    },
+    {
+     "text": "ValidateService",
+     "correct": false,
+     "explain": "ValidateService is also an EC2/On-Premises event and does not exist for Lambda deployments."
+    },
+    {
+     "text": "BeforeAllowTraffic",
+     "correct": true,
+     "explain": "For Lambda deployments this hook runs a validation function before traffic is shifted to the new version, and a failure can trigger a rollback."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html"
+  },
+  {
+   "id": "s4-048",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "multi",
+   "q": "A team deploys an Amazon ECS service with CodeDeploy blue/green. Which TWO statements about the AppSpec file are correct? (Choose TWO.)",
+   "options": [
+    {
+     "text": "The CodeDeploy agent must be installed in each task",
+     "correct": false,
+     "explain": "The agent is required only for EC2/On-Premises deployments, not for Amazon ECS."
+    },
+    {
+     "text": "The hooks section can include AfterAllowTestTraffic and BeforeAllowTraffic Lambda functions",
+     "correct": true,
+     "explain": "ECS hooks include BeforeInstall, AfterInstall, AfterAllowTestTraffic, BeforeAllowTraffic, and AfterAllowTraffic."
+    },
+    {
+     "text": "ApplicationStop and DownloadBundle events are available for ECS",
+     "correct": false,
+     "explain": "These events belong to EC2/On-Premises in-place deployments."
+    },
+    {
+     "text": "The hooks must point to shell scripts located on the container instances",
+     "correct": false,
+     "explain": "For ECS and Lambda deployments the hooks section references Lambda validation functions."
+    },
+    {
+     "text": "The resources section identifies the TaskDefinition and LoadBalancerInfo with the container name and port",
+     "correct": true,
+     "explain": "For ECS the AppSpec resources section sets TaskDefinition and LoadBalancerInfo ContainerName and ContainerPort."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-resources.html"
+  },
+  {
+   "id": "s4-049",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "single",
+   "q": "A developer deploys a new application version to an Elastic Beanstalk environment. The company requires that capacity is never reduced during the deployment and that a failed deployment can be rolled back simply by terminating the new instances. Which deployment policy fits?",
+   "options": [
+    {
+     "text": "All at once",
+     "correct": false,
+     "explain": "All at once updates every instance together, causing downtime and no quick rollback."
+    },
+    {
+     "text": "Immutable",
+     "correct": true,
+     "explain": "Immutable launches a full set of new instances in a separate Auto Scaling group; if it fails, Beanstalk reverts by terminating the new group."
+    },
+    {
+     "text": "Rolling",
+     "correct": false,
+     "explain": "Rolling takes batches out of service, reducing capacity, and a failed rolling deployment needs another rolling update to roll back."
+    },
+    {
+     "text": "Rolling with additional batch",
+     "correct": false,
+     "explain": "This keeps capacity during deployment but updates the existing instances in place, so rollback requires another rolling update rather than terminating a separate group."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.rolling-version-deploy.html"
+  },
+  {
+   "id": "s4-050",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "single",
+   "q": "A team must move an Elastic Beanstalk application to an incompatible platform version with minimal downtime and the ability to switch back instantly. Which approach is appropriate?",
+   "options": [
+    {
+     "text": "Create a second environment on the new platform and swap the environment CNAMEs",
+     "correct": true,
+     "explain": "A blue/green deployment is required for incompatible platform versions, and the CNAME swap redirects traffic instantly."
+    },
+    {
+     "text": "Use the All at once deployment policy",
+     "correct": false,
+     "explain": "This is an in-place update and cannot move to an incompatible platform version."
+    },
+    {
+     "text": "Use Rolling with additional batch",
+     "correct": false,
+     "explain": "It still updates the same environment in place."
+    },
+    {
+     "text": "Edit the Auto Scaling group launch template manually",
+     "correct": false,
+     "explain": "Manual changes cause configuration drift and do not provide a safe switch-back path."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/using-features.CNAMESwap.html"
+  },
+  {
+   "id": "s4-051",
+   "domain": "d3",
+   "tasks": [
+    "3.3"
+   ],
+   "type": "single",
+   "q": "A CodePipeline in account A deploys to resources in account B. The cross-account actions cannot read the pipeline artifacts from the S3 artifact bucket. What must the developer change?",
+   "options": [
+    {
+     "text": "Make the artifact bucket public",
+     "correct": false,
+     "explain": "Public access is unnecessary and unsafe; cross-account access is granted through policies and key permissions."
+    },
+    {
+     "text": "Disable artifact encryption on the pipeline",
+     "correct": false,
+     "explain": "The documented approach is to use a customer managed key, not remove encryption."
+    },
+    {
+     "text": "Edit the pipeline to use a customer managed AWS KMS key instead of the default key, and grant account B access",
+     "correct": true,
+     "explain": "Cross-account access requires a customer managed KMS key for the artifact store so the other account can decrypt artifacts."
+    },
+    {
+     "text": "Recreate the pipeline in account B",
+     "correct": false,
+     "explain": "The walkthrough keeps the pipeline in account A and grants account B access to its resources."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html"
+  },
+  {
+   "id": "s4-052",
+   "domain": "d4",
+   "tasks": [
+    "4.1"
+   ],
+   "type": "single",
+   "q": "A new ECS service on Fargate pulls its image from a private Amazon ECR repository. Tasks stop with a CannotPullContainerError, and the task role already has ecr permissions. The task definition has no execution role. What should the developer fix?",
+   "options": [
+    {
+     "text": "Add the ECR permissions to the container image",
+     "correct": false,
+     "explain": "Images do not carry IAM permissions; the agent uses the execution role."
+    },
+    {
+     "text": "Attach a task execution role that has the ECR permissions",
+     "correct": true,
+     "explain": "The ECS task execution role, not the task role, needs the permissions to pull images from Amazon ECR."
+    },
+    {
+     "text": "Increase the task CPU and memory",
+     "correct": false,
+     "explain": "Resource size does not cause authorization failures when pulling an image."
+    },
+    {
+     "text": "Enable ECS Exec on the service",
+     "correct": false,
+     "explain": "ECS Exec opens a shell in running containers and does not help tasks that never start."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html"
+  },
+  {
+   "id": "s4-053",
+   "domain": "d4",
+   "tasks": [
+    "4.1"
+   ],
+   "type": "single",
+   "q": "An ECS service uses rolling updates with the deployment circuit breaker and rollback enabled. A new task definition revision crashes at startup. What happens?",
+   "options": [
+    {
+     "text": "ECS retries the failing tasks forever without changing the deployment",
+     "correct": false,
+     "explain": "The circuit breaker exists to stop endless task launch failures."
+    },
+    {
+     "text": "ECS deletes the service and its load balancer",
+     "correct": false,
+     "explain": "A failed deployment does not delete the service."
+    },
+    {
+     "text": "ECS waits for CodeDeploy to approve the rollback",
+     "correct": false,
+     "explain": "The rolling update circuit breaker is an ECS-native mechanism that does not require CodeDeploy."
+    },
+    {
+     "text": "The deployment fails and ECS automatically rolls back to the most recent deployment in COMPLETED state",
+     "correct": true,
+     "explain": "With rollback enabled the circuit breaker rolls back a failed deployment to the deployment that is in the COMPLETED state."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html"
+  },
+  {
+   "id": "s4-054",
+   "domain": "d4",
+   "tasks": [
+    "4.1"
+   ],
+   "type": "single",
+   "q": "A CloudFormation stack creates an EC2 instance with a CreationPolicy that waits for one success signal, but the stack create fails and rolls back after the timeout even though the instance is running. What is the most likely reason?",
+   "options": [
+    {
+     "text": "CreationPolicy does not support EC2 instances",
+     "correct": false,
+     "explain": "CreationPolicy is used with resources such as EC2 instances and Auto Scaling groups to wait for signals."
+    },
+    {
+     "text": "The stack needs a DeletionPolicy of Retain",
+     "correct": false,
+     "explain": "DeletionPolicy applies to stack deletion, not creation signals."
+    },
+    {
+     "text": "The instance never sent the required cfn-signal or SignalResource success signal before the timeout",
+     "correct": true,
+     "explain": "CloudFormation holds the resource from reaching create complete until it receives the specified number of success signals or the timeout is exceeded."
+    },
+    {
+     "text": "The template exceeded the 500-resource limit",
+     "correct": false,
+     "explain": "Exceeding that limit would fail validation, not cause a signal timeout on a running instance."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-creationpolicy.html"
+  },
+  {
+   "id": "s4-055",
+   "domain": "d4",
+   "tasks": [
+    "4.1"
+   ],
+   "type": "multi",
+   "q": "A function behind an SQS event source shows a rising Throttles metric and 429 errors in the invoking service. Which TWO conditions can cause Lambda throttling? (Choose TWO.)",
+   "options": [
+    {
+     "text": "The function uses an alias instead of $LATEST",
+     "correct": false,
+     "explain": "Aliases do not cause throttles; capacity limits do."
+    },
+    {
+     "text": "The function's memory is set higher than 128 MB",
+     "correct": false,
+     "explain": "Memory size does not cause throttling by itself."
+    },
+    {
+     "text": "Other functions consume most of the account's unreserved concurrency",
+     "correct": true,
+     "explain": "Concurrency is a shared account pool and reserving or using it for other functions reduces what remains."
+    },
+    {
+     "text": "The function's reserved concurrency is lower than the number of concurrent requests",
+     "correct": true,
+     "explain": "Reserved concurrency is also the maximum the function can use, so excess requests are throttled."
+    },
+    {
+     "text": "The deployment package uses layers",
+     "correct": false,
+     "explain": "Layers have no relationship to concurrency throttling."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+  },
+  {
+   "id": "s4-056",
+   "domain": "d4",
+   "tasks": [
+    "4.2"
+   ],
+   "type": "single",
+   "q": "A developer instruments a service with the X-Ray SDK and wants to search traces for all requests of a given customer tier using filter expressions. Which data should the developer record the tier in?",
+   "options": [
+    {
+     "text": "A segment annotation",
+     "correct": true,
+     "explain": "Annotations are key-value pairs that are indexed for use with filter expressions."
+    },
+    {
+     "text": "Segment metadata",
+     "correct": false,
+     "explain": "Metadata values are stored in the trace but are not indexed, so they cannot be used in filter expressions."
+    },
+    {
+     "text": "A CloudWatch Logs retention setting",
+     "correct": false,
+     "explain": "Retention settings control log lifetime and do not tag traces."
+    },
+    {
+     "text": "The Lambda environment variables only",
+     "correct": false,
+     "explain": "Environment variables are not recorded as searchable trace data unless the code adds them as annotations."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html"
+  },
+  {
+   "id": "s4-057",
+   "domain": "d4",
+   "tasks": [
+    "4.2"
+   ],
+   "type": "single",
+   "q": "A team enables X-Ray in an application with the SDK default sampling rule and sees only a small share of traces during peak load. What does the default rule record?",
+   "options": [
+    {
+     "text": "Every request",
+     "correct": false,
+     "explain": "Recording all requests would be a custom rule, not the default."
+    },
+    {
+     "text": "One percent of all requests",
+     "correct": false,
+     "explain": "The default rate for additional requests is five percent, plus a reservoir of one request per second."
+    },
+    {
+     "text": "Only requests that return errors",
+     "correct": false,
+     "explain": "Sampling rules are not based on response status by default."
+    },
+    {
+     "text": "The first request each second plus five percent of additional requests",
+     "correct": true,
+     "explain": "The default records the first request each second (the reservoir) and five percent of any additional requests."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html"
+  },
+  {
+   "id": "s4-058",
+   "domain": "d4",
+   "tasks": [
+    "4.2"
+   ],
+   "type": "single",
+   "q": "A Lambda function must publish a custom business metric, such as orders processed, from every invocation with minimal latency and without calling the CloudWatch PutMetricData API from code. What is the best approach?",
+   "options": [
+    {
+     "text": "Call PutMetricData synchronously inside the handler",
+     "correct": false,
+     "explain": "This adds an API call to every invocation, which the question wants to avoid."
+    },
+    {
+     "text": "Write logs in CloudWatch embedded metric format so CloudWatch extracts the metrics",
+     "correct": true,
+     "explain": "Embedded metric format generates custom metrics asynchronously from logs and needs only logs:PutLogEvents, not cloudwatch:PutMetricData."
+    },
+    {
+     "text": "Create a metric filter on X-Ray traces",
+     "correct": false,
+     "explain": "Metric filters operate on CloudWatch Logs and not on X-Ray traces."
+    },
+    {
+     "text": "Enable detailed monitoring on the function",
+     "correct": false,
+     "explain": "Lambda already emits standard metrics; custom business metrics require your own emission."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html"
+  },
+  {
+   "id": "s4-059",
+   "domain": "d4",
+   "tasks": [
+    "4.2"
+   ],
+   "type": "single",
+   "q": "An engineer publishes custom metrics with a one-second period (high-resolution) and later tries to view them at one-second granularity for data from two days ago. What will the engineer see?",
+   "options": [
+    {
+     "text": "One-second data points are available only for 3 hours; older data is available at lower resolution",
+     "correct": true,
+     "explain": "Data points with a period under 60 seconds are available for 3 hours, after which they are aggregated to coarser periods."
+    },
+    {
+     "text": "One-second data points are kept for 15 months",
+     "correct": false,
+     "explain": "The 15-month retention applies at one-hour resolution, not for sub-minute points."
+    },
+    {
+     "text": "No data, because high-resolution metrics are never stored",
+     "correct": false,
+     "explain": "They are stored, but at full resolution only for 3 hours."
+    },
+    {
+     "text": "One-second data points are kept for 63 days",
+     "correct": false,
+     "explain": "63 days applies to 5-minute data points."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html"
+  },
+  {
+   "id": "s4-060",
+   "domain": "d4",
+   "tasks": [
+    "4.2"
+   ],
+   "type": "multi",
+   "q": "A developer needs to trace requests through a Lambda function behind API Gateway and see downstream AWS SDK calls. Which TWO actions are needed? (Choose TWO.)",
+   "options": [
+    {
+     "text": "Install the X-Ray daemon on a separate EC2 instance",
+     "correct": false,
+     "explain": "Lambda runs the tracing integration itself, so a separate daemon instance is not required."
+    },
+    {
+     "text": "Enable VPC Flow Logs on the function subnet",
+     "correct": false,
+     "explain": "Flow logs capture network metadata and do not produce distributed traces."
+    },
+    {
+     "text": "Enable active tracing on the Lambda function",
+     "correct": true,
+     "explain": "Active tracing makes Lambda sample and record traces of its invocations in X-Ray."
+    },
+    {
+     "text": "Set the function timeout to 900 seconds",
+     "correct": false,
+     "explain": "Timeout has no effect on tracing."
+    },
+    {
+     "text": "Grant the execution role permission to write trace data, such as xray:PutTraceSegments",
+     "correct": true,
+     "explain": "The function's execution role needs X-Ray permissions to send trace data."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html"
+  },
+  {
+   "id": "s4-061",
+   "domain": "d4",
+   "tasks": [
+    "4.3"
+   ],
+   "type": "single",
+   "q": "A Java Lambda function behind an API has long cold starts from heavy framework initialization, and the team wants faster startup without paying for always-on provisioned concurrency. Which feature fits?",
+   "options": [
+    {
+     "text": "Increase reserved concurrency",
+     "correct": false,
+     "explain": "Reserved concurrency guarantees capacity but does not pre-initialize environments."
+    },
+    {
+     "text": "Package the function as a larger zip",
+     "correct": false,
+     "explain": "Package size does not reduce initialization work."
+    },
+    {
+     "text": "Lambda SnapStart on published versions or aliases pointing to versions",
+     "correct": true,
+     "explain": "SnapStart reduces startup latency from initialization and works only on published versions and aliases, not $LATEST."
+    },
+    {
+     "text": "Enable SnapStart on $LATEST",
+     "correct": false,
+     "explain": "SnapStart cannot be used on the unpublished $LATEST version."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+  },
+  {
+   "id": "s4-062",
+   "domain": "d4",
+   "tasks": [
+    "4.3"
+   ],
+   "type": "single",
+   "q": "A REST API in API Gateway returns slowly changing product data and the team enabled stage caching. A tester needs to bypass the cache for a single request to see fresh data. What should the client do?",
+   "options": [
+    {
+     "text": "Wait for the 300-second default TTL to expire for every test",
+     "correct": false,
+     "explain": "The default TTL is 300 seconds, but a per-request bypass is available through the header."
+    },
+    {
+     "text": "Send the Cache-Control: max-age=0 header, if authorized to do so",
+     "correct": true,
+     "explain": "With that header the response comes directly from the integration endpoint and replaces the cache entry, provided the client is authorized."
+    },
+    {
+     "text": "Delete the stage and redeploy the API",
+     "correct": false,
+     "explain": "This is disruptive and unnecessary for a single refresh."
+    },
+    {
+     "text": "Change the HTTP method from GET to POST",
+     "correct": false,
+     "explain": "The method does not control cache bypass for the same resource."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html"
+  },
+  {
+   "id": "s4-063",
+   "domain": "d4",
+   "tasks": [
+    "4.3"
+   ],
+   "type": "single",
+   "q": "An application caches database query results in ElastiCache by loading data only on cache misses, and users sometimes see stale data after updates. Which strategy keeps the cache current when the database is updated?",
+   "options": [
+    {
+     "text": "Lazy loading with a longer TTL",
+     "correct": false,
+     "explain": "Lazy loading only loads on a miss, and a longer TTL makes data staler."
+    },
+    {
+     "text": "Increase the number of read replicas",
+     "correct": false,
+     "explain": "Replicas help read throughput and do not change cache freshness."
+    },
+    {
+     "text": "Disable the cache for updated rows by deleting the table",
+     "correct": false,
+     "explain": "Dropping data is destructive and unrelated to cache freshness."
+    },
+    {
+     "text": "Write-through, which updates the cache whenever the database is written",
+     "correct": true,
+     "explain": "Write-through adds or updates the cache data when it is written to the database, avoiding stale entries."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+  },
+  {
+   "id": "s4-064",
+   "domain": "d4",
+   "tasks": [
+    "4.3"
+   ],
+   "type": "multi",
+   "q": "A Lambda function processes a Kinesis stream but is invoked for many records it immediately discards, increasing cost. Which TWO changes reduce invocations and cost? (Choose TWO.)",
+   "options": [
+    {
+     "text": "Reduce the function memory to the minimum",
+     "correct": false,
+     "explain": "Lower memory slows the function and does not reduce the number of invocations."
+    },
+    {
+     "text": "Increase the function timeout to 15 minutes",
+     "correct": false,
+     "explain": "Timeout does not affect invocation counts."
+    },
+    {
+     "text": "Convert the function to use provisioned concurrency",
+     "correct": false,
+     "explain": "Provisioned concurrency adds cost and does not reduce invocations."
+    },
+    {
+     "text": "Add filter criteria to the event source mapping so only matching records invoke the function",
+     "correct": true,
+     "explain": "Event filtering controls which events Lambda sends to the function, so non-matching records do not invoke it."
+    },
+    {
+     "text": "Increase the batch size and configure a batching window",
+     "correct": true,
+     "explain": "Larger batches reduce the number of invocations needed to process the same records."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html"
+  },
+  {
+   "id": "s4-065",
+   "domain": "d4",
+   "tasks": [
+    "4.3"
+   ],
+   "type": "single",
+   "q": "A consumer application reads from a Kinesis data stream with several other consumers, and its GetRecords calls are throttled because the consumers share each shard's 2 MB/sec read throughput. Which feature gives the consumer its own throughput?",
+   "options": [
+    {
+     "text": "A longer retention period",
+     "correct": false,
+     "explain": "Retention changes how long data is kept, not read throughput."
+    },
+    {
+     "text": "Raising the partition key cardinality",
+     "correct": false,
+     "explain": "Partition keys affect write distribution, not shared read throughput."
+    },
+    {
+     "text": "Enhanced fan-out",
+     "correct": true,
+     "explain": "Enhanced fan-out lets a consumer receive records with dedicated throughput of up to 2 MB of data per second per shard."
+    },
+    {
+     "text": "Switching the stream to on-demand mode",
+     "correct": false,
+     "explain": "Capacity mode changes provisioning, but shared consumers still share per-shard read throughput without enhanced fan-out."
+    }
+   ],
+   "source": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html"
+  }
+ ]
+}

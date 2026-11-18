@@ -11,9 +11,43 @@
             {
               "id": "aip-c01",
               "code": "AIP-C01",
-              "name": "AWS Certified Generative AI Developer – Professional",
+              "name": "AWS Certified Generative AI Developer \u2013 Professional",
               "dir": "aws/genai/aip-c01-study",
-              "mock": { "sets": 5, "total": 75, "split": { "d1": 23, "d2": 20, "d3": 15, "d4": 9, "d5": 8 }, "sourcePattern": "^https://(docs\\.aws\\.amazon\\.com|aws\\.amazon\\.com)/" }
+              "mock": {
+                "sets": 5,
+                "total": 75,
+                "split": {
+                  "d1": 23,
+                  "d2": 20,
+                  "d3": 15,
+                  "d4": 9,
+                  "d5": 8
+                },
+                "sourcePattern": "^https://(docs\\.aws\\.amazon\\.com|aws\\.amazon\\.com)/"
+              }
+            }
+          ]
+        },
+        {
+          "id": "developer",
+          "name": "Developer",
+          "certs": [
+            {
+              "id": "dva-c03",
+              "code": "DVA-C03",
+              "name": "AWS Certified Developer \u2013 Associate",
+              "dir": "aws/developer/dva-c03-study",
+              "mock": {
+                "sets": 5,
+                "total": 65,
+                "split": {
+                  "d1": 20,
+                  "d2": 17,
+                  "d3": 14,
+                  "d4": 14
+                },
+                "sourcePattern": "^https://(docs\\.aws\\.amazon\\.com|aws\\.amazon\\.com)/"
+              }
             }
           ]
         }

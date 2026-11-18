@@ -1,6 +1,6 @@
 // Shared by build-content, check-gaps, check-urls, validate-*, build-kb.
 // Page frontmatter schema (content/**/*.md):
-//   id, kind: task|service, domain: d1..d5|services, title,
+//   id, kind: task|service, domain: <exam-map domain id>|services, title,
 //   tasks: ["1.1"]   skills: ["1.1.1"]   services: ["Amazon Bedrock", ...]  (names from exam-map.json)
 //   sources: [url]   diagram?: {nodes:[{id,label,what,why,tip,x,y}], edges:[{from,to,label?}]}
 //   quiz: [{q, type: single|multi, options:[{text, correct, explain}], source}]
@@ -24,7 +24,7 @@ export const examMap = (c = cert) => JSON.parse(fs.readFileSync(path.join(conten
 
 export function loadPages(c = cert) {
   const out = []
-  for (const dir of ['d1', 'd2', 'd3', 'd4', 'd5', 'services']) {
+  for (const dir of [...examMap(c).domains.map((d) => d.id), 'services']) {
     const d = path.join(contentDir(c), dir)
     if (!fs.existsSync(d)) continue
     for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.md')).sort()) {

@@ -20,9 +20,13 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm run lint
-      - run: npm run check:gaps
-      - run: npm run check:mocks
-      - run: npm run kb && npm run check:kb
+      - name: Validate every certification
+        run: |
+          for c in $(node scripts/certs.mjs); do
+            echo "::group::$c"
+            CERT=$c npm run check:gaps && CERT=$c npm run check:mocks && CERT=$c npm run kb && CERT=$c npm run check:kb || exit 1
+            echo "::endgroup::"
+          done
       - run: npm run build
       # docs/ is served by Pages from main; fail if committed output is stale.
       - name: docs/ is up to date

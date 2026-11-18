@@ -14,6 +14,7 @@ A free, static study hub for cloud and AI certifications. Each certification get
 | Provider | Topic | Certification | Content |
 |---|---|---|---|
 | AWS | Generative AI | [AIP-C01](https://yuvarajd85.github.io/stormnet-ai-learning-depot/#/c/aws/genai/aip-c01) – AWS Certified Generative AI Developer – Professional | 69 topics (20 exam tasks, 49 service pages), 5 mock exams × 75 questions |
+| AWS | Developer | [DVA-C03](https://yuvarajd85.github.io/stormnet-ai-learning-depot/#/c/aws/developer/dva-c03) – AWS Certified Developer – Associate | 65 topics (12 exam tasks, 53 service pages), 5 mock exams × 65 questions |
 
 More providers, topics and certifications are planned; see [Add a certification](#add-a-certification).
 
