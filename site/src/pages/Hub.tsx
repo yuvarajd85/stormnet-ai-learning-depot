@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { catalog, certPath } from '../lib/content'
+import { TOPICS } from '../learn/topics'
 
 const two = (n: number) => String(n).padStart(2, '0')
 const ANGLES = [
@@ -19,11 +20,12 @@ export default function Hub() {
   return (
     <div className="mx-auto max-w-6xl px-5 md:px-10">
       <section className="py-20 md:py-32" aria-labelledby="hero">
-        <p className="label mb-8">Cloud &amp; AI certification prep · Free · Runs in your browser</p>
+        <p className="label mb-8">Cloud &amp; AI learning and certification prep · Free · Runs in your browser</p>
         <h1 id="hero" className="display text-[clamp(3rem,10vw,8.5rem)]">Cloud certs,<br /><em>made visible.</em></h1>
-        <p className="mt-8 max-w-xl text-lg text-muted">Exam-aligned notes, architecture diagrams you can poke at, quizzes and full mock exams. Pick a provider, a topic, then a certification and start studying.</p>
+        <p className="mt-8 max-w-xl text-lg text-muted">Step-by-step learning guides, exam-aligned notes, architecture diagrams you can poke at, quizzes and full mock exams. Start with a guide, or pick a provider, a topic, then a certification.</p>
         <div className="mt-10 flex flex-wrap gap-3">
-          <a href="#index" className="btn" onClick={(e) => { e.preventDefault(); document.getElementById('index')?.scrollIntoView({ behavior: 'smooth' }) }}>Explore certifications</a>
+          <Link className="btn" to="/learn/claude-code">Learn Claude Code</Link>
+          <a href="#index" className="btn-ghost" onClick={(e) => { e.preventDefault(); document.getElementById('index')?.scrollIntoView({ behavior: 'smooth' }) }}>Explore certifications</a>
           {first && <Link className="btn-ghost" to={certPath(first.p.id, first.t.id, first.c.id)}>Start with {first.c.code}</Link>}
         </div>
       </section>
@@ -42,8 +44,21 @@ export default function Hub() {
         </ul>
       </section>
 
+      <section id="learning" className="scroll-mt-16 border-t border-line py-16 md:py-24" aria-labelledby="lrn">
+        <p className="label mb-4">(02) Learning</p>
+        <h2 id="lrn" className="display max-w-3xl text-4xl md:text-6xl">Learn the <em>tools</em> first.</h2>
+        <ul className="mt-12 grid gap-4 md:grid-cols-2">
+          {TOPICS.map((t) => (
+            <li key={t.name} className="rounded-[10px] border border-line bg-card p-6">
+              <h3 className="text-2xl font-semibold tracking-tight">{t.to ? <Link className="underline decoration-line underline-offset-4 hover:decoration-fg" to={t.to}>{t.name} →</Link> : <span className="text-muted">{t.name}</span>}</h3>
+              <p className="mt-3 text-muted">{t.blurb}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section id="index" className="scroll-mt-16 border-t border-line py-16 md:py-24" aria-labelledby="idx">
-        <p className="label mb-4">(02) Index</p>
+        <p className="label mb-4">(03) Certifications</p>
         <h2 id="idx" className="display max-w-3xl text-4xl md:text-6xl">Every certification, <em>one</em> thread.</h2>
         <ul className="mt-12 border-b border-line">
           {rows.map(({ p, t, c }, i) => (
@@ -61,7 +76,7 @@ export default function Hub() {
       </section>
 
       <section className="border-t border-line py-16 md:py-24" aria-labelledby="num">
-        <p className="label mb-4">(03) In numbers</p>
+        <p className="label mb-4">(04) In numbers</p>
         <h2 id="num" className="sr-only">In numbers</h2>
         <dl className="grid gap-10 md:grid-cols-3">
           {stats.map(([n, d]) => (

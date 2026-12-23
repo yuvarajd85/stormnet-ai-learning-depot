@@ -9,6 +9,8 @@ import MockList from './pages/MockList'
 // Heavy routes (markdown renderer, exam runner) split out of the initial bundle.
 const PageView = lazy(() => import('./pages/PageView'))
 const MockExam = lazy(() => import('./pages/MockExam'))
+const LearnHome = lazy(() => import('./learn/LearnHome'))
+const LearnPage = lazy(() => import('./learn/LearnPage'))
 
 export default function App() {
   return (
@@ -17,6 +19,8 @@ export default function App() {
         <Routes>
           <Route element={<HubLayout />}>
             <Route index element={<Hub />} />
+            <Route path="learn" element={<LearnHome />} />
+            <Route path="learn/claude-code/:id?" element={<LearnPage />} />
             <Route path="*" element={<p>Not found.</p>} />
           </Route>
           <Route path="c/:provider/:topic/:cert" element={<CertRoute />}>

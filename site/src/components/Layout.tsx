@@ -28,7 +28,7 @@ function Header({ menu }: { menu?: { open: boolean; toggle: () => void } }) {
 
 function HubNav() {
   const n = catalog.providers.flatMap((p) => p.topics.flatMap((t) => t.certs)).length
-  return <nav aria-label="Primary" className="pill-nav"><NavLink to="/" end className={nav}>Home</NavLink><NavLink to="/" end className="">Certifications<sup>{String(n).padStart(2, '0')}</sup></NavLink></nav>
+  return <nav aria-label="Primary" className="pill-nav"><NavLink to="/" end className={nav}>Home</NavLink><NavLink to="/learn" className={nav}>Learning</NavLink><NavLink to="/" end className="">Certifications<sup>{String(n).padStart(2, '0')}</sup></NavLink></nav>
 }
 
 function CertNav() {

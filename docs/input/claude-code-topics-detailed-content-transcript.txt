@@ -1,0 +1,249 @@
+
+Chapter 1: Introduction
+0:033 secondsIf you're learning plot code, you might have come across files like clot.md, agents.md, settings.json, skill.md, and mcp.json.
+0:1414 secondsBut have you ever wondered what each of these files actually does? Where should you create them? Which ones are important? And do you really need all of
+0:2222 secondsthem in every project? Well, in this video, we are going to understand all of this step by step. I will walk you through the main clot code files and
+0:3131 secondsfolders, explain where you should create them and show you when you actually need to use each one. We will also understand
+0:3838 secondsthe difference between project level configuration and personal configuration. So by the end of this video, you will have a clear
+0:4646 secondsunderstanding of how the clot code directory structure works and which files you actually need for your projects. So let's start with the folder
+Chapter 2: Understanding the Claude Code Folder Structure
+0:5454 secondsstructure. First you need to understand that clot code stores its configuration in two main locations. The first
+1:011 minute, 1 secondlocation is your project directory. Now this is the folder where your application code lives. Inside this
+1:091 minute, 9 secondsfolder you can create a dot cloud directory to store instructions and configuration that are specific to that
+1:161 minute, 16 secondsparticular project. The second location is your home directory and this is where clot code stores your personal
+1:241 minute, 24 secondsconfiguration. So we have two locations, your project directory and your home directory. Let's understand what you
+1:311 minute, 31 secondswill find in each of them. Inside a project you will typically find files like clot.md, clot.local.md,
+1:401 minute, 40 secondsagents.md, mcp.json and worktree include. Apart from these
+1:471 minute, 47 secondsfiles, your dotclot folder can also contain settings files, rules, skills, agents and commands. One important thing
+1:551 minute, 55 secondsto understand here is that you can create your project level clot.md file either at the project root or inside the
+2:032 minutes, 3 secondsdotclot folder. You only need one of these locations. You don't need to create it in both places. Now let's look
+2:102 minutes, 10 secondsat the second location. Your personal clot code directory is available inside your home directory under the dotclot
+2:182 minutes, 18 secondsfolder. This folder can contain your personal instructions, settings, rules, skills, agents, and commands. So many of
+2:262 minutes, 26 secondsthe configuration folders we just discussed also have personal versions inside the docloud folder in your home directory. You may also find another
+2:342 minutes, 34 secondsfile called do.clot.json in your home directory. This is a separate file from the dotclot folder. Clot code manages
+2:422 minutes, 42 secondsthis file automatically. It stores information related to your account, MCP configurations and other application
+2:492 minutes, 49 secondsstate. Now remember this is a practical overview of the main files and folders.
+2:552 minutes, 55 secondsWe are not covering every single item in the directory and you don't need to create all these files yourself. Let's understand what each file does and when
+3:043 minutes, 4 secondsyou should use it. First let's start with clot.md.
+Chapter 3: CLAUDE.md
+3:083 minutes, 8 secondsThis is one of the most important files in claude code. So what exactly does this file do? Think of it as an
+3:163 minutes, 16 secondsinstruction file where you provide claude with information about your project and explain how you want it to work. These instructions help Claude
+3:243 minutes, 24 secondsunderstand your project and follow the same guidelines across sessions. Let's understand this with an example. Suppose
+3:313 minutes, 31 secondsyou are working on a Python project. You can use clot.md to explain which programming language and framework you
+3:383 minutes, 38 secondsare using, how your project is structured, which coding conventions clot should follow, how to run test, and
+3:453 minutes, 45 secondswhich libraries or tools your project uses. For example, you can tell CL to use Python 3.2, follow PP8, use type
+3:543 minutes, 54 secondshints, write unit test for new features, and run pi test before completing any changes. This way whenever cla works on
+4:024 minutes, 2 secondsyour project it has these instructions to follow. Now when you start a session cloud reads the root project
+4:094 minutes, 9 secondsinstructions but that's not the only place where you can create a clot.md file. You can also create another clot.md inside a subdirectory.
+4:204 minutes, 20 secondsFor example, you can create one inside your source directory. Now why would you do that? Suppose your project has
+4:284 minutes, 28 secondsmultiple directories and you want to provide different instructions for different parts of your codebase. In that case, you can create a separate
+4:364 minutes, 36 secondscloud.md inside the relie directory. Clot loads those instructions when it works with files in that particular subdirectory.
+4:454 minutes, 45 secondsSo those instructions don't need to be loaded at the beginning of every session. Now if you are creating your first project instruction file, you
+4:534 minutes, 53 secondsdon't even have to write everything manually. Clot code provides a command for this. Just run the /init command.
+5:005 minutesWhat happens here is that claude analyzes your codebase and creates a starting cloud.md file. It can include
+5:085 minutes, 8 secondsinformation such as build commands, test instructions, and project conventions.
+5:145 minutes, 14 secondsAfter that, you can review the generated file and make any changes you need. So this is how you can create your project instructions without starting completely
+5:235 minutes, 23 secondsfrom scratch. Now there is another file you should know about and that is cloud.local.md.
+Chapter 4: CLAUDE.local.md
+5:305 minutes, 30 secondsSo what's the difference between cloud.md and clot.local.md. The difference is quite simple.
+5:375 minutes, 37 secondsClot.local.md is used for personal project specific instructions that you don't want to share with your team. For example, you
+5:455 minutes, 45 secondsmight have your own development preferences or some local testing details that are specific to your environment. You can keep those
+5:535 minutes, 53 secondsinstructions inside this file. It loads alongside clot.md. So, clot can use both sets of instructions while working on
+6:026 minutes, 2 secondsyour project. But there is one important thing you should remember. You should add clot.local.md to your ignore file so it doesn't get
+6:116 minutes, 11 secondscommitted to git. So to make the difference clear, use clot.m MD when you want to share project instructions with
+6:186 minutes, 18 secondsyour team and use clot.local.md when you want to keep your own project specific instructions separate. Next, let's talk about agents.md.
+Chapter 5: AGENTS.md
+6:296 minutes, 29 secondsYou might have seen this file in projects that use different AI coding agents. Agents.m MD is an instruction
+6:366 minutes, 36 secondsfile that can be used by different AI coding agents and clot code also supports reading it. But there are few
+6:446 minutes, 44 secondsimportant things you need to understand about how clot code handles this file.
+6:486 minutes, 48 secondsFirst, direct agents.md support requires clot code version 2.1.277
+6:556 minutes, 55 secondsor later. Now let's understand when clot code actually reads this file. By default, clot core reads agents.mmd when
+7:047 minutes, 4 secondsthere is no applicable clot.md or clot.local.md in the working directory or any of its
+7:107 minutes, 10 secondsparent directories. But what happens if an applicable project level clot md or clot.loc.md
+7:187 minutes, 18 secondsalready exist. In that case, cloud reads the clot.md instructions instead of automatically combining them with agents.md.
+7:267 minutes, 26 secondsHowever, there are a few exceptions.
+7:297 minutes, 29 secondsyour personal manage instructions inside dotcl/clot md file in home directory and the rules inside dotcl/ rules don't
+7:387 minutes, 38 secondsprevent agents.mmd from loading. Now if you want to change this behavior you can do that through the project instructions
+7:467 minutes, 46 secondssetting in /config. There you can choose to load both cloud.md and agents.md.
+7:527 minutes, 52 secondsHere is another useful tip. Suppose you are working with multiple AI coding tools and you want to maintain one common instruction file. Instead of
+8:018 minutes, 1 secondcreating separate instructions for every tool in that case you can keep agents.m MD as your shared source of truth. Then
+8:098 minutes, 9 secondssimply add add the agents.m MD at the top of your cloud MD file. Now what does
+8:168 minutes, 16 secondsthis do? This works as an import. Claude reads the content of agents.m MD along with the rest of your claude specific
+8:248 minutes, 24 secondsinstructions. So if you are working with multiple AI coding agents, you don't have to maintain duplicate instruction files. Now that we understood the
+Chapter 6: settings.json
+8:338 minutes, 33 secondsinstruction files, let's move to configuration. The next file is settings.json.
+8:398 minutes, 39 secondsThis file controls cloth codes configuration and behavior. For example, you can use it to configure permissions
+8:468 minutes, 46 secondsfor running commands, hooks, plugins, environment variables, and other project level settings. Now, where should you create this file? If you want to
+8:558 minutes, 55 secondsconfigure settings for your entire project, you can create settings.json inside the dotcl folder. Let's understand this with a simple example.
+9:059 minutes, 5 secondsSuppose you want to control which commands clot code is allowed to run.
+9:099 minutes, 9 secondsYou can use this permission system to allow commands such as npm test and npm runland. This way you can define which
+9:179 minutes, 17 secondscommands clot code can run in your project. And because this is a shared project configuration file, you can commit it to git so that your entire
+9:259 minutes, 25 secondsteam can use the same configuration. But there is another version of this file.
+9:309 minutes, 30 secondsYou can also have a user level settings file atcloud/ settings.json in home directory. Now before moving ahead there
+9:389 minutes, 38 secondsis one important concept you need to understand. Settings in clock code have a precedence order. In simple words some
+9:469 minutes, 46 secondssettings have higher priority than others. Let's look at this order starting with the highest priority.
+9:529 minutes, 52 secondsFirst we have manage settings. These generally have the highest priority.
+9:589 minutes, 58 secondsHowever a few security related settings have special roles. This means stricter values from other setting sources can
+10:0510 minutes, 5 secondsstill apply. After manage settings, we have command line settings passed using double dash settings. Next come project
+10:1310 minutes, 13 secondslocal settings followed by shared project settings and finally we have user settings. So if we put everything
+10:2110 minutes, 21 secondsin order, it looks like this. Manage settings, command line settings, project local settings, shared project settings
+10:2910 minutes, 29 secondsand user settings. Now what does this actually mean? Suppose the same setting is defined in two different places. In
+10:3710 minutes, 37 secondsthat case, the higher priority setting can override the lower priority setting subject to those special security rules.
+10:4510 minutes, 45 secondsWe will understand how this works with permissions in the next section. Now let's look at settings.local.json.
+Chapter 7: settings.local.json
+10:5310 minutes, 53 secondsThis is the personal version of your project settings file. inside a project you can find it in the dotclot folder.
+11:0111 minutes, 1 secondSo what's the difference between settings dojson and settings.local.json.
+11:0611 minutes, 6 secondsAgain the difference is simple. Settings do.json contains shared project settings whereas settings do.local.json contains
+11:1411 minutes, 14 secondsyour personal settings for that particular project. Let's understand this with an example. Suppose your team has already defined some shared
+11:2211 minutes, 22 secondspermission rules for the project. But you also need a few additional permissions for your own development environment. Instead of changing the
+11:3011 minutes, 30 secondsshared settings, you can keep your personal additions inside settings.local.json.
+11:3611 minutes, 36 secondsThis way, your personal settings remain separate from the settings shared with your team. CL code keeps this file out of git when it creates it. But if you
+11:4511 minutes, 45 secondscreate the file manually, make sure you add it to.git ignore. Now, there is one more important detail about how settings
+11:5311 minutes, 53 secondswork. Not every setting is handled in the same way. For example, a single setting such as a model value can be overridden by a higher priority setting.
+12:0312 minutes, 3 secondsBut permission list such as permissions.allow work differently. These list are combined rather than simply replaced. So
+12:1312 minutes, 13 secondsif you add a new permission inside your local settings, it doesn't automatically remove the permissions that your team
+12:1912 minutes, 19 secondshas already defined. That's an important difference to remember when working with project settings. Next, let's understand
+Chapter 8: Rules Folder
+12:2712 minutes, 27 secondsthe rules folder. The main purpose of this folder is to help you organize your project instructions into separate
+12:3412 minutes, 34 secondsmarkdown files. You can find project level rules inside doclules.
+12:4012 minutes, 40 secondsNow, you might be wondering why we need a separate rules folder when we already have clot.md. Well, suppose you have a
+12:4712 minutes, 47 secondslarge project with many different coding instructions. Instead of putting every instruction inside one large clot MD
+12:5412 minutes, 54 secondsfile, you can create separate files for different topics. For example, you can create a coding standards.m MD file to
+13:0213 minutes, 2 secondsexplain your coding conventions. You can create a testing.md file to explain how to write and run test. And you can
+13:1013 minutes, 10 secondscreate an API guidelines MD file to describe your API design standards. This makes your project instructions easier
+13:1713 minutes, 17 secondsto organize and maintain. But there is another useful feature here. You can also make rules apply only to specific
+13:2413 minutes, 24 secondsfiles. And for that you can use YAML front matter. Inside the front matter there is a field called paths. This
+13:3313 minutes, 33 secondsfield tells clot which files a particular rule should apply to. For example, suppose you want a rule to apply only to TypeScript files inside
+13:4213 minutes, 42 secondsyour API directory. You can define that pattern using the paths field. Now let's understand when these rules are loaded.
+13:5013 minutes, 50 secondsIf a rule doesn't have a paths field, it loads at the beginning of the session just like your project instructions. But
+13:5813 minutes, 58 secondsif a rule has specific file paths, cloud loads it when it works with files that match those patterns. So this is how you
+14:0714 minutes, 7 secondscan keep general instructions separate from instructions that apply only to certain files. Now let's move to skills.
+Chapter 9: Skills
+14:1514 minutes, 15 secondsSkills are reusable instructions that teach clot how to perform a particular task or workflow. You can create project level skills inside clot/skills.
+14:2614 minutes, 26 secondsNow how does a skill work? Each skill has its own directory and inside that directory you will find a skill.md file.
+14:3514 minutes, 35 secondsThis is where you define the skills instructions and optional metadata using yaml front matter. Let's understand this
+14:4214 minutes, 42 secondswith an example. Suppose you regularly ask clot to review your code. Every time you want clot to check for bugs,
+14:5114 minutes, 51 secondsidentify security issues, review error handling, and suggest improvements.
+14:5614 minutes, 56 secondsInstead of writing these instructions again and again, you can create a skill called code review. Inside its skill.md
+15:0415 minutes, 4 secondsfile, you can define all the instructions clause should follow when performing a code review. Now, there is another small detail about the skills
+15:1315 minutes, 13 secondsname. The name field in the front matter is optional. If you don't provide it, Claude uses the skill folder name as the
+15:2115 minutes, 21 secondscommand name. But how do you actually use this skill? Let's understand that.
+15:2615 minutes, 26 secondsBy default, clot sees the skills name and description at the beginning of a session. However, the full instructions are loaded only when the skill is used.
+15:3615 minutes, 36 secondsYou can invoke the skill directly by running/code review. So whenever you want clot to perform that particular
+15:4315 minutes, 43 secondsworkflow, you can simply run the command. But that's not the only way to use a skill. Clot can also decide to use
+15:5115 minutes, 51 secondsa skill automatically when its description matches the task you are asking it to perform. Now what if you don't want clot to invoke a particular
+15:5915 minutes, 59 secondsskill automatically? Suppose you want to run it only when you explicitly ask clot to do so. You can control this using a
+16:0716 minutes, 7 secondsfront matter option called disable model invocation set to true. When you add this option, Claude won't invoke the skill automatically.
+16:1716 minutes, 17 secondsBut you can still run it manually using /code review. Apart from instructions, you can also include scripts, reference
+16:2516 minutes, 25 secondsfiles, and other resources inside the skill directory. So when should you use skills? Use them when you have reusable
+16:3216 minutes, 32 secondstask or workflows that you don't want to explain repeatedly inside your main project instructions. Now let's talk
+Chapter 10: Commands Folder
+16:4016 minutes, 40 secondsabout the commands folder. This is the older format for creating custom/comands.
+16:4516 minutes, 45 secondsYou might come across this folder when you are working with existing cloud code projects. Let's understand how it works.
+16:5316 minutes, 53 secondsSuppose you create a file called review.md inside this folder. You can then invoke that file using the /re
+17:0117 minutes, 1 secondcommand. The markdown file contains the instructions clause should follow whenever you run that command. But there is something important you should know.
+17:1017 minutes, 10 secondsCustom commands have now been merged into the skill system. However, your existing files inside docloud/comands
+17:1817 minutes, 18 secondswill continue to work. So you don't need to migrate all your older commands. But if you are creating a new reusable
+17:2617 minutes, 26 secondsworkflow, skills are generally the better choice. For example, you can create a skill inside docloud/skills/re
+17:3517 minutes, 35 secondsand add a skill.md file. Then you can invoke it using /re. Remember the skill folder name becomes the command name
+17:4317 minutes, 43 secondsunless you specify another name in the front matter. There is one more thing to keep in mind. If a skill and a command
+17:5017 minutes, 50 secondsfile have the same name, the skill takes precedence. So that's how the older commands format works alongside the
+17:5817 minutes, 58 secondsnewer skill system. Next, let's understand the agents folder. This folder is used to define custom sub
+Chapter 11: Agents Folder
+18:0518 minutes, 5 secondsaents. You can create project level agent definitions inside docloud/ aents.
+18:1118 minutes, 11 secondsEach markdown file inside this folder defines a separate sub aent. You can provide its name, description, instructions and other configuration
+18:2018 minutes, 20 secondsthrough its front matter. But why would you need different agents? Let's understand this with an example. Suppose
+18:2718 minutes, 27 secondsyou are working on a large project. You might want one agent to focus on reviewing your code, another agent to
+18:3518 minutes, 35 secondsresearch a particular part of your codebase and the third agent to write and run test. You can create separate agents for each of these task. For
+18:4418 minutes, 44 secondsexample, a code reviewer agent can focus on finding bugs and security issues. A researcher agent can investigate a
+18:5218 minutes, 52 secondsparticular part of your codebase and a testing agent can focus on writing and running test. Now, what's the benefit of
+18:5918 minutes, 59 secondsdoing this? Instead of asking one agent to handle everything, you can delegate specific task to specialized agents.
+19:0819 minutes, 8 secondsEach sub aent works in its own context window and returns its results to the main conversation. So this allows you to
+19:1519 minutes, 15 secondsdivide larger task into smaller task and let specialized agents handle them. Now let's move to hooks. Hooks allows you to
+Chapter 12: Hooks
+19:2419 minutes, 24 secondsrun commands or perform other actions automatically when specific events happen in clot code. Let's understand
+19:3119 minutes, 31 secondsthis with a few examples. Suppose Claude edits a file and you want to run a formatter automatically after that
+19:3819 minutes, 38 secondschange. Or maybe you want to run a validation command before a tool executes. You might also want to receive a notification whenever a task finishes.
+19:4819 minutes, 48 secondsAll of these actions can be automated using hooks. Now where do you configure hooks? Hooks are configured inside
+19:5519 minutes, 55 secondssettings file such as docloud/settings.json.
+20:0020 minutesLet's understand this with a practical example. Suppose you want to run a formatter whenever Claude edits or writes a file. For this, you can
+20:0920 minutes, 9 secondsconfigure a post tool use hook. You can add a matcher for the edit and write tools. Now, whenever Claude uses one of
+20:1720 minutes, 17 secondsthese tools to edit or write a file, the hook runs your formatter after that operation. In a real project, you would
+20:2420 minutes, 24 secondsusually format only the file that was edited instead of formatting the entire project. plot code passes the file path
+20:3220 minutes, 32 secondsto your hook as JSON input. You can also keep your hook scripts inside your project and reference them from the settings file. And here is something
+20:4120 minutes, 41 secondsimportant. You don't need to create a separate hooks folder for this. The hook configuration itself lives inside the
+20:4820 minutes, 48 secondssettings file. Now let's understand the difference between instructions and hooks. Instructions tell cloud what it
+20:5620 minutes, 56 secondsshould do. Whereas hooks let you automate actions around specific events in the clot code workflow. So both have
+21:0421 minutes, 4 secondsdifferent purposes. Next let's talk about MCP.json.
+Chapter 13: mcp.json
+21:0921 minutes, 9 secondsThis file is used to configure project level MCP servers. Now if you are new to MCP let me explain what it means. MCP
+21:1821 minutes, 18 secondsstands for model context protocol. It provides a standard way for EI applications to connect with external
+21:2421 minutes, 24 secondstools and data sources. For example, you might want clot code to access a database, retrieve information from an
+21:3221 minutes, 32 secondsexternal service or interact with a project management tool. You can use MCP servers to connect clot code with these
+21:4021 minutes, 40 secondsexternal tools and services. Now, how do you add a project level MCP server? For this, you can use this clot MCP add
+21:4821 minutes, 48 secondscommand. After that you need to provide the double dash scope project option your server name and the command used to
+21:5521 minutes, 55 secondsstart the server. Now why do we use double dash scope project here? Because this option tells clot code to save the
+22:0322 minutes, 3 secondsserver configuration inside your projects.mmcp.json file and because this configuration belongs to your project you can share it
+22:1222 minutes, 12 secondswith your team through git. But there is one important security detail you should know. Suppose someone adds a project scoped MCP server inside MCP.json.
+22:2322 minutes, 23 secondsWhen you first use that server, clot code ask you to review and approve it before using it. Why does clude do this?
+22:3122 minutes, 31 secondsBecause project level MCP configurations can connect clot to external tools and services. So this approval step gives
+22:3822 minutes, 38 secondsyou a chance to review the server before claude uses it. Now what if you don't want to configure an MCP server for the
+22:4622 minutes, 46 secondsentire project? What if you want to configure your own personal MCP server?
+22:5122 minutes, 51 secondsLet's understand that next. Clot code stores local and user scoped MCP server configurations inside doclude.json in
+23:0023 minuteshome directory. Now if you run cloud MCP add without specifying a scope. Clot code uses local scope by default. In
+23:0923 minutes, 9 secondsthis case, the configuration is stored under the current projects path inside docl.json JSON in home directory. This
+23:1723 minutes, 17 secondsmeans the server doesn't automatically become available in your other projects.
+23:2323 minutes, 23 secondsBut there is another option. You can also use user scope when you want an MCP server to be available across your
+23:3023 minutes, 30 secondsprojects. And one more thing, clot code manages the clot.json in home directory automatically. So in general, you
+23:3823 minutes, 38 secondsshouldn't edit this file manually. Now let's understand another useful feature in clot code. Automemory. Clot code has
+Chapter 14: Auto Memory
+23:4623 minutes, 46 secondsan automemory feature that can save useful information while you are working. For example, it can remember
+23:5323 minutes, 53 secondsproject specific details, debugging findings and preferences that might help in future sessions. But where does clot
+24:0124 minutes, 1 secondcode store this information? Automemory is stored inside dotcl/ projects in home directory. Inside the relevant project
+24:1024 minutes, 10 secondsdirectory, clot code maintains a folder called memory. When you open this folder, you may find files such as
+24:1724 minutes, 17 secondsmemory.md, debugging.md, and architecture.md.
+24:2224 minutes, 22 secondsNow let's understand the purpose of these files. Memory MD acts as the main memory summary. When automemory is
+24:2924 minutes, 29 secondsenabled, clock code loads the first 200 lines or 25 KB of memory MD at the beginning of a session. Whichever limit
+24:3824 minutes, 38 secondsis reached first determines how much of the file is loaded. Other memory files can be read whenever they are relevant.
+24:4524 minutes, 45 secondsYou can also use the /memory command to toggle automemory and open memory files.
+24:5124 minutes, 51 secondsNow there is one important difference you should understand. Automemory and clot.m MD are not the same thing. Let's
+24:5924 minutes, 59 secondsunderstand why. Clot MD contains instructions that you write yourself.
+25:0525 minutes, 5 secondsYou can also share this file with your team through git. On the other hand, automemory contains useful information
+25:1225 minutes, 12 secondsthat clot saves while working on your project. It is stored locally and it is not automatically shared with your team
+25:1925 minutes, 19 secondsthrough git. However, the memory for a repository can be shared across its git work tree on the same machine. But
+25:2725 minutes, 27 secondsremember, automemory is not a replacement for shared project instructions. So, use clot.md when you
+25:3425 minutes, 34 secondswant to provide instructions and let automemory save useful learnings from your work. Now, there is one more project level file worth knowing about
+Chapter 15: worktreeinclude
+25:4325 minutes, 43 secondsand that's workree include. This file is particularly useful when you are working with git work trace. But before we
+25:5225 minutes, 52 secondsunderstand this file, let's quickly understand what a g work tree is. A git work tree allows you to work with
+25:5925 minutes, 59 secondsmultiple branches in separate working directory. So instead of switching between branches in one directory, you can have separate directories for
+26:0826 minutes, 8 secondsdifferent branches. But there is one problem. Suppose you have files that are ignored by git. For example, env.local.
+26:1826 minutes, 18 secondsThese files are normally not included when you create a fresh work tree. And this is where do workree include becomes
+26:2626 minutes, 26 secondsuseful. You can create this file at the root of your project. It uses ignore syntax. Inside this file, you can
+26:3526 minutes, 35 secondslist files such as env.local or config/secs.json.
+26:4326 minutes, 43 secondsThis tells clot code which get ignore files should be copied into newly created work trees. But there is one
+26:5026 minutes, 50 secondsimportant detail. Only files that match the patterns in dotwork tree include and are also ignored by git will be copied.
+26:5926 minutes, 59 secondsTracked files are not duplicated. And this feature applies to work trees created using double dash workree sub
+27:0627 minutes, 6 secondsaent work trees and par sessions in the cloth code desktop app. Now this is an advanced feature. So if you are just
+27:1327 minutes, 13 secondsgetting started with clot code, you probably won't need it immediately. But if you regularly work with multiple branches and paral sessions, it's useful
+27:2227 minutes, 22 secondsto understand how this file works. So we have covered quite a few files and folders. And I know it can be a little
+Chapter 16: Quick Reference: Which Claude Code File Should You Use?
+27:2927 minutes, 29 secondsdifficult to remember what each one does. That's why let's quickly go through them one more time. If you want to provide shared project instructions,
+27:3827 minutes, 38 secondsstart with clot.md. If you want to keep personal project instructions, use cloud.local.md.
+27:4527 minutes, 45 secondsAgents.m MD provides instructions that can be shared with different AI coding agents. For configuration, use
+27:5327 minutes, 53 secondssettings.json for shared project settings and settings.local.json for your personal project settings. The
+28:0128 minutes, 1 secondrules folder helps you organize instructions into separate files. The skills folder contains reusable workflows. The agents folder contains
+28:1028 minutes, 10 secondscustom sub aent definitions. The commands folder supports the older custom command format. Use MCP.json when
+28:1828 minutes, 18 secondsyou want to configure shared project level MCP servers and dotworkree include tells clot code which get ignore file should be copied into work trees.
+28:2828 minutes, 28 secondsFinally, memory.md contains automatically saved learnings. Now remember, you don't need to create every file just because it exist. Think of
+28:3728 minutes, 37 secondsthis list as a reference not a checklist. Start with the files you actually need and add more configuration
+28:4428 minutes, 44 secondsas your project grows. So these are the main glot code files and folders that you should know about. As we have seen
+Chapter 17: Conclusion
+28:5228 minutes, 52 secondseach file has a different responsibility.
+28:5528 minutes, 55 secondsSome files provide instructions. Others control configuration, define reusable workflows, create specialized agents,
+29:0329 minutes, 3 secondsconnect external tools, or automate actions. And once you understand the difference between these files, managing
+29:1029 minutes, 10 secondsyour cloth code, projects become much easier. You don't need to create every file or folder just because it's available. Start with the basics,
+29:1929 minutes, 19 secondsunderstand what you need, and add more configuration whenever your project requires it. If you found this tutorial helpful, subscribe to the channel for
+29:2829 minutes, 28 secondsmore practical AI and developer tutorials and let me know in the comments which clot code file or feature would you like me to explain in more
+29:3729 minutes, 37 secondsdetail. Thanks for watching and I will see you in the next video. A few links in this video are affiliate links. If you purchase through them, I may earn a
+29:4529 minutes, 45 secondssmall commission at no additional cost to you. I only recommend resources I trust and find valuable.

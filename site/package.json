@@ -6,7 +6,7 @@
   "scripts": {
     "content": "node scripts/build-content.mjs",
     "dev": "npm run content && vite",
-    "build": "npm run content && tsc --noEmit && vite build",
+    "build": "npm run content && tsc --noEmit && node -e \"require('fs').rmSync('../docs/assets',{recursive:true,force:true})\" && vite build",
     "preview": "vite preview",
     "lint": "eslint src scripts",
     "check:gaps": "node scripts/check-gaps.mjs",
