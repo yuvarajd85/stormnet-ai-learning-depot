@@ -17,6 +17,10 @@
 | Nested | `<subdir>/.claude/skills/<name>/SKILL.md` | sessions in/below that folder |
 | Plugin | `<plugin>/skills/<name>/SKILL.md` | where enabled, as `/plugin-name:skill-name` |
 
+```flow
+skillload
+```
+
 A skill is a **folder**: `SKILL.md` plus any scripts, reference files and examples.
 
 ```text

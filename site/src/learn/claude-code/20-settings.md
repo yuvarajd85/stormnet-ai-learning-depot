@@ -27,6 +27,14 @@ A single value such as `model` is taken from the highest level that sets it. **L
 precedence
 ```
 
+## How merging really works
+
+- **Single values** (like `model`): the highest level that sets it wins.
+- **Lists** (like `permissions.allow`): **merged** across all files. A local file cannot remove a team allow rule by listing fewer.
+- **Deny wins**: if any level denies a command, it is blocked, even if another level allows it.
+- **Trust gate**: allow rules in a committed `.claude/settings.json` apply only after each user **trusts the folder**. A new teammate may still see prompts.
+- **Review `settings.json` like code**: it can run hooks and grant permissions.
+
 ## Permissions
 
 `permissions` holds three rule lists, evaluated as **deny → ask → allow**:
@@ -40,6 +48,10 @@ precedence
     "defaultMode": "default"
   }
 }
+```
+
+```flow
+permissions
 ```
 
 Rule format is `Tool` or `Tool(specifier)`. Examples: `Bash(npm run build)` matches exactly that command; `Read(./.env)` matches reading `.env`. `defaultMode` accepts the permission modes (`default`, `plan`, `acceptEdits`, `auto`, `dontAsk`, `bypassPermissions`).

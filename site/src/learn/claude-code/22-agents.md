@@ -35,6 +35,10 @@ One Markdown file = one subagent. The front matter configures it; the body is it
 | `color` | no | `red`, `blue`, `green`, `yellow`, `purple`, `orange`, `pink`, `cyan` |
 | `initialPrompt` | no | auto-submitted first turn when run as the main session agent (`--agent`) |
 
+```flow
+subagent
+```
+
 ## Example
 
 `.claude/agents/code-reviewer.md`:
@@ -57,6 +61,7 @@ Use it: "use the code-reviewer agent on my changes", or let Claude pick it.
 
 ## Tool access and isolation
 
+- **"Do not edit files" is only a request.** If `Bash` is in `tools`, the agent can still write (`echo > file`). To enforce read-only, drop `Bash` or add a `PreToolUse` hook.
 - **Least privilege:** give a reviewer only read tools (`Read, Grep, Glob`). It cannot edit what it cannot reach.
 - **Context isolation:** the subagent's reading and searching never fill your main context; you receive its summary.
 - **File isolation:** `isolation: worktree` gives it its own checkout so parallel agents cannot collide.

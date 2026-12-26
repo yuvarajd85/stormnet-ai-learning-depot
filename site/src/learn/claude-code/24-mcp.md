@@ -12,6 +12,10 @@
 | `project` | **`.mcp.json`** in the project root | this project | **yes**, via git |
 | `user` | `~/.claude.json` | all your projects | no |
 
+```flow
+mcpscope
+```
+
 If the same server name exists in several places, Claude Code connects once, using the highest-precedence definition (local → project → user → plugin → claude.ai connectors). Entries are **not** merged field by field. `~/.claude.json` is managed by Claude Code; don't hand-edit it.
 
 > **Security:** for a project-scoped server from `.mcp.json`, Claude Code asks you to **review and approve it** before first use, because it connects Claude to external tools. `claude mcp reset-project-choices` resets your answers.

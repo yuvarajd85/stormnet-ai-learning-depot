@@ -75,6 +75,12 @@ echo "CLAUDE.local.md" >> .gitignore
 
 `~/.claude/CLAUDE.md`, managed `CLAUDE.md` and `.claude/rules/` files do *not* count as a project `CLAUDE.md`; they load alongside `AGENTS.md`. To change the default (for example, always read both), use the **Project instructions** setting in `/config`. Before v2.1.281, some sessions (such as Amazon Bedrock, or with telemetry disabled) could not load `AGENTS.md`: import it from `CLAUDE.md` there.
 
+```flow
+agentsmd
+```
+
+**Try it:** add only `AGENTS.md` and run `/context all`. Add `CLAUDE.local.md` and run it again: `AGENTS.md` disappears.
+
 **One source of truth for many tools** (`CLAUDE.md`):
 
 ```markdown
@@ -103,6 +109,14 @@ paths:
 - Return `{ error: string }` on failure.
 ```
 
+```flow
+rules
+```
+
+- No `paths` → loads at **session start**.
+- With `paths` → loads when Claude **reads, writes or edits** a matching file, e.g. `src/api/users.ts`.
+- A shell edit such as `sed -i` does **not** trigger it. Do not rely on a path rule for edits made through `Bash`.
+
 Typical layout:
 
 ```text
@@ -110,6 +124,32 @@ Typical layout:
 ├── coding-standards.md
 ├── testing.md
 └── api-guidelines.md     # has the paths: front matter above
+```
+
+## How the files combine
+
+- Files from the working directory **and above** are **concatenated**, not overridden. More files means more text for Claude to weigh.
+- Subdirectory files (`src/CLAUDE.md`) load when Claude touches files there.
+- `@path` imports tidy a big file but **save no context**: the imported file loads with its parent. Maximum depth is four hops.
+- Target **under 200 lines** per `CLAUDE.md`.
+- Write **checkable** rules:
+
+| Vague | Checkable |
+|---|---|
+| "Test your changes" | "Run `pytest -q` before committing" |
+| "Keep code clean" | "Run `ruff check .` and fix every warning" |
+| "Be careful with the DB" | "Never edit `migrations/` by hand; run `alembic revision --autogenerate`" |
+
+- Debug with `/context all` (what loaded) and `/memory` (open the files).
+
+Example `CLAUDE.md` combining the pieces:
+
+```markdown
+@AGENTS.md
+
+## Commands
+- Test: `pytest -q`
+- Lint: `ruff check .`
 ```
 
 ## Which one do I use?

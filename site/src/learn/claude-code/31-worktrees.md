@@ -34,7 +34,11 @@ claude --worktree feature-auth      # or: claude -w feature-auth
 
 **What it is for.** Lists which ignored files to **copy** into each new worktree.
 
-**Where.** `.worktreeinclude` in the **project root**.
+```flow
+worktree
+```
+
+**Where.** `.worktreeinclude` in the **project root**. It sits at the same level as `CLAUDE.md`.
 
 **Syntax.** Exactly `.gitignore` syntax: one pattern per line, `#` comments, `!` negation, `**` globs. There are **no other reserved words and no schema**.
 
@@ -64,6 +68,8 @@ config/secrets.json
 config/secrets.json
 .claude/worktrees/
 ```
+
+> **Expect it to copy secrets** such as `.env`. That is the point, but the copies live in every worktree. Delete worktrees you no longer use.
 
 > Do not put real secrets in files you commit. `.worktreeinclude` itself is safe to commit: it lists names, not contents.
 

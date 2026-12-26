@@ -4,6 +4,10 @@
 
 **Where and when.** Stored per project under your home directory, never in the repo. At session start Claude Code loads the **first 200 lines or 25 KB of `MEMORY.md`**, whichever comes first. Other topic files are read when relevant.
 
+```flow
+memoryload
+```
+
 ## Where it lives
 
 ```text

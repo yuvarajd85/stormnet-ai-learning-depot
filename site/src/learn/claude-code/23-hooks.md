@@ -157,6 +157,21 @@ exit 0
   "hooks": [ { "type": "command", "if": "Bash(rm *)", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/block-rm.sh" } ] } ] } }
 ```
 
+### Guardrail, not a security boundary
+
+String matching is easy to evade. The `rm` and `git push` guards miss `git -C . push`, a script that calls `git push`, or `sh -c "..."` wrappers. Use them to stop honest mistakes. For hard limits combine them with `deny` rules, and write down every bypass you find in the *Self-test* exercises.
+
+Same pattern for pushes:
+
+```bash
+#!/usr/bin/env bash
+cmd=$(jq -r '.tool_input.command // empty')
+if [[ "$cmd" == *"git push"* ]]; then
+  echo "Blocked: push by hand after review." >&2
+  exit 2
+fi
+```
+
 ## Example 3: a `Stop` hook as "definition of done"
 
 A `Stop` hook can stop Claude from finishing until your check passes. It receives `stop_hook_active` (true when Claude is already continuing because of a stop hook) and may return `{"decision":"block","reason":"..."}`. Claude Code caps this at 8 consecutive continuations. For a plain "keep going until X" use **`/goal`**, which is a built-in shortcut for a session-scoped prompt-based Stop hook.
