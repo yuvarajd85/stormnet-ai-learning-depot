@@ -207,4 +207,170 @@ export const flows: Record<string, Flow> = {
     ],
     edges: [['main', 'new'], ['new', 'inc'], ['inc', 'ign', 'yes'], ['ign', 'copy', 'yes'], ['inc', 'skip', 'no'], ['ign', 'skip', 'no']],
   },
+  'llm-discrete': {
+    nodes: [
+      n('cpu', 'CPU cores (x86 or Arm)', 0, 0, 'Runs the OS, the runtime and any layers not on the GPU.', 'separate chip', 'Always.'),
+      n('ram', 'System RAM (DDR5, ~96 GB/s dual channel)', 0, 130, 'Large and cheap, but slow for weights. Upgradeable.', 'DIMM slots', 'Holds layers that did not fit in VRAM.'),
+      n('pcie', 'PCIe x16 (4.0 ~32 GB/s, 5.0 ~64 GB/s per direction)', 320, 65, 'The only road between CPU side and GPU side. Standard figures, not benchmarks.', 'motherboard slot', 'Model load, prompts, spilled weights, multi-GPU traffic.'),
+      n('gpu', 'GPU compute (CUDA cores / stream processors)', 640, 0, 'Does the matrix math.', 'graphics card', 'Prefill and decode.'),
+      n('vram', 'VRAM (GDDR6/7, ~450-1,800 GB/s)', 640, 130, 'Fast, but small: 8 to 32 GB on consumer cards. Fixed at purchase.', 'on the card', 'Weights that fit here run at full speed.'),
+    ],
+    edges: [['cpu', 'ram', 'DDR5 bus'], ['cpu', 'pcie'], ['pcie', 'gpu'], ['gpu', 'vram', 'GDDR bus']],
+  },
+  'llm-spill': {
+    nodes: [
+      n('m', '40 GB model on a 32 GB card', 0, 70, 'Does not fit: 28 GB goes to VRAM, 12 GB spills to system RAM (rest of VRAM holds KV cache and buffers).', 'llama.cpp -ngl partial offload', 'At load time.'),
+      n('v', '28 GB in VRAM: 28 / 1792 = 0.0156 s', 300, 0, 'Read at VRAM speed on the GPU.', 'GPU', 'Every token.'),
+      n('r', '12 GB in RAM: 12 / 96 = 0.125 s', 300, 140, 'Computed on the CPU at DDR5 speed (or hauled over PCIe). 30% of weights, 89% of the time.', 'CPU + system RAM', 'Every token.'),
+      n('t', 'Times add: ~0.141 s per token = ~7.1 tok/s', 640, 70, 'Per-token times add; bandwidths do not. A ceiling, not a benchmark.', 'formula: 1 / (t_vram + t_ram)', 'Decode.'),
+    ],
+    edges: [['m', 'v', '70%'], ['m', 'r', '30%'], ['v', 't'], ['r', 't']],
+  },
+  'llm-pcie': {
+    nodes: [
+      n('fit', 'Model fits in VRAM', 0, 0, 'The fast path.', 'GPU', 'After load.'),
+      n('light', 'PCIe nearly idle', 260, 0, 'Only tokens and small activations cross the bus.', 'PCIe', 'Every token.'),
+      n('spill', 'Model spills to RAM', 0, 100, 'Layers in RAM run on the CPU, or are hauled across the bus.', 'llama.cpp -ngl, Ollama and LM Studio "offload to CPU"', 'Every token.'),
+      n('toll', 'PCIe becomes a per-token toll', 260, 100, '40 GB over PCIe 5.0 x16 is about 0.6 s; from 5090 VRAM about 0.02 s (arithmetic, not a measurement).', 'PCIe', 'Every token for the spilled part.'),
+      n('multi', 'Multi-GPU over PCIe', 0, 200, 'Consumer cards have no NVLink. Layers split across cards, activations hop over PCIe.', 'motherboard', 'Each token passes card to card.'),
+      n('load', 'Model load: SSD to RAM to VRAM', 260, 200, 'One-time cost at start.', 'SSD, RAM, PCIe', 'Start of session.'),
+    ],
+    edges: [['fit', 'light'], ['spill', 'toll'], ['multi', 'toll', 'adds hops']],
+  },
+  'llm-apple': {
+    nodes: [
+      n('cpu', 'CPU cores', 0, 0, 'Performance and efficiency cores.', 'on the SoC', 'Always.'),
+      n('gpu', 'GPU cores (Metal)', 0, 70, 'Same memory pool as the CPU.', 'on the SoC', 'Prefill and decode.'),
+      n('ne', 'Neural Engine', 0, 140, 'Not what LLM runtimes mostly use today.', 'on the SoC', 'Some Core ML work.'),
+      n('fab', 'System fabric + system-level cache', 330, 70, 'Keeps every processor’s view of memory coherent in hardware, so no manual copies or flushes.', 'on the SoC', 'Always.'),
+      n('mc', 'Wide memory controllers', 620, 70, 'Width scales with tier, so bandwidth does too.', 'on the SoC', 'Always.'),
+      n('mem', 'LPDDR5X on the package (up to 512 GB)', 900, 70, 'One pool. Soldered next to the SoC: short, wide, efficient, not upgradeable. M5 Max 614 GB/s, M5 Ultra 1.2 TB/s.', 'on the package', 'Chosen at purchase.'),
+    ],
+    edges: [['cpu', 'fab'], ['gpu', 'fab'], ['ne', 'fab'], ['fab', 'mc'], ['mc', 'mem']],
+  },
+  'llm-spark': {
+    nodes: [
+      n('cpu', '20-core Arm CPU (10 X925 + 10 A725)', 0, 0, 'The Grace-class CPU half of GB10.', 'on the GB10 package', 'Always.'),
+      n('gpu', 'Blackwell GPU (CUDA)', 0, 130, 'The GPU half of GB10.', 'on the GB10 package', 'Prefill and decode.'),
+      n('c2c', 'NVLink-C2C (coherent, chip to chip)', 320, 65, 'Links CPU and GPU dies in one package. Both address the same memory, so weights are not copied. NVIDIA quotes 900 GB/s (7x PCIe 5.0 x16) for Grace Hopper; I did not find a published GB10 figure.', 'inside the package', 'Always.'),
+      n('mem', '128 GB LPDDR5x unified (273 GB/s)', 640, 65, 'One pool. Large, but 273 GB/s caps decode.', 'on the board', 'Always.'),
+      n('cx7', 'ConnectX-7 (200 Gb/s)', 640, 170, 'Network link to a second Spark (about 256 GB pooled, models up to ~405B by NVIDIA’s claim). Not NVLink.', 'rear ports', 'When clustering.'),
+    ],
+    edges: [['cpu', 'c2c'], ['gpu', 'c2c'], ['c2c', 'mem'], ['mem', 'cx7', 'cluster']],
+  },
+  'llm-strix': {
+    nodes: [
+      n('cpu', '16 Zen 5 cores', 0, 0, 'x86 CPU.', 'Ryzen AI Max+ 395', 'Always.'),
+      n('gpu', 'Radeon 8060S (40 CUs, RDNA 3.5)', 0, 70, 'Integrated GPU. ROCm or Vulkan.', 'same package', 'Prefill and decode.'),
+      n('npu', 'XDNA 2 NPU', 0, 140, 'Not where LLM decode runs today.', 'same package', 'Some AI tasks.'),
+      n('mem', '128 GB LPDDR5X-8000, 256-bit (~256 GB/s theoretical)', 360, 70, 'One pool; 256 GB/s is derived from the interface, measured is lower.', 'soldered', 'Always.'),
+      n('win', 'Windows: up to 96 GB as GPU memory', 720, 20, 'Variable Graphics Memory setting.', 'AMD software', 'Set by you.'),
+      n('lin', 'Linux: up to ~112 GB via GTT', 720, 120, 'Kernel parameters, leaving about 16 GB for the OS (third-party guide).', 'amdgpu.gttsize, ttm.pages_limit', 'Set by you.'),
+    ],
+    edges: [['cpu', 'mem'], ['gpu', 'mem'], ['npu', 'mem'], ['mem', 'win'], ['mem', 'lin']],
+  },
+  'llm-ladder': {
+    nodes: [
+      n('a', 'GDDR7 VRAM, RTX 5090: 1,792 GB/s', 0, 0, 'Fastest, 32 GB.', 'GPU card', 'Fits-in-VRAM models.'),
+      n('b', 'Apple M5 Ultra: 1,200 GB/s', 0, 60, 'Up to 512 GB.', 'SoC package', 'Big models.'),
+      n('c', 'Apple M5 Max: 614 GB/s', 0, 120, 'Up to 128 GB.', 'SoC package', 'Big models.'),
+      n('d', 'DGX Spark: 273 GB/s', 0, 180, '128 GB.', 'GB10', 'Big models, slowly.'),
+      n('e', 'Strix Halo: ~256 GB/s', 0, 240, '128 GB, theoretical.', 'APU', 'Big models, slowly.'),
+      n('f', 'DDR5 dual channel: ~96 GB/s', 0, 300, 'System RAM.', 'DIMMs', 'Spilled layers.'),
+      n('g', 'PCIe 5.0 x16: ~64 GB/s', 0, 360, 'Per direction.', 'slot', 'Toll on spilled weights.'),
+      n('h', 'PCIe 4.0 x16: ~32 GB/s', 0, 420, 'Per direction.', 'slot', 'Toll on spilled weights.'),
+    ],
+    edges: [['a', 'b', 'slower'], ['b', 'c'], ['c', 'd'], ['d', 'e'], ['e', 'f'], ['f', 'g'], ['g', 'h']],
+  },
+  'llm-capbw': {
+    nodes: [
+      n('q', 'Does weights + KV + overhead fit?', 0, 70, 'The capacity question comes first.', 'sizing math', 'Before buying or loading.'),
+      n('no', 'No: pick smaller quant, smaller model, or more memory', 300, 0, 'Spilling to RAM works but costs speed.', 'n/a', 'When it does not fit.'),
+      n('yes', 'Yes: bandwidth sets decode speed', 300, 140, 'tok/s ceiling = bandwidth / bytes read per token.', 'memory bandwidth', 'Decode.'),
+      n('cmp', 'Compute sets prefill speed', 620, 140, 'Reading your prompt is matrix-matrix work.', 'GPU compute', 'Prefill.'),
+    ],
+    edges: [['q', 'no', 'no'], ['q', 'yes', 'yes'], ['yes', 'cmp', 'then check']],
+  },
+  'llm-phases': {
+    nodes: [
+      n('p', 'Prompt (N tokens)', 0, 70, 'System prompt, RAG context, history, your question.', 'request', 'Start of a request.'),
+      n('pre', 'Prefill: all tokens in parallel', 240, 70, 'Matrix-matrix multiply. Compute-bound. Fills the KV cache.', 'GPU compute', 'Once per request.'),
+      n('kv', 'KV cache', 520, 0, 'Stored keys and values so past tokens are not recomputed.', 'VRAM or unified memory', 'Grows with context and users.'),
+      n('dec', 'Decode: one token per step', 520, 140, 'Reads (almost) all weights each step. Bandwidth-bound at batch 1.', 'memory bandwidth', 'Loop until done.'),
+      n('out', 'Streamed tokens', 800, 140, 'Each new token feeds the next step.', 'response', 'As generated.'),
+    ],
+    edges: [['p', 'pre'], ['pre', 'kv', 'writes'], ['pre', 'dec', 'first token (TTFT)'], ['kv', 'dec', 'reads'], ['dec', 'out'], ['out', 'dec', 'next step']],
+  },
+  'llm-kv': {
+    nodes: [
+      n('f', 'KV = 2 x layers x kv_heads x head_dim x context x bytes x users', 0, 70, 'Every factor multiplies.', 'memory formula', 'Sizing.'),
+      n('a', 'Llama 3.1 8B, 8K, 1 user: 1.07 GB', 420, 0, '32 layers, 8 KV heads, head dim 128, FP16.', 'computed', 'Small.'),
+      n('b', '8B, 32K, 1 user: 4.29 GB', 420, 70, 'Context x4.', 'computed', 'Long context.'),
+      n('c', '8B, 8K, 16 users: 17.2 GB', 420, 140, 'Concurrency can cost more than the model itself.', 'computed', 'Serving many users.'),
+    ],
+    edges: [['f', 'a'], ['f', 'b', 'x4 context'], ['f', 'c', 'x16 users']],
+  },
+  'llm-quant': {
+    nodes: [
+      n('fp', 'FP16 weights (16 bits)', 0, 70, '70B = 140 GB.', 'Hugging Face checkpoint', 'Starting point.'),
+      n('q', 'Quantize to ~4.8 bits (Q4_K_M)', 260, 70, '70B = 42 GB. Less to read per token, so faster decode.', 'llama.cpp tools, AWQ/GPTQ tools, mlx_lm.convert', 'Once, offline.'),
+      n('g', 'GGUF', 540, 0, 'llama.cpp and apps built on it.', 'file format', 'At load.'),
+      n('a', 'AWQ / GPTQ', 540, 70, 'vLLM, SGLang.', 'file format', 'At load.'),
+      n('e', 'EXL3', 540, 140, 'ExLlamaV3.', 'file format', 'At load.'),
+      n('m', 'MLX quantized', 540, 210, 'MLX-LM on Apple silicon.', 'file format', 'At load.'),
+    ],
+    edges: [['fp', 'q'], ['q', 'g'], ['q', 'a'], ['q', 'e'], ['q', 'm']],
+  },
+  'llm-stack': {
+    nodes: [
+      n('app', 'Runner or app: Ollama, LM Studio, Jan', 0, 0, 'Downloads models, gives an API and UI.', 'desktop or CLI', 'What you touch.'),
+      n('eng', 'Engine: llama.cpp, MLX-LM, vLLM, SGLang, ExLlamaV3', 0, 90, 'Executes the model.', 'library', 'Every token.'),
+      n('cuda', 'CUDA (NVIDIA)', 380, 0, 'NVIDIA’s GPU programming platform: kernels, libraries, compiler. Widest support; the only path for TensorRT-LLM.', 'NVIDIA driver + toolkit', 'RTX, DGX Spark, data center.'),
+      n('rocm', 'ROCm / HIP (AMD)', 380, 70, 'AMD’s GPU compute stack; HIP source looks like CUDA but is not a drop-in. Check your exact card on the support matrix.', 'ROCm install, mostly Linux', 'Radeon, Instinct, Strix Halo.'),
+      n('vk', 'Vulkan (cross-vendor)', 380, 140, 'Khronos graphics/compute API. llama.cpp backend that works on many GPUs with little setup.', 'GPU driver', 'Fallback or first try on AMD and Intel.'),
+      n('metal', 'Metal (+ MLX on top)', 380, 210, 'Apple’s GPU API. MLX is Apple’s array framework built on it.', 'macOS', 'Apple silicon.'),
+      n('hw', 'Hardware', 720, 105, 'GPU, unified-memory SoC.', 'your machine', 'Always.'),
+    ],
+    edges: [['app', 'eng'], ['eng', 'cuda'], ['eng', 'rocm'], ['eng', 'vk'], ['eng', 'metal'], ['cuda', 'hw'], ['rocm', 'hw'], ['vk', 'hw'], ['metal', 'hw']],
+  },
+  'llm-runner': {
+    nodes: [
+      n('q', 'What is your workload?', 0, 110, 'Start here.', 'decision', 'Before installing.'),
+      n('one', 'One user, any hardware', 280, 0, 'llama.cpp, or Ollama / LM Studio on top of it.', 'GGUF', 'Chat, scripts.'),
+      n('mac', 'Apple silicon', 280, 70, 'MLX-LM, or LM Studio / Ollama (MLX path).', 'MLX', 'Mac.'),
+      n('exl', 'Nvidia card, max speed', 280, 140, 'ExLlamaV3 (V2 is archived).', 'EXL3', 'Single user, quantized.'),
+      n('many', 'Many concurrent users', 280, 210, 'vLLM or SGLang; TensorRT-LLM on data center Nvidia.', 'AWQ/GPTQ/FP8', 'Serving.'),
+    ],
+    edges: [['q', 'one'], ['q', 'mac'], ['q', 'exl'], ['q', 'many']],
+  },
+  'llm-tuneloop': {
+    nodes: [
+      n('d', 'Your dataset', 0, 70, 'Examples of the behavior you want.', 'JSONL', 'Before training.'),
+      n('t', 'Train LoRA / QLoRA (Unsloth, Axolotl, PEFT+TRL)', 280, 70, 'Trains small adapters; base frozen (4-bit in QLoRA).', 'GPU with enough memory', 'Training run.'),
+      n('x', 'Merge + export GGUF', 600, 70, 'Produces a file a runner can load.', 'export step', 'After training.'),
+      n('s', 'Serve (Ollama / LM Studio / llama.cpp)', 880, 70, 'Back to inference.', 'local API', 'Daily use.'),
+    ],
+    edges: [['d', 't'], ['t', 'x'], ['x', 's'], ['s', 'd', 'collect more data']],
+  },
+  'llm-trouble': {
+    nodes: [
+      n('s', 'Slower than the ceiling?', 0, 110, 'Compare measured tok/s with bandwidth / model bytes. Real decode is often well below it.', 'llama-bench', 'First check.'),
+      n('a', 'Decode low: layers or KV spilling to CPU?', 300, 0, 'Check -ngl and VRAM use.', 'nvidia-smi, runner logs', 'Decode.'),
+      n('b', 'Slow first token: long prompt, slow prefill', 300, 70, 'Measure prefill tok/s.', 'llama-bench -p', 'TTFT.'),
+      n('c', 'Speed falls over time: throttling', 300, 140, 'Thermal or power limit.', 'monitor clocks', 'Long runs.'),
+      n('d', 'OOM under load: KV x concurrency', 300, 210, 'Lower context, users, or quantize KV.', 'sizing math', 'Serving.'),
+    ],
+    edges: [['s', 'a'], ['s', 'b'], ['s', 'c'], ['s', 'd']],
+  },
+  'llm-choose': {
+    nodes: [
+      n('w', 'Decide model, quant, context and users first', 0, 110, 'Hardware follows the workload.', 'sizing math', 'Before shopping.'),
+      n('r1', 'One user, up to ~30B: one 24-32 GB RTX card', 340, 0, 'Fast, hard capacity wall.', 'discrete GPU', 'Chat and coding.'),
+      n('r2', 'Large MoE, one user: Mac Studio M5 Max or Ultra', 340, 70, 'Big memory, good bandwidth, no CUDA.', 'unified', 'Big models.'),
+      n('r3', 'CUDA dev on big models: DGX Spark', 340, 140, 'Capacity and CUDA; slow decode.', 'unified', 'Development.'),
+      n('r4', 'Cheapest big memory on x86: Ryzen AI Max', 340, 210, 'Slow decode, less mature software.', 'unified', 'Budget.'),
+      n('r5', 'Many users: vLLM / SGLang on data center GPUs or RTX PRO 6000', 340, 280, 'Cost and operations.', 'server', 'Serving.'),
+    ],
+    edges: [['w', 'r1'], ['w', 'r2'], ['w', 'r3'], ['w', 'r4'], ['w', 'r5']],
+  },
 }

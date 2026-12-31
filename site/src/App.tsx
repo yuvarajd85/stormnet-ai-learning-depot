@@ -20,7 +20,8 @@ export default function App() {
           <Route element={<HubLayout />}>
             <Route index element={<Hub />} />
             <Route path="learn" element={<LearnHome />} />
-            <Route path="learn/claude-code/:id?" element={<LearnPage />} />
+            <Route path="learn/claude-code/:id?" element={<LearnPage topic="claude-code" />} />
+            <Route path="learn/inference/:id?" element={<LearnPage topic="inference" />} />
             <Route path="*" element={<p>Not found.</p>} />
           </Route>
           <Route path="c/:provider/:topic/:cert" element={<CertRoute />}>

@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./LearnFlow-CPkYGF4u.js","./jsx-runtime-Wy9s6hX0.js","./style-DpkYkRTo.js","./index-SZUX-yXQ.js","./index-Cql62BUL.css","./style-DLioOiRN.css"])))=>i.map(i=>d[i]);
-import{a as e,n as t,t as n}from"./jsx-runtime-Wy9s6hX0.js";import{a as r,i,o as a,s as o}from"./index-SZUX-yXQ.js";import{n as s,t as c}from"./lib-Bj3hQley.js";import l from"./es-1U6boLvN.js";var u='# Introduction: how Claude Code works\n\nClaude Code is an **agentic coding tool**. You give it a goal in plain English; it reads your project, decides which steps to take, runs tools (read files, edit files, run shell commands, call external services), looks at the results and keeps going until the goal is met or it needs you. It runs in the terminal, IDE extensions, the desktop app and the web.\n\nThe word *agentic* matters: you are not asking for one answer, you are starting a **loop**.\n\n```flow\nloop\n```\n\n*Click any node for details. Drag to pan, scroll or use the controls to zoom.*\n\n## The loop in plain words\n\n1. **Context is assembled.** Your prompt plus the instruction files (`CLAUDE.md`, rules), auto memory, and the *names and descriptions* of skills and agents are loaded.\n2. **The model decides.** It answers or asks to use a tool (for example `Read`, `Edit`, `Bash`, or a tool from an MCP server).\n3. **Guard rails run.** `PreToolUse` hooks fire, then the permission system decides allow / ask / deny from your `settings.json` rules.\n4. **The tool runs** and its result goes back into context. `PostToolUse` hooks fire.\n5. **Repeat** until the model stops. A `Stop` hook can still say "not done yet".\n\n## The building blocks (what each file is for)\n\n| Block | One-line job | Lives in |\n|---|---|---|\n| Instructions | Tell Claude about your project | `CLAUDE.md`, `.claude/rules/` |\n| Settings | Control permissions, hooks, env, model | `.claude/settings.json` |\n| Skills | Reusable workflows loaded on demand | `.claude/skills/<name>/SKILL.md` |\n| Subagents | Specialists with their own context window | `.claude/agents/<name>.md` |\n| Hooks | Code that always runs at a lifecycle event | `settings.json` → `hooks` |\n| MCP | Connect external tools and data | `.mcp.json` |\n| Memory | Notes Claude saves for itself | `~/.claude/projects/.../memory/` |\n| Worktrees | Parallel sessions in separate checkouts | `--worktree`, `.worktreeinclude` |\n| Plugins | Bundle all of the above to share | `.claude-plugin/plugin.json` |\n\n**Instructions vs. hooks:** instructions *ask* Claude to behave a certain way; hooks and permissions *enforce* it. If something must always happen, use a hook or a permission rule, not a sentence in `CLAUDE.md`.\n\n## How to use this guide\n\n- **Start here → Installation.** Then work through the levels in order.\n- **101 · Basics**: instruction files, everyday commands, writing good prompts.\n- **201 · Intermediate**: settings and permissions, skills, subagents, hooks, MCP.\n- **301 · Advanced**: auto memory, worktrees, plugins and marketplaces, goal-driven and parallel work.\n- **Reference** has the key tables and the sample-project walkthrough.\n\n> Every topic follows the same four questions: **what it is for**, **where and when it is used**, **where to declare it**, and **a working example**.\n',d=`# Installation (step by step)
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./LearnFlow-D0qqJkaS.js","./jsx-runtime-Wy9s6hX0.js","./style-C-zLxzHg.js","./index-D_nVxmHG.js","./index-B0kVLqlI.css","./style-DLioOiRN.css"])))=>i.map(i=>d[i]);
+import{a as e,n as t,t as n}from"./jsx-runtime-Wy9s6hX0.js";import{a as r,i,o as a,s as o}from"./index-D_nVxmHG.js";import{n as s,t as c}from"./lib-Bj3hQley.js";import l from"./es-1U6boLvN.js";var u='# Introduction: how Claude Code works\n\nClaude Code is an **agentic coding tool**. You give it a goal in plain English; it reads your project, decides which steps to take, runs tools (read files, edit files, run shell commands, call external services), looks at the results and keeps going until the goal is met or it needs you. It runs in the terminal, IDE extensions, the desktop app and the web.\n\nThe word *agentic* matters: you are not asking for one answer, you are starting a **loop**.\n\n```flow\nloop\n```\n\n*Click any node for details. Drag to pan, scroll or use the controls to zoom.*\n\n## The loop in plain words\n\n1. **Context is assembled.** Your prompt plus the instruction files (`CLAUDE.md`, rules), auto memory, and the *names and descriptions* of skills and agents are loaded.\n2. **The model decides.** It answers or asks to use a tool (for example `Read`, `Edit`, `Bash`, or a tool from an MCP server).\n3. **Guard rails run.** `PreToolUse` hooks fire, then the permission system decides allow / ask / deny from your `settings.json` rules.\n4. **The tool runs** and its result goes back into context. `PostToolUse` hooks fire.\n5. **Repeat** until the model stops. A `Stop` hook can still say "not done yet".\n\n## The building blocks (what each file is for)\n\n| Block | One-line job | Lives in |\n|---|---|---|\n| Instructions | Tell Claude about your project | `CLAUDE.md`, `.claude/rules/` |\n| Settings | Control permissions, hooks, env, model | `.claude/settings.json` |\n| Skills | Reusable workflows loaded on demand | `.claude/skills/<name>/SKILL.md` |\n| Subagents | Specialists with their own context window | `.claude/agents/<name>.md` |\n| Hooks | Code that always runs at a lifecycle event | `settings.json` → `hooks` |\n| MCP | Connect external tools and data | `.mcp.json` |\n| Memory | Notes Claude saves for itself | `~/.claude/projects/.../memory/` |\n| Worktrees | Parallel sessions in separate checkouts | `--worktree`, `.worktreeinclude` |\n| Plugins | Bundle all of the above to share | `.claude-plugin/plugin.json` |\n\n**Instructions vs. hooks:** instructions *ask* Claude to behave a certain way; hooks and permissions *enforce* it. If something must always happen, use a hook or a permission rule, not a sentence in `CLAUDE.md`.\n\n## How to use this guide\n\n- **Start here → Installation.** Then work through the levels in order.\n- **101 · Basics**: instruction files, everyday commands, writing good prompts.\n- **201 · Intermediate**: settings and permissions, skills, subagents, hooks, MCP.\n- **301 · Advanced**: auto memory, worktrees, plugins and marketplaces, goal-driven and parallel work.\n- **Reference** has the key tables and the sample-project walkthrough.\n\n> Every topic follows the same four questions: **what it is for**, **where and when it is used**, **where to declare it**, and **a working example**.\n',d=`# Installation (step by step)
 
 > **Recommended by Anthropic:** the *native installer*. The npm package installs the **same native binary**, so both work. This page uses npm as the main path because you asked for it, and shows the native installer as the fallback at the end.
 
@@ -428,5 +428,820 @@ The official documentation at **code.claude.com/docs** is the source of truth; w
 - Commands: <https://code.claude.com/docs/en/commands>
 - Goal: <https://code.claude.com/docs/en/goal>
 - Interactive mode / permission modes: <https://code.claude.com/docs/en/interactive-mode>, <https://code.claude.com/docs/en/permission-modes>
-`,M=e(t(),1),N=n(),P=(0,M.lazy)(()=>i(()=>import(`./LearnFlow-CPkYGF4u.js`),__vite__mapDeps([0,1,2,3,4,5]),import.meta.url)),F=Object.assign({"./claude-code/00-intro.md":u,"./claude-code/01-install.md":d,"./claude-code/02-big-picture.md":f,"./claude-code/10-instructions.md":p,"./claude-code/11-everyday.md":m,"./claude-code/12-prompting.md":h,"./claude-code/20-settings.md":g,"./claude-code/21-skills.md":_,"./claude-code/22-agents.md":v,"./claude-code/23-hooks.md":y,"./claude-code/24-mcp.md":b,"./claude-code/30-memory.md":x,"./claude-code/31-worktrees.md":S,"./claude-code/32-plugins.md":C,"./claude-code/33-marketplaces.md":w,"./claude-code/34-advanced.md":T,"./claude-code/40-ref-keys.md":E,"./claude-code/41-ref-commands.md":D,"./claude-code/42-ref-plugins-skills.md":O,"./claude-code/50-walkthrough.md":k,"./claude-code/51-self-test.md":A,"./claude-code/60-sources.md":j}),I=[[`start`,`Start`],[`101`,`101 · Basics`],[`201`,`201 · Intermediate`],[`301`,`301 · Advanced`],[`ref`,`Reference`]],L=e=>e<10?`start`:e<20?`101`:e<30?`201`:e<40?`301`:`ref`,R=Object.entries(F).map(([e,t])=>{let n=e.split(`/`).pop().replace(/\.md$/,``);return{id:n,level:L(parseInt(n,10)),title:(t.match(/^# (.+)$/m)?.[1]??n).replace(/`/g,``),body:t}}).sort((e,t)=>e.id.localeCompare(t.id)),z=new l({fields:[`title`,`body`],storeFields:[`title`],searchOptions:{prefix:!0,fuzzy:.2,boost:{title:3}}});z.addAll(R);function B({lang:e,text:t}){let[n,r]=(0,M.useState)(!1);return(0,N.jsxs)(`div`,{className:`not-prose relative my-4`,children:[(0,N.jsx)(`button`,{type:`button`,onClick:async()=>{try{await navigator.clipboard.writeText(t),r(!0),setTimeout(()=>r(!1),1500)}catch{}},className:`btn-ghost absolute right-2 top-2 !px-3 !py-0.5 text-xs`,"aria-label":`Copy ${e||`code`} to clipboard`,children:n?`Copied ✔`:`Copy`}),(0,N.jsx)(`pre`,{tabIndex:0,className:`overflow-x-auto rounded-lg border border-line bg-card p-4 pr-20 text-[13px] leading-relaxed`,children:(0,N.jsx)(`code`,{children:t})})]})}var V={a:({href:e=``,children:t,...n})=>e.startsWith(`#/`)?(0,N.jsx)(r,{to:e.slice(1),children:t}):(0,N.jsx)(`a`,{href:e,...n,target:`_blank`,rel:`noopener noreferrer`,children:t}),pre:({children:e})=>(0,N.jsx)(N.Fragment,{children:e}),code:({className:e,children:t})=>{let n=String(t??``),r=/language-(\w+)/.exec(e??``)?.[1];return r===`flow`?(0,N.jsx)(M.Suspense,{fallback:(0,N.jsx)(`p`,{role:`status`,children:`Loading diagram…`}),children:(0,N.jsx)(P,{id:n.trim()})}):r||n.includes(`
-`)?(0,N.jsx)(B,{lang:r??``,text:n.replace(/\n$/,``)}):(0,N.jsx)(`code`,{children:t})}};function H({current:e,onNavigate:t}){let[n,i]=(0,M.useState)(``),[a,o]=(0,M.useState)(`all`),s=(0,M.useMemo)(()=>n.trim()?z.search(n.trim()).slice(0,12):[],[n]);return(0,N.jsxs)(`nav`,{"aria-label":`Claude Code guide`,className:`p-4`,children:[(0,N.jsx)(`label`,{className:`label mb-1 block`,htmlFor:`learn-search`,children:`Search this guide`}),(0,N.jsx)(`input`,{id:`learn-search`,type:`search`,value:n,onChange:e=>i(e.target.value),placeholder:`e.g. hooks, worktree, paths`,className:`mb-3 w-full rounded-lg border border-line bg-bg px-3 py-1.5 text-sm`}),n.trim()?(0,N.jsxs)(`ul`,{"aria-label":`Search results`,className:`space-y-1`,children:[s.length===0&&(0,N.jsx)(`li`,{className:`text-sm text-muted`,children:`No matches.`}),s.map(e=>(0,N.jsx)(`li`,{children:(0,N.jsx)(r,{className:`block rounded px-2 py-1 text-sm hover:bg-card`,to:`/learn/claude-code/${e.id}`,onClick:()=>{i(``),t()},children:e.title})},e.id))]}):(0,N.jsxs)(N.Fragment,{children:[(0,N.jsx)(`div`,{role:`group`,"aria-label":`Filter by level`,className:`mb-3 flex flex-wrap gap-1`,children:[`all`,`101`,`201`,`301`].map(e=>(0,N.jsx)(`button`,{type:`button`,"aria-pressed":a===e,onClick:()=>o(e),className:`rounded-full border px-3 py-0.5 text-xs ${a===e?`border-fg bg-fg text-bg`:`border-line`}`,children:e===`all`?`All`:e},e))}),I.filter(([e])=>a===`all`||e===`start`||e===`ref`||e===a).map(([n,i])=>(0,N.jsxs)(`section`,{className:`mb-4`,children:[(0,N.jsx)(`h2`,{className:`label mb-1`,children:i}),(0,N.jsx)(`ul`,{children:R.filter(e=>e.level===n).map(n=>(0,N.jsx)(`li`,{children:(0,N.jsx)(r,{to:`/learn/claude-code/${n.id}`,onClick:t,"aria-current":n.id===e?`page`:void 0,className:`block rounded px-2 py-1 text-sm hover:bg-card ${n.id===e?`bg-card font-semibold`:``}`,children:n.title})},n.id))})]},n))]})]})}function U(){let{id:e}=o(),[t,n]=(0,M.useState)(!1),i=R.findIndex(t=>t.id===e),l=R[i];return(0,M.useEffect)(()=>{document.title=l?`${l.title} · Claude Code guide`:`Claude Code guide`,document.getElementById(`learn-main`)?.focus(),window.scrollTo(0,0)},[l]),e?(0,N.jsxs)(`div`,{className:`md:grid md:grid-cols-[18rem_1fr]`,children:[(0,N.jsx)(`div`,{className:`border-b border-line p-3 md:hidden`,children:(0,N.jsx)(`button`,{type:`button`,className:`btn-ghost`,"aria-expanded":t,"aria-controls":`learn-sidebar`,onClick:()=>n(!t),children:`Guide menu`})}),(0,N.jsx)(`aside`,{id:`learn-sidebar`,className:`${t?`block`:`hidden`} border-r border-line bg-bg md:sticky md:top-[3.25rem] md:block md:h-[calc(100vh-3.25rem)] md:overflow-y-auto`,children:(0,N.jsx)(H,{current:e,onNavigate:()=>n(!1)})}),(0,N.jsx)(`main`,{id:`learn-main`,tabIndex:-1,className:`min-w-0 p-5 md:p-10`,children:l?(0,N.jsxs)(`article`,{className:`prose mx-auto max-w-3xl dark:prose-invert`,children:[(0,N.jsx)(`p`,{className:`label !mb-0`,children:I.find(([e])=>e===l.level)?.[1]}),(0,N.jsx)(s,{remarkPlugins:[c],components:V,children:l.body}),(0,N.jsxs)(`div`,{className:`not-prose mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-4`,children:[i>0&&(0,N.jsxs)(r,{className:`underline`,to:`/learn/claude-code/${R[i-1].id}`,children:[`← `,R[i-1].title]}),i<R.length-1&&(0,N.jsxs)(r,{className:`ml-auto underline`,to:`/learn/claude-code/${R[i+1].id}`,children:[R[i+1].title,` →`]})]})]}):(0,N.jsxs)(`p`,{children:[`Page not found. `,(0,N.jsx)(r,{className:`underline`,to:`/learn`,children:`Back to Learning`})]})})]}):(0,N.jsx)(a,{to:`/learn/claude-code/${R[0].id}`,replace:!0})}export{U as default};
+`,M=`# Hardware requirements and architectures
+
+*Specs and prices as of 31 December 2026. Sources on the last page. Ceilings here are arithmetic, not benchmarks.*
+
+**One sentence to hold on to:** memory **capacity** decides whether a model runs. Memory **bandwidth** caps how fast it generates. Compute mostly decides how fast it reads your prompt.
+
+\`\`\`flow
+llm-capbw
+\`\`\`
+
+## Two architectures
+
+- **Discrete:** CPU and GPU are separate chips with **separate memory**. Examples: RTX, Radeon.
+- **Unified:** CPU and GPU share **one memory pool**. Examples: Apple silicon, DGX Spark, Ryzen AI Max.
+- Everything else (PCIe, NVLink-C2C, CUDA, ROCm) is a detail of how these two work.
+
+## 1. Discrete GPU + CPU
+
+\`\`\`flow
+llm-discrete
+\`\`\`
+
+- **Two memory pools**
+  - VRAM on the card: fast (about 450 to 1,800 GB/s) but small (8 to 32 GB on consumer cards). Fixed at purchase.
+  - System RAM: large and upgradeable but slow (DDR5 dual channel, about 96 GB/s).
+- **The PCIe link** is the only road between them.
+  - What it is: a serial bus on the motherboard. A GPU normally uses 16 lanes (x16).
+  - Standard per-direction rates: PCIe 4.0 x16 is about 32 GB/s, PCIe 5.0 x16 about 64 GB/s.
+  - That is roughly 15 to 50 times slower than VRAM itself.
+- **When the model fits in VRAM, PCIe is almost idle.** It carries the one-time load, then only tokens and small activations.
+- **When it does not fit, you "offload layers"** (llama.cpp \`-ngl\`; Ollama and LM Studio "offload to CPU").
+  - Layers in RAM run on the CPU at RAM speed, or their weights cross PCIe every token.
+  - Either way that fraction runs at RAM or PCIe speed, not VRAM speed.
+
+\`\`\`flow
+llm-pcie
+\`\`\`
+
+### Worked example: a 40 GB model on an RTX 5090
+
+- The 5090 has 32 GB, so about 28 GB of weights go to VRAM and 12 GB spill to DDR5.
+- **Times add, not bandwidths.**
+
+\`\`\`text
+t_vram = 28 GB / 1792 GB/s = 0.0156 s
+t_ram  = 12 GB /   96 GB/s = 0.1250 s
+ceiling = 1 / (0.0156 + 0.125) = about 7.1 tok/s
+\`\`\`
+
+- The 30% of weights in RAM take **89%** of the time.
+- The model "looks like" it should reach 1792 / 40 = 45 tok/s. It cannot, because it does not fit.
+
+\`\`\`flow
+llm-spill
+\`\`\`
+
+### Multi-GPU on consumer cards
+
+- Consumer cards have no NVLink. Layers are split across cards (pipeline split) and activations hop over PCIe.
+- It adds **capacity**, not single-user speed: one token still passes through the cards in turn.
+- Example: 42 GB across two RTX 3090s (936 GB/s each) has a ceiling near 936 / 42 = 22 tok/s, not 44.
+
+## 2. Unified memory
+
+- **No VRAM, no PCIe between CPU and GPU.** Both processors address the same physical memory.
+- **Why it matters:** the model's size, not raw compute, is usually the binding constraint. A single pool of 128 GB or more lets big models load at all.
+- **The trade-off:** bandwidth per pool is usually lower than top discrete VRAM.
+
+### 2a. Apple silicon
+
+\`\`\`flow
+llm-apple
+\`\`\`
+
+- **Memory on the package.** LPDDR5X chips sit next to the SoC with a very wide interface. Short distance plus wide bus gives high bandwidth at low power. The cost: RAM is soldered and cannot be upgraded.
+- **One address space.** A buffer the CPU allocates has the same address for the GPU. No copy RAM to PCIe to VRAM: the GPU just gets a pointer.
+- **Hardware coherency.** The fabric and shared system cache keep all processors consistent. Software does not manage transfers.
+- **Bandwidth grows with tier** because bigger chips have wider memory interfaces.
+
+| Chip (Mac Studio, 2026) | Memory options | Bandwidth |
+|---|---|---|
+| M5 Max, 32-core GPU | 36 GB | 460 GB/s |
+| M5 Max, 40-core GPU | 48, 64, 128 GB | 614 GB/s |
+| M5 Ultra | 96, 256, 512 GB | 1.2 TB/s |
+
+- **Not all memory is GPU memory.** macOS keeps some for the system and limits how much the GPU can wire down by default. The limit is a software policy and can be raised, but check the current setting for your macOS version.
+- **Software:** Metal, with MLX or llama.cpp on top. CUDA-only libraries do not run.
+
+### 2b. NVIDIA DGX Spark (GB10) and NVLink-C2C
+
+\`\`\`flow
+llm-spark
+\`\`\`
+
+- **What it is:** a 20-core Arm CPU (10 Cortex-X925 + 10 Cortex-A725) and a Blackwell GPU in one package, sharing 128 GB of LPDDR5x at 273 GB/s.
+- **NVLink-C2C** ("chip-to-chip") is NVIDIA's on-package link between the CPU and GPU dies.
+  - **Coherent:** each side can cache and access the other's memory, so there are no explicit copies.
+  - **Not the same as NVLink:** classic NVLink links GPUs to each other across cards. C2C links dies inside one package.
+  - **How fast:** NVIDIA's Grace Hopper documentation gives 900 GB/s total bidirectional bandwidth, about **7x** a PCIe 5.0 x16 link. I did not find a published figure for the GB10 in the Spark, so do not assume the same number.
+- **Clustering is separate.** Two Sparks connect over ConnectX-7 (200 Gb/s) networking, not NVLink.
+- **Strengths:** capacity, CUDA and the full NVIDIA stack, a dev box that matches data center software.
+- **Weakness:** 273 GB/s caps decode. A 40 GB model has a ceiling near 6.8 tok/s.
+- **Price (NVIDIA US marketplace, 25 Dec 2026):** $6,950 for 128 GB / 4 TB. It launched at $3,999 and rose twice because of memory costs. A 64 GB model also exists.
+
+### 2c. AMD Ryzen AI Max+ 395 (Strix Halo)
+
+\`\`\`flow
+llm-strix
+\`\`\`
+
+- 16 Zen 5 cores, a Radeon 8060S GPU (40 CUs) and an NPU on one package, sharing up to 128 GB of LPDDR5X-8000 on a 256-bit bus.
+- **Bandwidth:** about 256 GB/s theoretical. This is derived from the interface; measured is lower.
+- **GPU share of memory depends on the OS:** Windows allows up to 96 GB; a third-party guide reports about 112 GB on Linux with kernel parameters.
+- **Software:** ROCm or Vulkan. No CUDA.
+- **Price:** AMD's own Ryzen AI Halo developer box is $4,000 (TechPowerUp review). Other mini PCs use the same chip.
+- **Why buy it:** the cheapest route to 128 GB on x86. Decode is slow, like the Spark.
+
+## 3. Bandwidth ladder
+
+\`\`\`flow
+llm-ladder
+\`\`\`
+
+- Read it top to bottom: every step down is where a token gets slower.
+- A spilled layer drops from VRAM speed to RAM speed, and PCIe is the narrowest part of the road.
+
+## 4. Capacity versus bandwidth
+
+- **Capacity** answers: *will it load?*
+- **Bandwidth** answers: *how fast will it generate?*
+- The two are in tension. The biggest pools have lower bandwidth than the fastest small ones.
+
+Ceilings are \`bandwidth / model size\` for a dense model at batch 1. They are **not benchmarks**; real decode is often 60 to 85% of the ceiling.
+
+| Hardware | Memory (GB) | Bandwidth (GB/s) | 20 GB model | 40 GB model |
+|---|---|---|---|---|
+| RTX 5090 | 32 | 1,792 | 90 | does not fit |
+| RTX PRO 6000 | 96 | 1,792 | 90 | 45 |
+| RTX 4090 | 24 | 1,008 | 50 | does not fit |
+| RTX 3090 | 24 | 936 | 47 | does not fit |
+| Radeon AI PRO R9700 | 32 | 640 | 32 | does not fit |
+| Radeon RX 9070 XT | 16 | 640 | does not fit | does not fit |
+| Apple M5 Ultra | 96 to 512 | 1,200 | 60 | 30 |
+| Apple M5 Max (40-core GPU) | 48 to 128 | 614 | 31 | 15 |
+| DGX Spark | 128 | 273 | 14 | 7 |
+| Ryzen AI Max+ 395 | up to 128 | 256 | 13 | 6 |
+
+The table is produced by \`compare.py\` in the sizing page and the numbers match.
+
+## 5. The 128 GB comparison
+
+- A "128 GB" label hides how different these four routes are.
+- Discrete cards reach 128 GB only by **pooling**: layers split across cards over PCIe. That is not one coherent pool, and cross-card traffic taxes every token.
+
+| | Apple Mac Studio M5 Max | DGX Spark | Ryzen AI Max+ 395 | 4x RTX 5090 (pooled) |
+|---|---|---|---|---|
+| Memory | 128 GB unified | 128 GB unified | 128 GB unified | 4 x 32 GB GDDR7 |
+| Bandwidth | 614 GB/s | 273 GB/s | ~256 GB/s | 1,792 GB/s per card |
+| CPU-GPU link | on-die fabric | NVLink-C2C | on-package | PCIe per card |
+| Software | Metal, MLX | CUDA | ROCm, Vulkan | CUDA |
+| Verified price | check apple.com | $6,950 | $4,000 (AMD box) | 4 x ~$7,000 GPUs alone |
+
+- **RTX 5090 street price:** $6,999.99 at Newegg on the date checked, against a $1,999 launch MSRP. A memory shortage inflated 2026 GPU prices.
+- **RTX PRO 6000 (96 GB):** about $17,000 on trackers (lowest seen $16,999).
+- **Mac Studio M5 Max 128 GB:** I could not verify the exact US price. Sources conflict, so check Apple.
+
+## 6. Reading the table
+
+- **Cheapest 128 GB box:** Strix Halo.
+- **Fastest decode at 128 GB:** Apple (614 GB/s, more than 2x Spark or Strix Halo).
+- **Fastest if it fits in one card:** RTX, by far, but only 32 GB per card.
+- **Best software ecosystem:** NVIDIA (CUDA), then Apple for inference, then AMD.
+
+**Try it:** \`Sizing math\` has the script. Change the bandwidth and model size and compare against your own \`llama-bench\` run.
+`,N=`# Inference fundamentals
+
+An autoregressive LLM generates text in **two phases**. They stress different parts of the hardware.
+
+\`\`\`flow
+llm-phases
+\`\`\`
+
+## Prefill and decode
+
+| Phase | What happens | Usual limit |
+|---|---|---|
+| **Prefill** | All prompt tokens are processed in parallel | Compute (matrix-matrix multiplication) |
+| **Decode** | One token per step, per sequence | Memory bandwidth |
+
+- **Prefill** produces the first token and fills the KV cache. It decides **time to first token (TTFT)**.
+- **Decode** repeats until the answer ends. It decides the **tokens per second** you feel while reading.
+
+## Why decode is bandwidth-bound
+
+- For each new token a dense model reads nearly **all of its weights**.
+- At batch size 1 each weight is used about once per token.
+- A matrix-vector product on FP16 does about 2 FLOPs per 2 bytes read: roughly **1 FLOP per byte**.
+- A modern GPU can do far more than one FLOP in the time it takes to fetch a byte, so it **waits on memory**.
+- That is why bandwidth, not compute, sets the decode ceiling.
+
+## Batching
+
+- With B concurrent requests, **one read of the weights serves B tokens**.
+- Total throughput rises with B until compute, KV cache bandwidth or memory capacity becomes the limit.
+- **Single user:** you are at B = 1, so bandwidth rules.
+- **Many users:** batching raises aggregate tok/s, which is why vLLM and SGLang exist (continuous batching).
+- Per-user speed usually falls a little as B grows.
+
+## KV cache
+
+- **What:** keys and values stored for every past token, in every layer, so they are not recomputed.
+- **Why it matters:** it grows with **context length** and with **concurrent users**.
+
+\`\`\`flow
+llm-kv
+\`\`\`
+
+- **Grouped-query attention (GQA)** uses fewer KV heads than query heads, which shrinks the cache. Llama 3.1 8B and Llama 3.3 70B both use 8 KV heads.
+- **Long context** also adds KV reads to each decode step, so speed falls as context grows.
+- **KV cache can be quantized** (for example to 8-bit), separately from the weights.
+
+## Dense versus mixture of experts (MoE)
+
+- **Dense:** every weight is read per token.
+- **MoE:** only the **active experts** are read per token, so decode can be fast.
+- **But all experts must still fit in memory.** That is why an MoE model can decode fast and still need a large machine.
+
+## Where each hardware part matters
+
+| Concern | Limited by |
+|---|---|
+| Will it load? | Memory capacity |
+| Decode tok/s | Memory bandwidth |
+| Prefill, TTFT | Compute |
+| Concurrent users | Capacity (KV) and bandwidth |
+`,P=`# Sizing math
+
+Four questions: does it **fit**, how **fast** can decode go, what happens when memory is **split**, and how long until the **first token**.
+
+## 1. Memory fit
+
+\`\`\`text
+M_total = M_weights + M_KV + M_overhead
+\`\`\`
+
+**Weights**
+
+\`\`\`text
+M_weights (GB) = params (billions) x bits_per_weight / 8
+\`\`\`
+
+- \`bits_per_weight\` is the *average*, including scales. Q4_K_M is about 4.8, not 4.0.
+- **"40B" means 40 billion parameters, not 40 GB.** At FP16 it is about 80 GB; at 4-bit about 20 to 24 GB.
+
+**KV cache**
+
+\`\`\`text
+M_KV = 2 x L x n_kv x d_head x C x s x B
+\`\`\`
+
+| Symbol | Meaning |
+|---|---|
+| 2 | one tensor for keys, one for values |
+| L | layers |
+| n_kv | key/value heads (fewer than query heads with GQA) |
+| d_head | head dimension |
+| C | context length in tokens |
+| s | bytes per value (2 for FP16) |
+| B | concurrent sequences |
+
+**Overhead:** allow 1 to 3 GB for activations, buffers and the runtime (rule of thumb). A display attached to the GPU also takes some.
+
+## 2. Decode speed ceiling
+
+\`\`\`text
+tok/s <= bandwidth / bytes read per token
+\`\`\`
+
+- **Dense:** bytes read is about the weight file.
+- **MoE:** only active experts.
+- **Long context:** add the KV bytes read.
+- **It is a ceiling.** Plan on roughly 60 to 80% of it (rule of thumb).
+
+## 3. Split across VRAM and system RAM
+
+Times add, not bandwidths:
+
+\`\`\`text
+tok/s <= 1 / ( M_vram / BW_vram + M_ram / BW_ram )
+\`\`\`
+
+- The slow part dominates.
+- Splitting layers across GPUs adds capacity but not single-user speed.
+
+## 4. Time to first token
+
+\`\`\`text
+TTFT ~= N_prompt / prefill_tok_s
+\`\`\`
+
+- A 6,000-token RAG prompt at 500 tok/s prefill waits **12 s** before the first word.
+- A fast decode number hides this completely. Measure both.
+
+## 5. Break-even for "local is cheaper"
+
+\`\`\`text
+break-even months = hardware cost / (monthly API spend avoided - monthly power and upkeep)
+\`\`\`
+
+## The estimator (runnable)
+
+\`\`\`python
+def weights_gb(params_billion, bits_per_weight):
+    return params_billion * bits_per_weight / 8
+
+def kv_cache_gb(layers, kv_heads, head_dim, context, bytes_per_value=2, users=1):
+    return 2 * layers * kv_heads * head_dim * context * bytes_per_value * users / 1e9
+
+def decode_ceiling(parts):
+    """parts: [(GB read per token, GB/s of the memory holding it), ...]"""
+    return 1 / sum(gb / bw for gb, bw in parts)
+
+def fits(memory_gb, params_billion, bits, kv_gb, overhead_gb=2):
+    return weights_gb(params_billion, bits) + kv_gb + overhead_gb <= memory_gb
+
+def ttft_s(prompt_tokens, prefill_tok_s):
+    return prompt_tokens / prefill_tok_s
+
+kv8 = kv_cache_gb(32, 8, 128, 8192)
+kv70 = kv_cache_gb(80, 8, 128, 8192)
+print(f"8B  KV 8K x1 : {kv8:.2f} GB")
+print(f"8B  KV 32K x1: {kv_cache_gb(32, 8, 128, 32768):.2f} GB")
+print(f"8B  KV 8K x16: {kv_cache_gb(32, 8, 128, 8192, users=16):.1f} GB")
+print(f"70B KV 8K x1 : {kv70:.2f} GB")
+print(f"70B Q4_K_M weights: {weights_gb(70, 4.8):.0f} GB")
+print("70B fits 48 GB :", fits(48, 70, 4.8, kv70))
+print("70B fits 64 GB :", fits(64, 70, 4.8, kv70))
+print(f"M5 Max 42 GB model : {decode_ceiling([(42, 614)]):.1f} tok/s")
+print(f"5090 28 GB VRAM + 12 GB DDR5: {decode_ceiling([(28, 1792), (12, 96)]):.1f} tok/s")
+print(f"RAM share of weights: {12/40:.0%}, of decode time: {(12/96)/((28/1792)+(12/96)):.0%}")
+print(f"2x3090 pipeline, 42 GB: {decode_ceiling([(42, 936)]):.1f} tok/s")
+print(f"TTFT 6000 tok @ 500 tok/s: {ttft_s(6000, 500):.0f} s")
+\`\`\`
+
+Output (run with Python 3):
+
+\`\`\`text
+8B  KV 8K x1 : 1.07 GB
+8B  KV 32K x1: 4.29 GB
+8B  KV 8K x16: 17.2 GB
+70B KV 8K x1 : 2.68 GB
+70B Q4_K_M weights: 42 GB
+70B fits 48 GB : True
+70B fits 64 GB : True
+M5 Max 42 GB model : 14.6 tok/s
+5090 28 GB VRAM + 12 GB DDR5: 7.1 tok/s
+RAM share of weights: 30%, of decode time: 89%
+2x3090 pipeline, 42 GB: 22.3 tok/s
+TTFT 6000 tok @ 500 tok/s: 12 s
+\`\`\`
+
+## Worked results
+
+| Model | Context | Users | FP16 KV cache |
+|---|---|---|---|
+| Llama 3.1 8B (32 layers, 8 KV heads, 128) | 8K | 1 | 1.07 GB |
+| Llama 3.1 8B | 32K | 1 | 4.29 GB |
+| Llama 3.1 8B | 8K | 16 | 17.2 GB |
+| Llama 3.3 70B (80 layers, 8 KV heads, 128) | 8K | 1 | 2.68 GB |
+
+- **The trap:** the third row. Concurrency can cost more memory than the model.
+- **Q4_K_M, 8K, 1 user:** an 8B model totals about 7.4 GB (4.8 + 1.1 + about 1.5), which barely fits an 8 GB card. A 70B model totals about 47 GB (42 + 2.7 + about 2), which fits 64 GB or more of unified memory or a 96 GB card, and is very tight on 2 x 24 GB.
+- **Estimate labels:** overhead and the 60 to 80% factor are rules of thumb, not measurements.
+
+## Ceilings and cost across the 128 GB class
+
+\`\`\`python
+hw = [("RTX 5090", 32, 1792), ("RTX PRO 6000", 96, 1792), ("RTX 4090", 24, 1008),
+ ("RTX 3090", 24, 936), ("Radeon AI PRO R9700", 32, 640), ("Radeon RX 9070 XT", 16, 640),
+ ("Apple M5 Ultra", 512, 1200), ("Apple M5 Max (40-core GPU)", 128, 614),
+ ("DGX Spark", 128, 273), ("Ryzen AI Max+ 395", 128, 256)]
+print(f"{'hardware':28}{'mem GB':>7}{'BW GB/s':>9}{'20 GB':>8}{'40 GB':>8}")
+for n, m, bw in hw:
+    c = lambda g: f"{bw/g:.0f}" if g <= m else "no fit"
+    print(f"{n:28}{m:>7}{bw:>9}{c(20):>8}{c(40):>8}")
+
+print()
+for n, bw, price in [("Apple M5 Max", 614, None), ("DGX Spark", 273, 6950), ("Ryzen AI Halo", 256, 4000)]:
+    t = bw / 40
+    print(f"{n:16} {t:5.1f} tok/s  ", f"\${price/t:,.0f} per tok/s" if price else "price: check apple.com")
+\`\`\`
+
+\`\`\`text
+hardware                     mem GB  BW GB/s   20 GB   40 GB
+RTX 5090                         32     1792      90  no fit
+RTX PRO 6000                     96     1792      90      45
+RTX 4090                         24     1008      50  no fit
+RTX 3090                         24      936      47  no fit
+Radeon AI PRO R9700              32      640      32  no fit
+Radeon RX 9070 XT                16      640  no fit  no fit
+Apple M5 Ultra                  512     1200      60      30
+Apple M5 Max (40-core GPU)      128      614      31      15
+DGX Spark                       128      273      14       7
+Ryzen AI Max+ 395               128      256      13       6
+
+Apple M5 Max      15.3 tok/s   price: check apple.com
+DGX Spark          6.8 tok/s   $1,018 per tok/s
+Ryzen AI Halo      6.4 tok/s   $625 per tok/s
+\`\`\`
+
+- **Read it carefully:** a 100 GB model does not fit a 96 GB GPU cap at all, and on a Spark it fits but at about 2.7 tok/s ceiling. The "128 GB" label matters less than the **fit line**.
+- **Cost per tok/s uses ceilings, not measurements, and only prices I could verify.**
+`,ee=`# Quantization
+
+Quantization stores weights in fewer bits. It **saves memory** and **raises decode speed** (fewer bytes to read per token), and it can cost quality.
+
+\`\`\`flow
+llm-quant
+\`\`\`
+
+## Memory savings
+
+| Format | Approx. bits per weight | 70B weights | Typical use |
+|---|---|---|---|
+| FP16 / BF16 | 16 | 140 GB | Reference quality |
+| Q8_0 | 8.5 | 74 GB | Near reference |
+| Q6_K | 6.6 | 58 GB | High quality |
+| Q5_K_M | 5.7 | 50 GB | Good balance |
+| Q4_K_M | 4.8 | 42 GB | Common default |
+| Q3_K_M | 3.9 | 34 GB | Noticeable loss is likely |
+
+- Bit widths are approximate and vary by model.
+- The "70B weights" column is \`70 x bits / 8\`.
+
+## File formats and the engines that read them
+
+| Format family | Main engines |
+|---|---|
+| GGUF | llama.cpp and apps built on it |
+| AWQ, GPTQ | vLLM, SGLang |
+| EXL3 | ExLlamaV3 (EXL2 files do not work in V3) |
+| MLX quantized | MLX-LM |
+
+- Neither GGUF nor MLX engines read the other's quantized files.
+
+## Quality trade-offs
+
+- **Judge a quant on your own evaluation set.** Perplexity alone will not show tool-calling or extraction failures.
+- **A smaller model at higher precision can beat a larger one at very low precision.** Test both.
+- **Q4 is the usual starting point;** go up if quality drops on your task, down only if memory forces it.
+- **KV cache quantization** is separate. It cuts cache memory at some quality risk, which matters most for long context and many users.
+
+## Example: pick a quant for a 24 GB card
+
+- Goal: a 32B model, 8K context, one user.
+- Weights at Q4_K_M: \`32 x 4.8 / 8 = 19.2 GB\`.
+- Add KV (about 2 GB) and overhead (about 2 GB): about 23 GB. It barely fits.
+- Q5_K_M would be \`32 x 5.7 / 8 = 22.8 GB\` and would not fit.
+- Result: Q4_K_M, or shorten context, or move to a 32 GB card.
+`,F=`# Inference engines and runners
+
+- An **engine** executes the model.
+- A **runner** wraps an engine with downloads, an API and a UI.
+- Both sit on a **GPU software stack** (CUDA, ROCm, Vulkan, Metal) that talks to the hardware.
+
+\`\`\`flow
+llm-stack
+\`\`\`
+
+## The GPU software stacks
+
+### CUDA (NVIDIA)
+
+- **What it is:** NVIDIA's platform for programming its GPUs: a compiler, math libraries (cuBLAS and others) and a runtime.
+- **Why it dominates:** the widest engine and fine-tuning support. TensorRT-LLM and FlashAttention are CUDA-only.
+- **Where it runs:** RTX cards, DGX Spark, data center GPUs.
+- **Not on:** Apple silicon, Radeon, Strix Halo.
+- **Check:** your driver and CUDA toolkit versions match what the engine build expects.
+
+### ROCm and HIP (AMD)
+
+- **What it is:** AMD's GPU compute stack. **HIP** is the CUDA-like programming layer.
+- **HIP is not a drop-in CUDA:** AMD's HIPIFY tools translate source, but ports usually need manual work.
+- **Reality check:** "Radeon" does not mean "same as RTX". Support depends on the exact card, the OS and the engine. Ollama's ROCm list on Windows, for example, covered only some cards when checked.
+- **Linux first:** ROCm support is strongest on Linux.
+- **Vulkan is the easy fallback:** llama.cpp's Vulkan backend works across vendors with little setup, and on Strix Halo it can be a good first try.
+
+### Vulkan
+
+- **What it is:** a cross-vendor graphics and compute API from Khronos.
+- **Use it for:** AMD and Intel GPUs when ROCm is awkward. Check decode and prefill speed against ROCm on your model.
+
+### Metal and MLX (Apple)
+
+- **Metal** is Apple's GPU API and the only GPU path on Apple silicon.
+- **MLX** is Apple's open-source **array framework** (like NumPy plus autodiff) built on Metal. It keeps arrays in unified memory, so CPU and GPU work without copies. It is software, not a hardware architecture.
+- **MLX-LM** is the package that runs and fine-tunes LLMs on MLX.
+- **llama.cpp on a Mac** uses Metal by default.
+
+## Engines: when to use each
+
+| Engine | Use it for | Notes |
+|---|---|---|
+| llama.cpp | One user, most hardware, VRAM + RAM split | GGUF. Backends: CUDA, HIP, Vulkan, Metal, SYCL and more |
+| MLX-LM | Apple silicon | Apple only; also LoRA |
+| ExLlamaV3 | Fast quantized inference on Nvidia (and AMD on Linux) | **ExLlamaV2 is archived**; use V3 |
+| vLLM | Many concurrent users | Continuous batching, paged KV cache, OpenAI-compatible API |
+| SGLang | Agents, structured output, shared prefixes | Alternative to vLLM |
+| TensorRT-LLM | Maximum throughput on Nvidia data center GPUs | CUDA only; more setup effort |
+
+\`\`\`flow
+llm-runner
+\`\`\`
+
+## Runners and front ends
+
+| Runner | Built on | Notes |
+|---|---|---|
+| Ollama | llama.cpp; MLX on Macs for supported models | Simple CLI and local API |
+| LM Studio | llama.cpp; MLX on Macs | Desktop GUI; free, closed source |
+| Jan | llama.cpp | Open-source desktop app. Update it: security advisories were published in Oct 2026 |
+| KoboldCpp | llama.cpp | Single-binary app |
+| llamafile | llama.cpp | "Download and run" single file |
+| GPT4All | llama.cpp fork | **Unmaintained**: last release Feb 2025, and its backend lags upstream, so newer models fail. Skip for new work |
+
+- **Division of labor that works:**
+  - LM Studio to try and chat with models visually.
+  - Ollama as the background API your code calls.
+  - llama.cpp directly when you need a flag or a model the wrappers have not caught up with.
+  - Unsloth when you want to fine-tune, then export and serve it back.
+- **Unsloth is no longer fine-tuning only:** its newer desktop app also runs models.
+
+## Starter commands
+
+\`\`\`bash
+# llama.cpp: OpenAI-compatible server, all layers on the GPU
+llama-server -m model.gguf -ngl 99 -c 8192
+
+# vLLM
+vllm serve <model-id> --max-model-len 8192
+
+# MLX-LM (Apple silicon)
+mlx_lm.generate --model <model-id> --prompt "Explain KV cache" --max-tokens 200
+
+# Ollama, printing timing stats
+ollama run <model> --verbose
+\`\`\`
+
+- \`-ngl 99\` means "offload as many layers as possible to the GPU". Lower it when the model does not fit.
+- \`-c 8192\` sets the context length, which sets KV cache size.
+`,I=`# Fine-tuning tools: LoRA and QLoRA
+
+- **Training needs far more memory than inference.** On top of the weights come gradients, optimizer state and activations.
+- **LoRA** trains small adapter matrices and **freezes the base model**.
+- **QLoRA** does the same with a **4-bit quantized frozen base**, so a bigger model fits one GPU.
+
+## The LoRA math
+
+\`\`\`text
+W' = W + (alpha / r) * B * A
+A: r x d_in      B: d_out x r      r is the rank (e.g. 16)
+\`\`\`
+
+- **Trainable parameters per layer:** \`r x (d_in + d_out)\` instead of \`d_in x d_out\`.
+- **Example:** for a 4096 x 4096 layer with r = 16, that is \`16 x 8192 = 131,072\` instead of \`16,777,216\`, under 1%.
+- **At inference** the adapter can be merged back into \`W\`, so there is no extra cost.
+
+## Tools
+
+| Tool | Best for |
+|---|---|
+| Unsloth | Memory-efficient LoRA/QLoRA; a good first choice on one GPU |
+| Axolotl | Config-file driven runs, including multi-GPU |
+| PEFT + TRL | Full control in code |
+| LLaMA-Factory | CLI and web UI across many model families |
+| MLX-LM | LoRA on Apple silicon |
+
+- **LM Studio runs models. It is not a training tool.**
+- **Hardware fit:** training is CUDA-first. Apple silicon trains through MLX; AMD training support varies by stack and card.
+
+## The loop
+
+\`\`\`flow
+llm-tuneloop
+\`\`\`
+
+- **Train** adapters, **merge and export** to GGUF, **serve** through Ollama, LM Studio or llama.cpp.
+
+## A minimal QLoRA setup
+
+This is a sketch, not run here. It needs a CUDA GPU and the \`transformers\`, \`peft\` and \`bitsandbytes\` packages.
+
+\`\`\`python
+import torch
+from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+
+bnb = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type="nf4",
+    bnb_4bit_compute_dtype=torch.bfloat16,
+    bnb_4bit_use_double_quant=True,
+)
+model = AutoModelForCausalLM.from_pretrained(
+    "<model-id>", quantization_config=bnb, device_map="auto"
+)
+model = prepare_model_for_kbit_training(model)
+model = get_peft_model(model, LoraConfig(
+    r=16, lora_alpha=32, lora_dropout=0.05,
+    target_modules="all-linear", task_type="CAUSAL_LM",
+))
+model.print_trainable_parameters()
+\`\`\`
+
+- \`nf4\` is a 4-bit data type designed for normally distributed weights.
+- \`bnb_4bit_use_double_quant\` also quantizes the quantization constants, saving a little more memory.
+- \`lora_alpha / r\` is the scale on the adapter update (here 2).
+`,L=`# Benchmarking and troubleshooting
+
+**Do not buy or recommend hardware from a formula alone.** Measure your model, quant, engine and prompt.
+
+## Record separately
+
+- **Prefill tok/s**
+- **Decode tok/s**
+- **Time to first token**
+- **Peak memory**
+- **Aggregate tok/s and p95 latency** at your expected concurrency
+
+## Control
+
+- Model and quant
+- Engine version
+- Context length, prompt length and output length
+- Power limit
+
+\`\`\`bash
+llama-bench -m model.gguf -p 512,4096 -n 128
+\`\`\`
+
+- \`-p\` tests prompt (prefill) sizes, \`-n\` tests generated (decode) tokens.
+- Run each case several times and report the spread.
+- Compare decode against your ceiling: real decode is often 60 to 85% of it, and often lower with long context.
+
+## Diagnosing a gap
+
+\`\`\`flow
+llm-trouble
+\`\`\`
+
+| Symptom | Check |
+|---|---|
+| Decode far below ceiling | Are layers or KV cache spilling to CPU? Check \`-ngl\` and VRAM use |
+| Slow first token | Prompt length and prefill rate |
+| Speed falls over time | Thermal or power throttling |
+| Out of memory under load | KV cache x concurrency |
+| Model will not load on AMD | Backend support for that exact card; try Vulkan |
+| Newer model fails in an app | The app's bundled llama.cpp is old (a known GPT4All problem) |
+
+## Example: reading a result (hypothetical numbers, not a measurement)
+
+- Suppose you measure 5 tok/s on a 40 GB model on a 32 GB card.
+- The split math gives a ceiling of 7.1 tok/s, so you reached 70% of it.
+- That is inside the usual 60 to 85% range, so nothing is broken. The model simply does not fit.
+- Fix: a smaller quant or more memory. Do not tune flags.
+`,R=`# Choosing hardware
+
+**Decide the model, quant, context length and user count before looking at hardware.**
+
+\`\`\`flow
+llm-choose
+\`\`\`
+
+## Decision table
+
+| If you need | Start with | Trade-off |
+|---|---|---|
+| Fast single-user chat, up to about 30B | One 24 to 32 GB RTX card | Hard capacity wall |
+| Large MoE models, one user | Mac Studio (M5 Max or Ultra) | No CUDA |
+| CUDA development on big models | DGX Spark | Slow decode (273 GB/s) |
+| Cheapest large memory on x86 | Ryzen AI Max | Slow decode, less mature software |
+| Many concurrent users | vLLM or SGLang on data center GPUs or RTX PRO 6000 | Cost and operations |
+
+## Questions to ask first
+
+- Which model and quant will I really run?
+- What context length, and how many users at once?
+- Is it mostly chat (decode matters) or RAG over long prompts (prefill matters)?
+- Do I need CUDA?
+
+## Challenge your reason for going local
+
+- **Good reasons:** data must not leave the machine, offline use, steady high utilization, or learning the stack.
+- **"It will be cheaper" is a claim to calculate:**
+
+\`\`\`text
+break-even months = hardware cost / (monthly spend avoided - monthly power and upkeep)
+\`\`\`
+
+- **Example (assumed numbers, not data):** a $6,950 box that replaces $300 a month of API spend, minus $20 power, breaks even in \`6950 / 280 = 24.8\` months.
+- **Rent before you buy.** A DGX Spark rents for about $0.30 to $0.80 per hour on several services (prices vary, check live).
+- **Prices move.** In 2026 a memory shortage pushed GPU and unified-memory prices up sharply. Check live prices on the day.
+`,z=`# Self-test
+
+Answer in your head first, then open the answer.
+
+\`\`\`qa
+1. Why does a 40 GB model run at about 7 tok/s on a 32 GB RTX 5090 when the card's ceiling looks like 45?
+---
+It does not fit. About 12 GB of weights sit in system RAM, and the time to read them (12/96 = 0.125 s) dominates the time to read the VRAM part (28/1792 = 0.0156 s). 1 / 0.141 = 7.1 tok/s.
+\`\`\`
+
+\`\`\`qa
+2. What happens to KV cache memory if you double both context and users?
+---
+It grows 4x. KV memory is linear in context and linear in users.
+\`\`\`
+
+\`\`\`qa
+3. Why can an MoE model be fast to decode but still need a large machine?
+---
+Only the active experts are read per token, so decode is quick. But every expert must be stored in memory, so capacity must cover all of them.
+\`\`\`
+
+\`\`\`qa
+4. Why does pipeline-splitting across two GPUs not double single-user speed?
+---
+Each token still passes through the cards one after the other, so only one is working at a time. You gain capacity, not speed.
+\`\`\`
+
+\`\`\`qa
+5. Which number would you check first for a slow RAG app: prefill or decode?
+---
+Prefill (time to first token). RAG prompts are long, so reading them dominates. Measure both.
+\`\`\`
+
+\`\`\`qa
+6. What does NVLink-C2C change compared with PCIe?
+---
+It links the CPU and GPU dies inside one package, coherently, at far higher bandwidth (NVIDIA quotes 900 GB/s, about 7x PCIe 5.0 x16, for Grace Hopper). The two share one memory pool, so weights are not copied across a bus. PCIe is the bus between separate chips on a motherboard.
+\`\`\`
+
+\`\`\`qa
+7. Is Radeon "the same as RTX" for local LLMs?
+---
+No. The hardware design is similar (own VRAM, PCIe), but the software differs: ROCm or Vulkan instead of CUDA, and support depends on the exact card, OS and engine. Verify before buying.
+\`\`\`
+
+\`\`\`qa
+8. Why is MLX not a hardware architecture?
+---
+It is Apple's array framework, software built on Metal. The hardware is Apple silicon with unified memory.
+\`\`\`
+
+\`\`\`qa
+9. When is a bandwidth ceiling not a benchmark?
+---
+Always. It is arithmetic (bandwidth / bytes read per token) for batch 1 and dense models. Real decode is often 60 to 85% of it, and MoE models and batching change the picture.
+\`\`\`
+
+## Try it yourself
+
+- Run the estimator from the sizing page. Change the bandwidth to your own machine and compare with a \`llama-bench\` result.
+- Size a 32B model at Q4_K_M and Q5_K_M against a 24 GB card.
+- Compute the break-even months for a purchase you are considering.
+`,B=`# Sources and corrections
+
+*Checked 31 December 2026. Prices move; confirm before buying.*
+
+## Specs and prices used
+
+| Claim | Source |
+|---|---|
+| Mac Studio M5 Max: 614 GB/s (40-core GPU), 460 GB/s (32-core); up to 128 GB. M5 Ultra: 1.2 TB/s, up to 512 GB | [Apple Support, Mac Studio tech specs](https://support.apple.com/en-us/128107) |
+| DGX Spark: GB10, 20-core Arm, 128 GB LPDDR5x 273 GB/s, NVLink-C2C, ConnectX-7 | [NVIDIA DGX Spark page](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) and [partner spec listing](https://scan.co.uk/products/nvidia-dgx-spark-personal-ai-supercomputer-gb10-blackwell-superchip-4tb-ssd-128gb-lpddr5x-connectx7) |
+| DGX Spark price $6,950, up from $3,999 at launch | [DigiAlps price tracker, 25 Dec 2026](https://digialps.com/dgx-spark-price-which-models-fit) citing NVIDIA US Marketplace |
+| NVLink-C2C: 900 GB/s, 7x PCIe 5.0 x16 (Grace Hopper) | [NVIDIA Technical Blog: Grace Hopper architecture](https://developer.nvidia.com/blog?p=57192) |
+| RTX 5090: 32 GB GDDR7, 1,792 GB/s, $1,999 MSRP | [RunPod RTX 5090 guide](https://runpod.io/articles/guides/nvidia-rtx-5090) |
+| RTX 5090 street price $6,999.99 | [MaxMyBuild price page](https://maxmybuild.com/graphics-cards/geforce-rtx-5090) |
+| Ryzen AI Max+ 395: 128 GB LPDDR5x-8000, 256 GB/s, $4,000 developer box | [AMD product page](https://amd.com/en/products/processors/desktops/ryzen/ryzen-ai-halo/ryzen-ai-max-plus-395.html) and [TechPowerUp review](https://techpowerup.com/review/amd-ryzen-ai-max-395-strix-halo-mini-pc/single-page.html) |
+| Strix Halo GPU memory limits (96 GB Windows, ~112 GB Linux) | [XERJ sizing guide](https://xerj.org/science/strix-halo-ryzen-ai-max-395-llm-vram-calculator) (third party) |
+| Radeon AI PRO R9700: 32 GB, 640 GB/s, 300 W | [BestLLMFor guide](https://bestllmfor.com/guide/radeon-ai-pro-r9700-32-go-ia-locale) |
+| ExLlamaV2 archived; development moved to ExLlamaV3 | [ExLlamaV2 repository](https://github.com/turboderp/exllamav2) |
+| GPT4All last release Feb 2025; maintenance mode | [GPT4All releases](https://github.com/nomic-ai/gpt4all/releases/latest) and [status review](https://bestfreewebresources.com/gpt4all-2026-still-maintained) |
+| llama.cpp backends (CUDA, HIP, Vulkan, Metal, SYCL) | [llama.cpp build docs](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md) |
+| MLX, Ollama and LM Studio on Apple silicon | [MLX vs llama.cpp guide](https://acta.ai/blogs/mlx-vs-llama-cpp-apple-silicon) (third party) |
+| CUDA, ROCm, Vulkan, Metal support overview | [Stack comparison, 2026](https://myaihardware.com/deep-dive/cuda-vs-rocm-vs-sycl-vs-metal-vs-vulkan-2026) (third party) |
+
+- **Rules of thumb, not from these pages:** overhead of 1 to 3 GB, real decode at 60 to 85% of ceiling, quantization bit widths, the formulas and the command examples.
+- **PCIe rates** (about 32 GB/s for 4.0 x16, about 64 GB/s for 5.0 x16 per direction) are standard link rates, not measurements.
+
+## Corrections to the original notes
+
+| Original | Problem | Corrected |
+|---|---|---|
+| 40 GB model: RTX 4090 25 tok/s, RTX 5090 44 tok/s | It does not fit in 24 GB or 32 GB | With overflow in system RAM a 5090 tops out near 7 tok/s |
+| "40B model" read as 40 GB | 40B counts parameters, not bytes | About 80 GB at FP16, 20 to 24 GB at 4-bit |
+| Bandwidth / weights = token speed | A ceiling for single-user decode only | Plan on roughly 60 to 85% (rule of thumb) |
+| RTX is nearly 50x faster than Apple | Far too high | A 5090 is about 2.9x an M5 Max and 1.5x an M5 Ultra by bandwidth |
+| Apple is "a little slower" | Depends on the chip | M5 Ultra (1.2 TB/s) has more bandwidth than an RTX 4090 (1,008 GB/s) |
+| DGX Spark listed under Intel + Nvidia | Its CPU is Arm | 20-core Arm CPU + Blackwell GPU |
+| DGX Spark "NVLink" | NVLink-C2C is the on-package CPU-GPU link; classic NVLink is GPU to GPU | Two Sparks connect over ConnectX-7 |
+| NVLink-C2C "5x PCIe 5" (chat) | NVIDIA's figure is 7x, for Grace Hopper | 900 GB/s, about 7x PCIe 5.0 x16; no published GB10 figure found |
+| VRAM + RAM "share" weights | Layers are split | The slow part dominates |
+| MLX "architecture" | MLX is software | Apple's array framework on Metal |
+| M5 Max memory "48 to 128 GB" | Base M5 Max has 36 GB | 36, 48, 64 or 128 GB |
+| M5 Max Mac Studio 128 GB price $5,399 (chat) | Not verified; sources conflict | Check apple.com |
+| Strix Halo box $3,649 (chat) | Not verified | AMD's own box is $4,000 |
+| GPT4All "looks dormant" | More specific facts exist | Unmaintained since Feb 2025; its llama.cpp fork lags |
+| Unsloth is fine-tuning only (chat) | Outdated | The current app also runs models |
+| Strix Halo GPU cap "about 96 GB" | OS dependent | 96 GB Windows; about 112 GB Linux (third party) |
+`,V=e(t(),1),H=n(),U=(0,V.lazy)(()=>i(()=>import(`./LearnFlow-D0qqJkaS.js`),__vite__mapDeps([0,1,2,3,4,5]),import.meta.url)),W=Object.assign({"./claude-code/00-intro.md":u,"./claude-code/01-install.md":d,"./claude-code/02-big-picture.md":f,"./claude-code/10-instructions.md":p,"./claude-code/11-everyday.md":m,"./claude-code/12-prompting.md":h,"./claude-code/20-settings.md":g,"./claude-code/21-skills.md":_,"./claude-code/22-agents.md":v,"./claude-code/23-hooks.md":y,"./claude-code/24-mcp.md":b,"./claude-code/30-memory.md":x,"./claude-code/31-worktrees.md":S,"./claude-code/32-plugins.md":C,"./claude-code/33-marketplaces.md":w,"./claude-code/34-advanced.md":T,"./claude-code/40-ref-keys.md":E,"./claude-code/41-ref-commands.md":D,"./claude-code/42-ref-plugins-skills.md":O,"./claude-code/50-walkthrough.md":k,"./claude-code/51-self-test.md":A,"./claude-code/60-sources.md":j}),G=Object.assign({"./inference/01-hardware.md":M,"./inference/02-fundamentals.md":N,"./inference/03-sizing.md":P,"./inference/04-quantization.md":ee,"./inference/05-engines.md":F,"./inference/06-finetuning.md":I,"./inference/07-benchmarking.md":L,"./inference/08-choosing.md":R,"./inference/09-selftest.md":z,"./inference/90-sources.md":B}),K=[[`start`,`Start`],[`101`,`101 · Basics`],[`201`,`201 · Intermediate`],[`301`,`301 · Advanced`],[`ref`,`Reference`]],q=e=>e<10?`start`:e<20?`101`:e<30?`201`:e<40?`301`:`ref`,J=[[`learn`,`Guide`],[`ref`,`Reference`]],Y=e=>e<90?`learn`:`ref`;function X(e,t){let n=Object.entries(e).map(([e,n])=>{let r=e.split(`/`).pop().replace(/\.md$/,``);return{id:r,level:t(parseInt(r,10)),title:(n.match(/^# (.+)$/m)?.[1]??r).replace(/`/g,``),body:n}}).sort((e,t)=>e.id.localeCompare(t.id)),r=new l({fields:[`title`,`body`],storeFields:[`title`],searchOptions:{prefix:!0,fuzzy:.2,boost:{title:3}}});return r.addAll(n),{pages:n,index:r}}var Z={"claude-code":{label:`Claude Code guide`,levels:K,filters:!0,...X(W,q)},inference:{label:`Inference & local LLM guide`,levels:J,filters:!1,...X(G,Y)}};function Q({lang:e,text:t}){let[n,r]=(0,V.useState)(!1);return(0,H.jsxs)(`div`,{className:`not-prose relative my-4`,children:[(0,H.jsx)(`button`,{type:`button`,onClick:async()=>{try{await navigator.clipboard.writeText(t),r(!0),setTimeout(()=>r(!1),1500)}catch{}},className:`btn-ghost absolute right-2 top-2 !px-3 !py-0.5 text-xs`,"aria-label":`Copy ${e||`code`} to clipboard`,children:n?`Copied ✔`:`Copy`}),(0,H.jsx)(`pre`,{tabIndex:0,className:`overflow-x-auto rounded-lg border border-line bg-card p-4 pr-20 text-[13px] leading-relaxed`,children:(0,H.jsx)(`code`,{children:t})})]})}var $={a:({href:e=``,children:t,...n})=>e.startsWith(`#/`)?(0,H.jsx)(r,{to:e.slice(1),children:t}):(0,H.jsx)(`a`,{href:e,...n,target:`_blank`,rel:`noopener noreferrer`,children:t}),pre:({children:e})=>(0,H.jsx)(H.Fragment,{children:e}),code:({className:e,children:t})=>{let n=String(t??``),r=/language-(\w+)/.exec(e??``)?.[1];if(r===`qa`){let[e,...t]=n.replace(/\n$/,``).split(`
+---
+`);return(0,H.jsxs)(`details`,{className:`not-prose my-3 rounded-lg border border-line bg-card p-3`,children:[(0,H.jsx)(`summary`,{className:`cursor-pointer font-medium`,children:e}),(0,H.jsx)(`div`,{className:`mt-2 whitespace-pre-line text-sm`,children:t.join(`
+---
+`)})]})}return r===`flow`?(0,H.jsx)(V.Suspense,{fallback:(0,H.jsx)(`p`,{role:`status`,children:`Loading diagram…`}),children:(0,H.jsx)(U,{id:n.trim()})}):r||n.includes(`
+`)?(0,H.jsx)(Q,{lang:r??``,text:n.replace(/\n$/,``)}):(0,H.jsx)(`code`,{children:t})}};function te({topic:e,current:t,onNavigate:n}){let{pages:i,index:a,levels:o,filters:s,label:c}=Z[e],[l,u]=(0,V.useState)(``),[d,f]=(0,V.useState)(`all`),p=(0,V.useMemo)(()=>l.trim()?a.search(l.trim()).slice(0,12):[],[l,a]);return(0,H.jsxs)(`nav`,{"aria-label":c,className:`p-4`,children:[(0,H.jsx)(`label`,{className:`label mb-1 block`,htmlFor:`learn-search`,children:`Search this guide`}),(0,H.jsx)(`input`,{id:`learn-search`,type:`search`,value:l,onChange:e=>u(e.target.value),placeholder:`e.g. hooks, worktree, paths`,className:`mb-3 w-full rounded-lg border border-line bg-bg px-3 py-1.5 text-sm`}),l.trim()?(0,H.jsxs)(`ul`,{"aria-label":`Search results`,className:`space-y-1`,children:[p.length===0&&(0,H.jsx)(`li`,{className:`text-sm text-muted`,children:`No matches.`}),p.map(t=>(0,H.jsx)(`li`,{children:(0,H.jsx)(r,{className:`block rounded px-2 py-1 text-sm hover:bg-card`,to:`/learn/${e}/${t.id}`,onClick:()=>{u(``),n()},children:t.title})},t.id))]}):(0,H.jsxs)(H.Fragment,{children:[s&&(0,H.jsx)(`div`,{role:`group`,"aria-label":`Filter by level`,className:`mb-3 flex flex-wrap gap-1`,children:[`all`,`101`,`201`,`301`].map(e=>(0,H.jsx)(`button`,{type:`button`,"aria-pressed":d===e,onClick:()=>f(e),className:`rounded-full border px-3 py-0.5 text-xs ${d===e?`border-fg bg-fg text-bg`:`border-line`}`,children:e===`all`?`All`:e},e))}),o.filter(([e])=>!s||d===`all`||e===`start`||e===`ref`||e===d).map(([a,o])=>(0,H.jsxs)(`section`,{className:`mb-4`,children:[(0,H.jsx)(`h2`,{className:`label mb-1`,children:o}),(0,H.jsx)(`ul`,{children:i.filter(e=>e.level===a).map(i=>(0,H.jsx)(`li`,{children:(0,H.jsx)(r,{to:`/learn/${e}/${i.id}`,onClick:n,"aria-current":i.id===t?`page`:void 0,className:`block rounded px-2 py-1 text-sm hover:bg-card ${i.id===t?`bg-card font-semibold`:``}`,children:i.title})},i.id))})]},a))]})]})}function ne({topic:e=`claude-code`}){let{pages:t,levels:n,label:i}=Z[e],{id:l}=o(),[u,d]=(0,V.useState)(!1),f=t.findIndex(e=>e.id===l),p=t[f];return(0,V.useEffect)(()=>{document.title=p?`${p.title} · ${i}`:i,document.getElementById(`learn-main`)?.focus(),window.scrollTo(0,0)},[p,i]),l?(0,H.jsxs)(`div`,{className:`md:grid md:grid-cols-[18rem_1fr]`,children:[(0,H.jsx)(`div`,{className:`border-b border-line p-3 md:hidden`,children:(0,H.jsx)(`button`,{type:`button`,className:`btn-ghost`,"aria-expanded":u,"aria-controls":`learn-sidebar`,onClick:()=>d(!u),children:`Guide menu`})}),(0,H.jsx)(`aside`,{id:`learn-sidebar`,className:`${u?`block`:`hidden`} border-r border-line bg-bg md:sticky md:top-[3.25rem] md:block md:h-[calc(100vh-3.25rem)] md:overflow-y-auto`,children:(0,H.jsx)(te,{topic:e,current:l,onNavigate:()=>d(!1)})}),(0,H.jsx)(`main`,{id:`learn-main`,tabIndex:-1,className:`min-w-0 p-5 md:p-10`,children:p?(0,H.jsxs)(`article`,{className:`prose mx-auto max-w-3xl dark:prose-invert`,children:[(0,H.jsx)(`p`,{className:`label !mb-0`,children:n.find(([e])=>e===p.level)?.[1]}),(0,H.jsx)(s,{remarkPlugins:[c],components:$,children:p.body}),(0,H.jsxs)(`div`,{className:`not-prose mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-4`,children:[f>0&&(0,H.jsxs)(r,{className:`underline`,to:`/learn/${e}/${t[f-1].id}`,children:[`← `,t[f-1].title]}),f<t.length-1&&(0,H.jsxs)(r,{className:`ml-auto underline`,to:`/learn/${e}/${t[f+1].id}`,children:[t[f+1].title,` →`]})]})]}):(0,H.jsxs)(`p`,{children:[`Page not found. `,(0,H.jsx)(r,{className:`underline`,to:`/learn`,children:`Back to Learning`})]})})]}):(0,H.jsx)(a,{to:`/learn/${e}/${t[0].id}`,replace:!0})}export{ne as default};
