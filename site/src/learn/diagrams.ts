@@ -373,4 +373,17 @@ export const flows: Record<string, Flow> = {
     ],
     edges: [['w', 'r1'], ['w', 'r2'], ['w', 'r3'], ['w', 'r4'], ['w', 'r5']],
   },
+  'llm-hparams': {
+    nodes: [
+      n('data', 'Dataset', 0, 130, 'Tokenized examples, truncated to the context length.', 'your JSONL', 'Before each step.'),
+      n('ctx', 'Context 32768', 230, 0, 'Longest sequence per example. Sets activation memory and truncation.', 'max_seq_length', 'Every step.'),
+      n('bs', 'Batch size 2 (x grad accumulation)', 230, 130, 'Sequences per optimizer step. More sequences, smoother gradient.', 'per_device_train_batch_size', 'Every step.'),
+      n('grad', 'Gradient (loss backprop)', 520, 130, 'Computed only for the LoRA adapter weights; the base is frozen.', 'backward pass', 'Every step.'),
+      n('lora', 'LoRA: rank 16, alpha 16, dropout 0, variant lora', 520, 0, 'Decides how many adapter weights exist, how strongly they act, and whether the base is 16-bit (lora) or 4-bit (qlora).', 'PEFT config', 'Set before training.'),
+      n('opt', 'AdamW + learning rate 5e-4 + warmup 3', 800, 130, 'Turns the gradient into a weight update. Warmup ramps the rate up over the first steps.', 'optimizer and scheduler', 'Every step.'),
+      n('stop', 'Max steps 30 (epochs 0 = unused)', 800, 260, 'Stops the run after 30 steps. Epochs count passes over the data; with max steps set, steps win.', 'trainer arguments', 'Ends training.'),
+      n('out', 'Adapter weights', 1060, 130, 'The small file you keep. Merge or export later.', 'output dir', 'After the run.'),
+    ],
+    edges: [['data', 'bs'], ['ctx', 'bs', 'limits'], ['bs', 'grad'], ['lora', 'grad', 'what is trainable'], ['grad', 'opt'], ['opt', 'out', 'updates'], ['opt', 'stop', 'repeat until']],
+  },
 }
