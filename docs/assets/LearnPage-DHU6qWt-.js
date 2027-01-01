@@ -1,5 +1,5 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./LearnFlow-CVOfuZW3.js","./jsx-runtime-Wy9s6hX0.js","./style-Bt3jlVt5.js","./index-B46WS-GP.js","./index-B0kVLqlI.css","./style-DLioOiRN.css"])))=>i.map(i=>d[i]);
-import{a as e,n as t,t as n}from"./jsx-runtime-Wy9s6hX0.js";import{a as r,i,o as a,s as o}from"./index-B46WS-GP.js";import{n as s,t as c}from"./lib-Bj3hQley.js";import l from"./es-1U6boLvN.js";var u='# Introduction: how Claude Code works\n\nClaude Code is an **agentic coding tool**. You give it a goal in plain English; it reads your project, decides which steps to take, runs tools (read files, edit files, run shell commands, call external services), looks at the results and keeps going until the goal is met or it needs you. It runs in the terminal, IDE extensions, the desktop app and the web.\n\nThe word *agentic* matters: you are not asking for one answer, you are starting a **loop**.\n\n```flow\nloop\n```\n\n*Click any node for details. Drag to pan, scroll or use the controls to zoom.*\n\n## The loop in plain words\n\n1. **Context is assembled.** Your prompt plus the instruction files (`CLAUDE.md`, rules), auto memory, and the *names and descriptions* of skills and agents are loaded.\n2. **The model decides.** It answers or asks to use a tool (for example `Read`, `Edit`, `Bash`, or a tool from an MCP server).\n3. **Guard rails run.** `PreToolUse` hooks fire, then the permission system decides allow / ask / deny from your `settings.json` rules.\n4. **The tool runs** and its result goes back into context. `PostToolUse` hooks fire.\n5. **Repeat** until the model stops. A `Stop` hook can still say "not done yet".\n\n## The building blocks (what each file is for)\n\n| Block | One-line job | Lives in |\n|---|---|---|\n| Instructions | Tell Claude about your project | `CLAUDE.md`, `.claude/rules/` |\n| Settings | Control permissions, hooks, env, model | `.claude/settings.json` |\n| Skills | Reusable workflows loaded on demand | `.claude/skills/<name>/SKILL.md` |\n| Subagents | Specialists with their own context window | `.claude/agents/<name>.md` |\n| Hooks | Code that always runs at a lifecycle event | `settings.json` → `hooks` |\n| MCP | Connect external tools and data | `.mcp.json` |\n| Memory | Notes Claude saves for itself | `~/.claude/projects/.../memory/` |\n| Worktrees | Parallel sessions in separate checkouts | `--worktree`, `.worktreeinclude` |\n| Plugins | Bundle all of the above to share | `.claude-plugin/plugin.json` |\n\n**Instructions vs. hooks:** instructions *ask* Claude to behave a certain way; hooks and permissions *enforce* it. If something must always happen, use a hook or a permission rule, not a sentence in `CLAUDE.md`.\n\n## How to use this guide\n\n- **Start here → Installation.** Then work through the levels in order.\n- **101 · Basics**: instruction files, everyday commands, writing good prompts.\n- **201 · Intermediate**: settings and permissions, skills, subagents, hooks, MCP.\n- **301 · Advanced**: auto memory, worktrees, plugins and marketplaces, goal-driven and parallel work.\n- **Reference** has the key tables and the sample-project walkthrough.\n\n> Every topic follows the same four questions: **what it is for**, **where and when it is used**, **where to declare it**, and **a working example**.\n',d=`# Installation (step by step)
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./LearnFlow-BwQO7HAX.js","./jsx-runtime-Wy9s6hX0.js","./style-BszXC-EM.js","./index-CIDI1lde.js","./index-Ytuc78Fo.css","./style-DLioOiRN.css"])))=>i.map(i=>d[i]);
+import{a as e,n as t,t as n}from"./jsx-runtime-Wy9s6hX0.js";import{a as r,i,o as a,s as o}from"./index-CIDI1lde.js";import{n as s,t as c}from"./lib-Bj3hQley.js";import l from"./es-1U6boLvN.js";var u='# Introduction: how Claude Code works\n\nClaude Code is an **agentic coding tool**. You give it a goal in plain English; it reads your project, decides which steps to take, runs tools (read files, edit files, run shell commands, call external services), looks at the results and keeps going until the goal is met or it needs you. It runs in the terminal, IDE extensions, the desktop app and the web.\n\nThe word *agentic* matters: you are not asking for one answer, you are starting a **loop**.\n\n```flow\nloop\n```\n\n*Click any node for details. Drag to pan, scroll or use the controls to zoom.*\n\n## The loop in plain words\n\n1. **Context is assembled.** Your prompt plus the instruction files (`CLAUDE.md`, rules), auto memory, and the *names and descriptions* of skills and agents are loaded.\n2. **The model decides.** It answers or asks to use a tool (for example `Read`, `Edit`, `Bash`, or a tool from an MCP server).\n3. **Guard rails run.** `PreToolUse` hooks fire, then the permission system decides allow / ask / deny from your `settings.json` rules.\n4. **The tool runs** and its result goes back into context. `PostToolUse` hooks fire.\n5. **Repeat** until the model stops. A `Stop` hook can still say "not done yet".\n\n## The building blocks (what each file is for)\n\n| Block | One-line job | Lives in |\n|---|---|---|\n| Instructions | Tell Claude about your project | `CLAUDE.md`, `.claude/rules/` |\n| Settings | Control permissions, hooks, env, model | `.claude/settings.json` |\n| Skills | Reusable workflows loaded on demand | `.claude/skills/<name>/SKILL.md` |\n| Subagents | Specialists with their own context window | `.claude/agents/<name>.md` |\n| Hooks | Code that always runs at a lifecycle event | `settings.json` → `hooks` |\n| MCP | Connect external tools and data | `.mcp.json` |\n| Memory | Notes Claude saves for itself | `~/.claude/projects/.../memory/` |\n| Worktrees | Parallel sessions in separate checkouts | `--worktree`, `.worktreeinclude` |\n| Plugins | Bundle all of the above to share | `.claude-plugin/plugin.json` |\n\n**Instructions vs. hooks:** instructions *ask* Claude to behave a certain way; hooks and permissions *enforce* it. If something must always happen, use a hook or a permission rule, not a sentence in `CLAUDE.md`.\n\n## How to use this guide\n\n- **Start here → Installation.** Then work through the levels in order.\n- **101 · Basics**: instruction files, everyday commands, writing good prompts.\n- **201 · Intermediate**: settings and permissions, skills, subagents, hooks, MCP.\n- **301 · Advanced**: auto memory, worktrees, plugins and marketplaces, goal-driven and parallel work.\n- **Reference** has the key tables and the sample-project walkthrough.\n\n> Every topic follows the same four questions: **what it is for**, **where and when it is used**, **where to declare it**, and **a working example**.\n',d=`# Installation (step by step)
 
 > **Recommended by Anthropic:** the *native installer*. The npm package installs the **same native binary**, so both work. This page uses npm as the main path because you asked for it, and shows the native installer as the fallback at the end.
 
@@ -995,6 +995,252 @@ A: r x d_in      B: d_out x r      r is the rank (e.g. 16)
 - **Example:** for a 4096 x 4096 layer with r = 16, that is \`16 x 8192 = 131,072\` instead of \`16,777,216\`, under 1%.
 - **At inference** the adapter can be merged back into \`W\`, so there is no extra cost.
 
+## How to fine-tune any LLM: end to end
+
+A worked path from "I have a GPU" to "I compared my model against the base". The walkthrough uses **Unsloth Studio** (a free, open-source, local web UI on top of Unsloth), but the steps are the same in any tool.
+
+\`\`\`flow
+ft-pipeline
+\`\`\`
+
+*Click a step. The dashed arrow back is the real loop: a weak result usually means fix the data, not the settings.*
+
+### 1. What fine-tuning is (and is not)
+
+- **Idea:** start from a good model, add your examples, train a small adapter on top.
+- **The base is not touched.** Only a LoRA adapter (under 1% of the base size) learns.
+
+\`\`\`flow
+ft-what
+\`\`\`
+
+- **Fine-tuning vs RAG**
+  - **RAG** fetches fresh facts and puts them in the prompt. Weights do not change.
+  - **Fine-tuning** changes how the model replies with no prompt help.
+  - Fine-tuning *can* bake in knowledge, but it is best at **tone, format, vocabulary limits and repeated skills**. Facts that change often still belong in RAG. (This is a guideline, not a rule.)
+
+\`\`\`flow
+ft-vs-rag
+\`\`\`
+
+| You need | Use |
+|---|---|
+| Answers from documents that change weekly | RAG |
+| Always reply in a fixed format or voice | Fine-tune |
+| Reply in a limited vocabulary (the tutor example) | Fine-tune |
+| Both a voice and fresh facts | Fine-tune plus RAG |
+
+### 2. LoRA vs QLoRA
+
+- **LoRA:** base kept in 16-bit. An 8B model is about 16 GB before any training memory.
+- **QLoRA:** base compressed to 4-bit (about 5 to 6 GB for 8B). Slightly less precision, far less memory.
+- The walkthrough uses QLoRA, and it is the sensible default on consumer hardware.
+
+\`\`\`flow
+ft-qlora
+\`\`\`
+
+### 3. Hardware check
+
+- **Windows or Linux:** an NVIDIA GPU, ideally **12 GB VRAM or more**. Read your VRAM.
+- **Mac:** a recent M-series with as much **unified memory** as you can get (24, 32 or 64 GB is comfortable).
+- **Too little?** You can still follow along, only slower. Unsloth links a free Google Colab notebook for a cloud GPU.
+- See [Hardware](#/learn/inference/01-hardware) for why memory, not cores, is the limit.
+
+### 4. Install and start the studio
+
+- Copy the install command for your OS (Mac/Linux or Windows) from the **Unsloth docs**. Do not type it from memory; it changes.
+- When it finishes, answer **yes** to start it, or run the launch command it prints.
+- Open the local address it shows in a browser (the video used \`localhost:8888\`).
+- **Keep that terminal open.** Closing it stops the studio.
+- Next time: run the launch command, or re-run the installer and say yes.
+
+### 5. Pick the model
+
+\`\`\`flow
+ft-model
+\`\`\`
+
+| Your memory | Model size to try | Note |
+|---|---|---|
+| ~6 GB | 3 to 4B | Small but workable |
+| ~10 GB | 7 to 8B | The sweet spot in the video |
+| 16 to 20 GB | 12 to 14B | More headroom |
+| More | 27 to 70B | Slow to train; often benefits less |
+
+*Sizes are the presenter's rules of thumb for 4-bit tuning. Confirm with the model card and your own memory check.*
+
+- **In the Hub:** filter to **Fine-tune ready**, then search (e.g. \`Llama 3.1 8B Instruct\`).
+- **Choose:** an **Instruct** model (already follows directions) in a **bnb-4bit** build (pre-shrunk, about 6 GB for 8B).
+- **Format:** safetensors (or MLX on Mac). **GGUF cannot be fine-tuned.** It is a run-time format.
+- **No 4-bit build?** Pick the 16-bit safetensors; the studio can quantize it on load.
+- **Smoke test:** open Chat, load the model, say hello. Confirm the base works before you train.
+
+### 6. Build the training data
+
+- **Each row:** \`instruction\`, \`input\` (optional, but helps), \`output\`.
+- **How many rows** *(presenter's rule of thumb)*
+  - 300 to 1,000: shifts tone and format.
+  - 5,000 to 15,000: can teach a real skill.
+  - The video used about 1,100 to 3,000 rows.
+- **Three ways to get data**
+  - Ask an AI to write a JSONL file from your source material (simplest, and the video's preferred result).
+  - Use the studio's **Recipes** editor to generate rows with a local or API model.
+  - Pick a public dataset from Hugging Face (often a poor fit for your domain).
+
+**Example rows** (JSONL, one object per line):
+
+\`\`\`json
+{"instruction": "You are a tutor. Use only words the learner knows.", "input": "How do I say 'brush teeth'?", "output": "Sikat gigi."}
+{"instruction": "You are a tutor. Use only words the learner knows.", "input": "", "output": "Apa kabar?"}
+\`\`\`
+
+**Column roles.** The trainer needs to know which column is which conversation turn. If auto-detect fails, use the AI assistant or set them by hand:
+
+\`\`\`flow
+ft-roles
+\`\`\`
+
+**Check your data before training.** This script turns rows into chat turns and drops unusable ones. It ran as shown:
+
+\`\`\`python
+import json
+
+rows = [
+    {"instruction": "You are a tutor. Use only words the learner knows.", "input": "How do I say 'brush teeth'?", "output": "Sikat gigi."},
+    {"instruction": "You are a tutor. Use only words the learner knows.", "input": "", "output": "Apa kabar?"},
+    {"instruction": "You are a tutor. Use only words the learner knows.", "input": "Translate: I am hungry", "output": ""},
+    {"instruction": "You are a tutor. Use only words the learner knows.", "input": "Say hello"},
+]
+ROLES = {"instruction": "system", "input": "user", "output": "assistant"}
+
+
+def to_chat(row):
+    """Return chat messages, or raise ValueError if the row is unusable."""
+    if not row.get("instruction") or not row.get("output"):
+        raise ValueError("needs instruction and output")
+    return [{"role": ROLES[c], "content": row[c]} for c in ("instruction", "input", "output") if row.get(c)]
+
+
+good = []
+for i, r in enumerate(rows):
+    try:
+        good.append(to_chat(r))
+    except ValueError as e:
+        print(f"row {i}: skipped ({e})")
+print(f"kept {len(good)} of {len(rows)} rows")
+print(json.dumps(good[0], indent=1))
+print("messages in row 1:", len(good[1]))
+\`\`\`
+
+Output:
+
+\`\`\`
+row 2: skipped (needs instruction and output)
+row 3: skipped (needs instruction and output)
+kept 2 of 4 rows
+[
+ {
+  "role": "system",
+  "content": "You are a tutor. Use only words the learner knows."
+ },
+ {
+  "role": "user",
+  "content": "How do I say 'brush teeth'?"
+ },
+ {
+  "role": "assistant",
+  "content": "Sikat gigi."
+ }
+]
+messages in row 1: 2
+\`\`\`
+
+- Rows 2 and 3 are the classic data bugs: an empty answer and a missing column. Fix these before you train, or the model learns to emit nothing.
+
+### 7. Generate data with a Recipe (optional)
+
+- A **Recipe** is a node graph that writes rows for you from seed data.
+- **Walkthrough:** seed CSV of 276 known words, weighted task types, a fixed instruction, and an AI step that writes each input and output under your rules.
+
+\`\`\`flow
+ft-data
+\`\`\`
+
+- **Steps**
+  - Recipes, **New recipe**, start empty.
+  - Add a **source** node (CSV, JSON, GitHub repo, Hugging Face set, or a parsed PDF).
+  - Add **category** weights so task types are mixed (e.g. translate 27%, chat 23%, correction 5%).
+  - Add a **formula** node for the fixed instruction.
+  - Add a **model provider** (local model, or an OpenAI/Anthropic endpoint and key) and a **model preset**.
+  - Add the **AI structured data** node with a long prompt that states your hard rules and an output schema with \`input\` and \`output\` strings.
+  - **Check**, then **test run** 2 rows and read them.
+  - **Full run** with a dataset name and a row count.
+- **Expect it to be slow on a local model** (about 5 minutes for 50 rows in the video). Progress reports in chunks, so it is not frozen. Use an API provider for speed (it costs money).
+- **Practical note:** the presenter got better results by asking Claude for the JSONL directly. Recipes help when you want repeatable, weighted generation.
+
+### 8. Configure and start training
+
+- **Train tab:** choose the model, method **QLoRA** (stay on 4-bit), and the dataset (Hugging Face or local).
+- **View dataset:** confirm the three columns and their roles.
+- **Project name:** anything.
+- **Length:** switch between steps and epochs.
+  - Start with **1 epoch** on simple data and look at the result.
+  - **3 epochs** is the usual choice when you have a lot of data.
+  - More epochs drive loss down faster and raise the risk of memorizing.
+- **Rank, alpha, dropout, learning rate:** if you are a beginner, **leave the defaults**. The next section explains each one for when you want to tune them.
+- **Start training.** Time depends on rows, model size, and length.
+
+### 9. Read the loss curve
+
+\`\`\`flow
+ft-loss
+\`\`\`
+
+- **Training loss** is the main graph. It should fall.
+- **Learning rate** gradually decreases over the run (small adjustments late).
+- **Gradient norm:** ignore at first.
+- **Rule of thumb from the video:** loss under 1 means it fits the training data well.
+- **Caution:** that number is measured on data the model already saw. **Judge by comparing outputs**, not by loss alone.
+
+### 10. Compare against the base
+
+- Load the fine-tuned model from **On device**.
+- **Chat, plus, More, Compare chat:** sends each prompt to both models.
+- Use prompts *not* in your training data. Try edge cases.
+- **Example (tutor)**
+
+| Prompt | Base model | Fine-tuned |
+|---|---|---|
+| "Hello, apa kabar?" | Long reply with many unfamiliar words | Only words the learner knows |
+| "What does *alone* mean?" | Explains in hard Indonesian | Short, simple reply |
+
+- If the fine-tune is not better: add or clean rows first, then adjust epochs, then the hyperparameters below.
+
+### 11. Export and share
+
+\`\`\`flow
+ft-export
+\`\`\`
+
+- **GGUF:** run in Ollama, LM Studio or llama.cpp.
+- **Merged 16-bit:** full model for Transformers or vLLM serving.
+- **LoRA only:** a small adapter; needs the same base to load.
+- **Hub:** upload any of them to Hugging Face to share.
+- Back to [Engines](#/learn/inference/05-engines) to serve it.
+
+### Common mistakes
+
+| Mistake | Fix |
+|---|---|
+| Trying to tune a GGUF | Use safetensors or a bnb-4bit build |
+| Base model instead of Instruct | Pick Instruct |
+| Closing the terminal | The studio stops; relaunch |
+| Empty or missing \`output\` cells | Validate rows first (script above) |
+| Many epochs on a tiny, repetitive set | Start at 1 and compare |
+| Trusting loss alone | Use Compare chat on new prompts |
+| Model too big for memory | Go down one size class |
+
 ## Hyperparameters in detail
 
 Example configuration used below:
@@ -1492,7 +1738,7 @@ Always. It is arithmetic (bandwidth / bytes read per token) for batch 1 and dens
 | GPT4All "looks dormant" | More specific facts exist | Unmaintained since Feb 2025; its llama.cpp fork lags |
 | Unsloth is fine-tuning only (chat) | Outdated | The current app also runs models |
 | Strix Halo GPU cap "about 96 GB" | OS dependent | 96 GB Windows; about 112 GB Linux (third party) |
-`,V=e(t(),1),H=n(),U=(0,V.lazy)(()=>i(()=>import(`./LearnFlow-CVOfuZW3.js`),__vite__mapDeps([0,1,2,3,4,5]),import.meta.url)),W=Object.assign({"./claude-code/00-intro.md":u,"./claude-code/01-install.md":d,"./claude-code/02-big-picture.md":f,"./claude-code/10-instructions.md":p,"./claude-code/11-everyday.md":m,"./claude-code/12-prompting.md":h,"./claude-code/20-settings.md":g,"./claude-code/21-skills.md":_,"./claude-code/22-agents.md":v,"./claude-code/23-hooks.md":y,"./claude-code/24-mcp.md":b,"./claude-code/30-memory.md":x,"./claude-code/31-worktrees.md":S,"./claude-code/32-plugins.md":C,"./claude-code/33-marketplaces.md":w,"./claude-code/34-advanced.md":T,"./claude-code/40-ref-keys.md":E,"./claude-code/41-ref-commands.md":D,"./claude-code/42-ref-plugins-skills.md":O,"./claude-code/50-walkthrough.md":k,"./claude-code/51-self-test.md":A,"./claude-code/60-sources.md":j}),G=Object.assign({"./inference/01-hardware.md":M,"./inference/02-fundamentals.md":N,"./inference/03-sizing.md":P,"./inference/04-quantization.md":ee,"./inference/05-engines.md":F,"./inference/06-finetuning.md":I,"./inference/07-benchmarking.md":L,"./inference/08-choosing.md":R,"./inference/09-selftest.md":z,"./inference/90-sources.md":B}),K=[[`start`,`Start`],[`101`,`101 · Basics`],[`201`,`201 · Intermediate`],[`301`,`301 · Advanced`],[`ref`,`Reference`]],q=e=>e<10?`start`:e<20?`101`:e<30?`201`:e<40?`301`:`ref`,J=[[`learn`,`Guide`],[`ref`,`Reference`]],Y=e=>e<90?`learn`:`ref`;function X(e,t){let n=Object.entries(e).map(([e,n])=>{let r=e.split(`/`).pop().replace(/\.md$/,``);return{id:r,level:t(parseInt(r,10)),title:(n.match(/^# (.+)$/m)?.[1]??r).replace(/`/g,``),body:n}}).sort((e,t)=>e.id.localeCompare(t.id)),r=new l({fields:[`title`,`body`],storeFields:[`title`],searchOptions:{prefix:!0,fuzzy:.2,boost:{title:3}}});return r.addAll(n),{pages:n,index:r}}var Z={"claude-code":{label:`Claude Code guide`,levels:K,filters:!0,...X(W,q)},inference:{label:`Inference & local LLM guide`,levels:J,filters:!1,...X(G,Y)}};function Q({lang:e,text:t}){let[n,r]=(0,V.useState)(!1);return(0,H.jsxs)(`div`,{className:`not-prose relative my-4`,children:[(0,H.jsx)(`button`,{type:`button`,onClick:async()=>{try{await navigator.clipboard.writeText(t),r(!0),setTimeout(()=>r(!1),1500)}catch{}},className:`btn-ghost absolute right-2 top-2 !px-3 !py-0.5 text-xs`,"aria-label":`Copy ${e||`code`} to clipboard`,children:n?`Copied ✔`:`Copy`}),(0,H.jsx)(`pre`,{tabIndex:0,className:`overflow-x-auto rounded-lg border border-line bg-card p-4 pr-20 text-[13px] leading-relaxed`,children:(0,H.jsx)(`code`,{children:t})})]})}var $={a:({href:e=``,children:t,...n})=>e.startsWith(`#/`)?(0,H.jsx)(r,{to:e.slice(1),children:t}):(0,H.jsx)(`a`,{href:e,...n,target:`_blank`,rel:`noopener noreferrer`,children:t}),pre:({children:e})=>(0,H.jsx)(H.Fragment,{children:e}),code:({className:e,children:t})=>{let n=String(t??``),r=/language-(\w+)/.exec(e??``)?.[1];if(r===`qa`){let[e,...t]=n.replace(/\n$/,``).split(`
+`,V=e(t(),1),H=n(),U=(0,V.lazy)(()=>i(()=>import(`./LearnFlow-BwQO7HAX.js`),__vite__mapDeps([0,1,2,3,4,5]),import.meta.url)),W=Object.assign({"./claude-code/00-intro.md":u,"./claude-code/01-install.md":d,"./claude-code/02-big-picture.md":f,"./claude-code/10-instructions.md":p,"./claude-code/11-everyday.md":m,"./claude-code/12-prompting.md":h,"./claude-code/20-settings.md":g,"./claude-code/21-skills.md":_,"./claude-code/22-agents.md":v,"./claude-code/23-hooks.md":y,"./claude-code/24-mcp.md":b,"./claude-code/30-memory.md":x,"./claude-code/31-worktrees.md":S,"./claude-code/32-plugins.md":C,"./claude-code/33-marketplaces.md":w,"./claude-code/34-advanced.md":T,"./claude-code/40-ref-keys.md":E,"./claude-code/41-ref-commands.md":D,"./claude-code/42-ref-plugins-skills.md":O,"./claude-code/50-walkthrough.md":k,"./claude-code/51-self-test.md":A,"./claude-code/60-sources.md":j}),G=Object.assign({"./inference/01-hardware.md":M,"./inference/02-fundamentals.md":N,"./inference/03-sizing.md":P,"./inference/04-quantization.md":ee,"./inference/05-engines.md":F,"./inference/06-finetuning.md":I,"./inference/07-benchmarking.md":L,"./inference/08-choosing.md":R,"./inference/09-selftest.md":z,"./inference/90-sources.md":B}),K=[[`start`,`Start`],[`101`,`101 · Basics`],[`201`,`201 · Intermediate`],[`301`,`301 · Advanced`],[`ref`,`Reference`]],q=e=>e<10?`start`:e<20?`101`:e<30?`201`:e<40?`301`:`ref`,J=[[`learn`,`Guide`],[`ref`,`Reference`]],Y=e=>e<90?`learn`:`ref`;function X(e,t){let n=Object.entries(e).map(([e,n])=>{let r=e.split(`/`).pop().replace(/\.md$/,``);return{id:r,level:t(parseInt(r,10)),title:(n.match(/^# (.+)$/m)?.[1]??r).replace(/`/g,``),body:n}}).sort((e,t)=>e.id.localeCompare(t.id)),r=new l({fields:[`title`,`body`],storeFields:[`title`],searchOptions:{prefix:!0,fuzzy:.2,boost:{title:3}}});return r.addAll(n),{pages:n,index:r}}var Z={"claude-code":{label:`Claude Code guide`,levels:K,filters:!0,...X(W,q)},inference:{label:`Inference & local LLM guide`,levels:J,filters:!1,...X(G,Y)}};function Q({lang:e,text:t}){let[n,r]=(0,V.useState)(!1);return(0,H.jsxs)(`div`,{className:`not-prose relative my-4`,children:[(0,H.jsx)(`button`,{type:`button`,onClick:async()=>{try{await navigator.clipboard.writeText(t),r(!0),setTimeout(()=>r(!1),1500)}catch{}},className:`btn-ghost absolute right-2 top-2 !px-3 !py-0.5 text-xs`,"aria-label":`Copy ${e||`code`} to clipboard`,children:n?`Copied ✔`:`Copy`}),(0,H.jsx)(`pre`,{tabIndex:0,className:`overflow-x-auto rounded-lg border border-line bg-card p-4 pr-20 text-[13px] leading-relaxed`,children:(0,H.jsx)(`code`,{children:t})})]})}var $={a:({href:e=``,children:t,...n})=>e.startsWith(`#/`)?(0,H.jsx)(r,{to:e.slice(1),children:t}):(0,H.jsx)(`a`,{href:e,...n,target:`_blank`,rel:`noopener noreferrer`,children:t}),pre:({children:e})=>(0,H.jsx)(H.Fragment,{children:e}),code:({className:e,children:t})=>{let n=String(t??``),r=/language-(\w+)/.exec(e??``)?.[1];if(r===`qa`){let[e,...t]=n.replace(/\n$/,``).split(`
 ---
 `);return(0,H.jsxs)(`details`,{className:`not-prose my-3 rounded-lg border border-line bg-card p-3`,children:[(0,H.jsx)(`summary`,{className:`cursor-pointer font-medium`,children:e}),(0,H.jsx)(`div`,{className:`mt-2 whitespace-pre-line text-sm`,children:t.join(`
 ---

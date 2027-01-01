@@ -1,7 +1,11 @@
-export type FlowNode = { id: string; label: string; x: number; y: number; what: string; where: string; when: string }
-export type Flow = { nodes: FlowNode[]; edges: [string, string, string?][] }
+export type FlowNode = { id: string; label: string; x: number; y: number; what: string; where: string; when: string; c?: string }
+export type Flow = { nodes: FlowNode[]; edges: [string, string, string?][]; animated?: boolean }
 
 const n = (id: string, label: string, x: number, y: number, what: string, where: string, when: string): FlowNode => ({ id, label, x, y, what, where, when })
+
+// colored node: same as n() plus a hex color
+const k = (c: string, ...a: Parameters<typeof n>): FlowNode => ({ ...n(...a), c })
+const BLUE = '#3b82f6', GREEN = '#22c55e', AMBER = '#f59e0b', VIOLET = '#8b5cf6', RED = '#ef4444', TEAL = '#14b8a6'
 
 export const flows: Record<string, Flow> = {
   loop: {
@@ -385,5 +389,109 @@ export const flows: Record<string, Flow> = {
       n('out', 'Adapter weights', 1060, 130, 'The small file you keep. Merge or export later.', 'output dir', 'After the run.'),
     ],
     edges: [['data', 'bs'], ['ctx', 'bs', 'limits'], ['bs', 'grad'], ['lora', 'grad', 'what is trainable'], ['grad', 'opt'], ['opt', 'out', 'updates'], ['opt', 'stop', 'repeat until']],
+  },
+  'ft-what': {
+    animated: true,
+    nodes: [
+      k(BLUE, 'base', 'Base model (Llama 8B), frozen', 0, 60, 'Already good at language. Its weights are not changed.', 'Hugging Face / Unsloth hub', 'Loaded at the start of training.'),
+      k(AMBER, 'data', 'Your examples (instruction, input, output)', 0, 200, 'A few hundred to a few thousand rows that show the behavior you want.', 'JSONL or CSV', 'Before training.'),
+      k(VIOLET, 'lora', 'LoRA adapter (under 1% of base size)', 300, 130, 'Small extra weights trained on your rows. They steer the base output.', 'Separate adapter file', 'Trained; the only part that learns.'),
+      k(GREEN, 'spec', 'Specialized model = base + adapter', 620, 130, 'Replies in your tone, format or domain with no prompt tricks.', 'Loaded, or merged and exported', 'After training.'),
+    ],
+    edges: [['base', 'lora', 'stays untouched'], ['data', 'lora', 'trains'], ['lora', 'spec'], ['base', 'spec', 'combined']],
+  },
+  'ft-vs-rag': {
+    animated: true,
+    nodes: [
+      k(AMBER, 'q', 'What do you need?', 0, 120, 'Start from the outcome, not the tool.', 'Your requirements', 'Before building.'),
+      k(TEAL, 'rag', 'RAG: fetch fresh facts into the prompt', 300, 20, 'Retrieves current documents and puts them in the prompt so the model reasons over them. Weights do not change.', 'Vector store or search plus prompt', 'Facts change often; you need sources.'),
+      k(VIOLET, 'ft', 'Fine-tune: change the weights', 300, 220, 'Adds a LoRA adapter so the model replies differently with no extra prompt. Best for tone, format, vocabulary limits and repeated skills.', 'Training run', 'Behavior should be baked in.'),
+      k(GREEN, 'both', 'Both: tuned style + retrieved facts', 620, 120, 'Common in practice: fine-tune the behavior, retrieve the facts.', 'Pipeline', 'When you need style and fresh data.'),
+    ],
+    edges: [['q', 'rag', 'facts change'], ['q', 'ft', 'behavior'], ['rag', 'both'], ['ft', 'both']],
+  },
+  'ft-qlora': {
+    animated: true,
+    nodes: [
+      k(RED, 'b16', 'Base in 16-bit: about 16 GB', 0, 40, 'Every weight uses 16 bits, so an 8B model is roughly 16 GB.', 'GPU memory', 'Plain LoRA.'),
+      k(AMBER, 'q4', 'Quantize to 4-bit (NF4)', 260, 40, 'Compresses the frozen base. Slightly less precision.', 'bitsandbytes, or a pre-made bnb-4bit file', 'QLoRA.'),
+      k(BLUE, 'b4', 'Base in 4-bit: about 5 to 6 GB', 520, 40, 'Fits on a modest GPU.', 'GPU memory', 'During training.'),
+      k(VIOLET, 'ad', 'Adapter trained in higher precision', 520, 180, 'LoRA weights stay in 16-bit and are the only part that learns.', 'GPU memory', 'During training.'),
+      k(GREEN, 'fit', 'Fits a 12 GB class card or a Mac with enough unified memory', 780, 110, 'Memory for the base plus adapters plus activations must fit; activations grow with context and batch.', 'VRAM or unified memory', 'Check before you start.'),
+    ],
+    edges: [['b16', 'q4', 'compress'], ['q4', 'b4'], ['b4', 'fit'], ['ad', 'fit']],
+  },
+  'ft-model': {
+    animated: true,
+    nodes: [
+      k(AMBER, 'mem', 'VRAM or unified memory', 0, 150, 'The number that limits which model you can tune.', 'nvidia-smi, or About This Mac', 'First step.'),
+      k(BLUE, 'm3', '6 GB: 3 to 4B model', 300, 0, 'Presenter rule of thumb for 4-bit QLoRA. Treat as a starting point.', 'Hub, filter Fine-tune ready', 'Small GPUs.'),
+      k(GREEN, 'm8', '10 GB: 7 to 8B model (sweet spot)', 300, 90, 'Good quality for the memory, and the example used in the guide.', 'Hub', 'Most laptops and mid GPUs.'),
+      k(VIOLET, 'm14', '16 to 20 GB: 12 to 14B model', 300, 180, 'Room for a larger model.', 'Hub', 'Bigger GPUs.'),
+      k(RED, 'm70', 'More: 27 to 70B models', 300, 270, 'Large; often benefit less from tuning and cost much more to train.', 'Hub', 'Only if you need it.'),
+      k(TEAL, 'pick', 'Pick: Instruct + bnb-4bit + safetensors', 620, 150, 'Instruct models already follow directions. A bnb-4bit file is pre-shrunk for QLoRA. GGUF is for running models, not training.', 'Hub model card', 'Every time you choose.'),
+    ],
+    edges: [['mem', 'm3'], ['mem', 'm8'], ['mem', 'm14'], ['mem', 'm70'], ['m3', 'pick'], ['m8', 'pick'], ['m14', 'pick'], ['m70', 'pick']],
+  },
+  'ft-data': {
+    animated: true,
+    nodes: [
+      k(AMBER, 'seed', 'Seed data (CSV, JSON, PDF, HF dataset)', 0, 120, 'Raw facts you already have, e.g. a 276-row vocabulary list.', 'Recipe source node', 'Start of a recipe.'),
+      k(BLUE, 'cat', 'Category sampler with weights', 280, 20, 'Picks a task type per row at set percentages (e.g. 27% translate, 23% chat, 5% correction).', 'Generate fields node', 'Each generated row.'),
+      k(BLUE, 'ins', 'Instruction (formula node)', 280, 220, 'The fixed system prompt stored in every row.', 'Formula node', 'Each generated row.'),
+      k(VIOLET, 'gen', 'AI structured data generator', 580, 120, 'Uses a local or API model to write one input and one output per row, following your rules.', 'Model provider + model preset', 'Each generated row.'),
+      k(RED, 'test', 'Test run (2 rows), read them', 880, 40, 'Check rows are logical and follow your rules before spending time.', 'Recipe Run button', 'Before the full run.'),
+      k(GREEN, 'ds', 'Full run: JSONL with instruction, input, output', 880, 200, 'Progress updates in chunks, not live; slow on a local model.', 'Local dataset', 'Ready to train.'),
+    ],
+    edges: [['seed', 'cat'], ['seed', 'ins'], ['cat', 'gen'], ['ins', 'gen'], ['gen', 'test'], ['test', 'ds', 'looks good']],
+  },
+  'ft-roles': {
+    animated: true,
+    nodes: [
+      k(AMBER, 'i', 'instruction', 0, 0, 'The standing task or persona text.', 'Dataset column', 'Every row.'),
+      k(AMBER, 'u', 'input (optional)', 0, 90, 'The example question or text. Optional but gives better results.', 'Dataset column', 'Every row.'),
+      k(AMBER, 'o', 'output', 0, 180, 'The answer you want the model to give.', 'Dataset column', 'Every row.'),
+      k(VIOLET, 'sys', 'role: system', 300, 0, 'Instruction maps to the system prompt.', 'Column roles screen', 'Set once per dataset.'),
+      k(VIOLET, 'usr', 'role: user', 300, 90, 'Input maps to the user turn.', 'Column roles screen', 'Set once per dataset.'),
+      k(VIOLET, 'ast', 'role: assistant', 300, 180, 'Output maps to the assistant turn, which the model learns to produce.', 'Column roles screen', 'Set once per dataset.'),
+    ],
+    edges: [['i', 'sys'], ['u', 'usr'], ['o', 'ast']],
+  },
+  'ft-pipeline': {
+    animated: true,
+    nodes: [
+      k(BLUE, 's1', '1 Check hardware', 0, 0, 'VRAM on NVIDIA (12 GB or more is comfortable) or unified memory on an M-series Mac.', 'System info', 'First.'),
+      k(BLUE, 's2', '2 Install and start Unsloth Studio', 280, 0, 'Run the install command from the Unsloth docs, keep the terminal open, open the local URL.', 'Unsloth docs', 'Once.'),
+      k(BLUE, 's3', '3 Pick the model', 560, 0, 'Hub, Fine-tune ready, Instruct, bnb-4bit, not GGUF.', 'Hub tab', 'Once per project.'),
+      k(AMBER, 's4', '4 Chat to confirm it loads', 560, 110, 'Make sure the base works before spending time.', 'Chat tab', 'Before training.'),
+      k(AMBER, 's5', '5 Build the dataset', 280, 110, 'Ask an AI for JSONL, or build a Recipe.', 'Recipes tab or an external file', 'Before training.'),
+      k(VIOLET, 's6', '6 Train: QLoRA, set epochs', 0, 110, 'Leave other settings at defaults if unsure.', 'Train tab', 'Main step.'),
+      k(VIOLET, 's7', '7 Watch the loss curve', 0, 220, 'Loss should fall; do not over-read it.', 'Training view', 'While training.'),
+      k(GREEN, 's8', '8 Compare against the base', 280, 220, 'Same prompts to both models side by side.', 'Chat, Compare', 'After training.'),
+      k(GREEN, 's9', '9 Export', 560, 220, 'GGUF for Ollama, merged 16-bit, or LoRA only; or push to Hugging Face.', 'Export', 'When satisfied.'),
+    ],
+    edges: [['s1', 's2'], ['s2', 's3'], ['s3', 's4'], ['s4', 's5'], ['s5', 's6'], ['s6', 's7'], ['s7', 's8'], ['s8', 's9'], ['s8', 's5', 'not good: fix data']],
+  },
+  'ft-loss': {
+    animated: true,
+    nodes: [
+      k(BLUE, 'l', 'Training loss falling', 0, 110, 'The model is getting better at predicting your examples. Fast drops happen on simple, templated data.', 'Loss graph', 'Through the run.'),
+      k(GREEN, 'ok', 'Loss falls then flattens: likely learned', 300, 0, 'A good sign, but still test with real prompts.', 'Loss graph', 'End of run.'),
+      k(AMBER, 'fast', 'Drops to near zero within a few steps', 300, 110, 'Data may be too easy or too repetitive; risk of memorizing.', 'Loss graph', 'Early steps.'),
+      k(RED, 'bad', 'Spikes or NaN: learning rate too high', 300, 220, 'Lower the rate or lengthen warmup.', 'Loss and gradient norm', 'Any step.'),
+      k(TEAL, 'cmp', 'Decide with Compare chat, not loss alone', 620, 110, 'Training loss is measured on data the model already saw. Check held-out prompts by eye.', 'Compare chat', 'After training.'),
+    ],
+    edges: [['l', 'ok'], ['l', 'fast'], ['l', 'bad'], ['ok', 'cmp'], ['fast', 'cmp'], ['bad', 'cmp', 'retrain']],
+  },
+  'ft-export': {
+    animated: true,
+    nodes: [
+      k(VIOLET, 'm', 'Fine-tuned model', 0, 110, 'Base plus trained adapter.', 'Unsloth output', 'After training.'),
+      k(BLUE, 'g', 'GGUF', 300, 0, 'A file for llama.cpp, Ollama and LM Studio. Use this to run locally.', 'Export tab', 'Daily local use.'),
+      k(AMBER, 'f', 'Merged 16-bit', 300, 110, 'Adapter merged into base for full-precision serving.', 'Export tab', 'Serving with vLLM or Transformers.'),
+      k(TEAL, 'a', 'LoRA adapter only', 300, 220, 'Small file; needs the same base to load.', 'Export tab', 'Sharing or swapping adapters.'),
+      k(GREEN, 'hub', 'Share: Hugging Face', 620, 110, 'Upload any of the above.', 'Hugging Face Hub', 'When sharing.'),
+    ],
+    edges: [['m', 'g'], ['m', 'f'], ['m', 'a'], ['g', 'hub'], ['f', 'hub'], ['a', 'hub']],
   },
 }
