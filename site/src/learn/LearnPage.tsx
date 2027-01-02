@@ -4,6 +4,7 @@ import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import MiniSearch from 'minisearch'
 
+const LoraCalc = lazy(() => import('./LoraCalc'))
 const LearnFlow = lazy(() => import('./LearnFlow')) // React Flow loads only on pages with a diagram
 
 const rawCC = import.meta.glob('./claude-code/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
@@ -59,6 +60,7 @@ const mdComponents = {
       const [q, ...rest] = text.replace(/\n$/, '').split('\n---\n')
       return <details className="not-prose my-3 rounded-lg border border-line bg-card p-3"><summary className="cursor-pointer font-medium">{q}</summary><div className="mt-2 whitespace-pre-line text-sm">{rest.join('\n---\n')}</div></details>
     }
+    if (lang === 'calc') return <Suspense fallback={<p role="status">Loading calculator…</p>}><LoraCalc /></Suspense>
     if (lang === 'flow') return <Suspense fallback={<p role="status">Loading diagram…</p>}><LearnFlow id={text.trim()} /></Suspense>
     if (lang || text.includes('\n')) return <CodeBlock lang={lang ?? ''} text={text.replace(/\n$/, '')} />
     return <code>{children}</code>
